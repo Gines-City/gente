@@ -9,6 +9,8 @@ Two public sources, saved in instancias/<slug>/fuentes/nombres.json:
   town, and for each of them how many people carry it in the town and in its province (and the
   province's mean age for a name). Only Andalusian towns: the IECA covers Andalucía alone. It is a web
   form (JSF), driven here as a browser would, one search at a time with a pause between them.
+- IECA, Estadística de nombres de los recién nacidos andaluces (yearly since 1996): the province's 100
+  commonest names of newborns in some years, and the town's commonest of every year when published.
 - INE, Nombres más frecuentes por fecha de nacimiento (annual census): the 20 most common names of
   each sex among people born in the town's province, decade by decade. The workbook is saved as the
   rows of that province, with the SHA-256 of the whole file.
@@ -35,6 +37,8 @@ UA = "gente/0.1 (+https://gentede.gines.city)"
 IECA = "https://www.juntadeandalucia.es"
 APP = IECA + "/institutodeestadisticaycartografia/bd/nomApeBD/faces/"
 IECA_PAGINA = IECA + "/institutodeestadisticaycartografia/dega/estadistica-de-nombres-y-apellidos-de-los-andaluces"
+BEBES = IECA + "/institutodeestadisticaycartografia/bd/nombresBD/"
+BEBES_PAGINA = IECA + "/institutodeestadisticaycartografia/dega/estadistica-de-nombres-de-los-recien-nacidos-andaluces"
 INE_XLSX = "https://www.ine.es/daco/daco42/nombyapel/nombres_por_fecha.xlsx"
 INE_PAGINA = "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177009&menu=resultados&idp=1254734710990"
 ANDALUCIA = {"04", "11", "14", "18", "21", "23", "29", "41"}
@@ -146,6 +150,57 @@ def busca(tipo, literal, provincia, municipio_nombre):
     return d
 
 
+def leer_latin1(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    for intento in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("latin-1")
+        except (OSError, http.client.HTTPException):
+            if intento == 3:
+                raise
+            time.sleep(5 * (intento + 1))
+
+
+def codigos_anos(pagina, campo):
+    """{year: code} of a year select: each page of the IECA numbers the years its own way."""
+    trozo = pagina.split(f"name='{campo}'", 1)[1].split("</select>", 1)[0]
+    return {int(a): c for c, a in re.findall(r"<option value='(\d+)'[^>]*>\s*(\d{4})\s*(?=<|$)", trozo)}
+
+
+def bebes(provincia, municipio):
+    """Newborns' names (IECA, by year since 1996): the province's 100 commonest for the latest year, ten and twenty
+    years before; and for the town, its commonest name of each year when the IECA publishes it
+    (only when at least five babies got it)."""
+    p = leer_latin1(BEBES + "frecuentes.jsp")
+    anos = codigos_anos(p, "c_anio")
+    ultimo = max(anos)
+    elegidos = sorted({ultimo, ultimo - 10, ultimo - 20} & set(anos))
+    provincia_anos = {}
+    for a in elegidos:
+        t = texto(leer_latin1(f"{BEBES}tablaFrecuentes.jsp?c_ambterr={provincia}&c_anio={anos[a]}&sexo=ambos&orden=frec"))
+        if f"Año {a}" not in t:
+            sys.exit(f"El IECA no devolvió los nombres de los recién nacidos de {a}")
+        partes = {}
+        for sexo, trozo in (("m", t.split(" NIÑAS ", 1)[1].split(" NIÑOS ", 1)[0]), ("h", t.split(" NIÑOS ", 1)[1])):
+            partes[sexo] = [[n.strip(), int(numero(f)), numero(pc)]
+                            for _, n, f, pc in re.findall(r"(\d+) ([A-ZÑÇÜ' .\-]+?) (\d[\d.]*) (\d+,\d+) \d+,\d+", trozo)]
+        provincia_anos[str(a)] = partes
+        time.sleep(PAUSA)
+    municipio_anos = {}
+    for a, c in sorted(codigos_anos(leer_latin1(BEBES + "frecuentesMunicipios.jsp"), "c_anio").items()):
+        p = leer_latin1(f"{BEBES}frecuentesMunicipios.jsp?c_ambprov={provincia}&c_ambmuni={municipio}&c_anio={c}&noscript=S")
+        t = texto(p).split("Los nombres más frecuentes de", 1)[1]
+        d = {}
+        for sexo, trozo in (("m", t.split("NIÑAS", 1)[1].split("NIÑOS", 1)[0]), ("h", t.split("NIÑOS", 1)[1])):
+            d[sexo] = [[n.strip(), int(numero(f)), numero(pc.replace("%", ""))]
+                       for n, f, pc in re.findall(r"([A-ZÑÇÜ][A-ZÑÇÜ' .\-]*?) (\d+) (\d+,\d+)%", trozo)]
+        municipio_anos[str(a)] = d
+        time.sleep(PAUSA)
+    return {"fuente": "IECA, Estadística de nombres de los recién nacidos andaluces", "pagina": BEBES_PAGINA,
+            "provincia": provincia_anos, "municipio": municipio_anos}
+
+
 def decadas_ine(codigo_provincia):
     """The INE workbook: for each decade of birth, the 20 most common names of each sex born in the province."""
     import openpyxl  # tools/requirements.txt
@@ -211,6 +266,11 @@ def main():
     # Searches already made survive a failed run: they are kept in a partial file until the end.
     parcial = carpeta / "fuentes" / ".nombres-parcial.json"
     detalle = json.loads(parcial.read_text()) if parcial.exists() else {"nombres": {}, "apellidos": {}}
+    anterior = carpeta / "fuentes" / "nombres.json"
+    if not parcial.exists() and anterior.exists():  # same IECA date: the searches of the last run still hold
+        previo = json.loads(anterior.read_text())["ieca"]
+        if previo["fecha"] == fecha:
+            detalle = {**previo["detalle"], "fecha": fecha}
     if detalle.get("fecha") not in (None, fecha):
         detalle = {"nombres": {}, "apellidos": {}}
     detalle["fecha"] = fecha
@@ -225,6 +285,9 @@ def main():
         time.sleep(PAUSA)
     del detalle["fecha"]
 
+    print("IECA: nombres de los recién nacidos…", flush=True)
+    recien = bebes(prov, muni)
+
     print("INE: nombres por década de nacimiento…", flush=True)
     ine = decadas_ine(prov)
 
@@ -232,6 +295,7 @@ def main():
         "ieca": {"fuente": "Instituto de Estadística y Cartografía de Andalucía, Estadística de nombres y apellidos de los andaluces",
                  "pagina": IECA_PAGINA, "fecha": fecha, "descargado": hoy, "municipio": muni,
                  "nombres": nombres, "apellidos": apellidos, "detalle": detalle},
+        "bebes": {**recien, "descargado": hoy},
         "ine": {"fuente": "INE, Nombres más frecuentes por fecha de nacimiento y provincia de nacimiento", "descargado": hoy, **ine},
     }
     (carpeta / "fuentes" / "nombres.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n")

@@ -210,6 +210,18 @@ def nombres_de(carpeta, pir):
         decadas.append({"k": str(d["desde"] or "antes"), "t": etiqueta, "desde": d["desde"], "hasta": d["hasta"], "grupos": grupos,
                         "h": [[legible(n), f, pm] for n, f, pm in d["h"]], "m": [[legible(n), f, pm] for n, f, pm in d["m"]]})
     provincia = ine["provincia"].split(" - ", 1)[1].title()
+    bebes = None
+    if N.get("bebes"):
+        B = N["bebes"]
+        anos = sorted(B["provincia"], key=int)
+        ultimo, antes = anos[-1], anos[:-1]
+        puesto = {a: {s: {n: i for i, (n, *_) in enumerate(B["provincia"][a][s], 1)} for s in ("m", "h")} for a in antes}
+        bebes = {"ano": ultimo, "antes": antes, "pagina": B["pagina"], "descargado": B["descargado"],
+                 "anos_municipio": [min(B["municipio"], key=int), max(B["municipio"], key=int)],
+                 "provincia": {s: [{"t": legible(n), "n": f, "pct": pc, "antes": {a: puesto[a][s].get(n) for a in antes}}
+                                   for n, f, pc in B["provincia"][ultimo][s]] for s in ("m", "h")},
+                 "municipio": [{"ano": a, "sexo": s, "t": legible(n), "n": f, "pct": pc}
+                               for a in sorted(B["municipio"], key=int) for s in ("m", "h") for n, f, pc in B["municipio"][a][s]]}
     return {
         "ieca": {"fecha": ieca["fecha"], "ano": ieca["fecha"][-4:], "pagina": ieca["pagina"], "descargado": ieca["descargado"]},
         "ine": {"fecha": ine["fecha"], "ano": ine["fecha"][-4:], "pagina": ine["pagina"], "url": ine["url"], "sha256": ine["sha256"],
@@ -217,6 +229,7 @@ def nombres_de(carpeta, pir):
         "nombres": {s: [nombre(t, pm) for t, pm in ieca["nombres"][s]] for s in ("m", "h")},
         "apellidos": {k: [apellido(t, pm) for t, pm in v] for k, v in ieca["apellidos"].items()},
         "decadas": decadas,
+        "bebes": bebes,
     }
 
 

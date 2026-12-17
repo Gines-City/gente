@@ -801,6 +801,36 @@ def nota_ine(N):
             f'<a href="{escape(N["ine"]["pagina"])}">INE</a>')
 
 
+def ranking_bebes(items, cuantos, antes):
+    """Babies' names: share of the year's births and the place each had in the earlier years ('nuevo' outside the 100)."""
+    items = items[:cuantos]
+    tope = max(x["pct"] for x in items)
+    def donde(x):
+        return " · ".join(f"{a}: {str(x['antes'][a]) + '.º' if x['antes'][a] else 'fuera de los 100'}" for a in antes)
+    filas = "".join(
+        f'<li><span class="r-i">{i}</span><span class="r-t">{escape(x["t"])}</span>'
+        f'<span class="r-b" aria-hidden="true"><i style="width:{100 * x["pct"] / tope:.1f}%"></i></span>'
+        f'<span class="r-v">{decimal(x["pct"])} %<small>{escape(donde(x))}</small></span></li>'
+        for i, x in enumerate(items, 1))
+    return f'<ol class="ranking">{filas}</ol>'
+
+
+def bebes_gines(D, B):
+    """What the IECA publishes about the town's own newborns: only a name at least five babies got in a year."""
+    M = D.M
+    if not B["municipio"]:
+        return (f"<p>¿Y en {escape(M)}? El IECA solo publica el nombre más puesto en un pueblo si lo recibieron al menos cinco bebés, "
+                f"y en {escape(M)} ninguno llegó a cinco entre {B['anos_municipio'][0]} y {B['anos_municipio'][1]}.</p>")
+    por_ano = {}
+    for x in B["municipio"]:
+        por_ano.setdefault(x["ano"], []).append(x["t"])
+    lista = [f"{a} ({' y '.join(ns)})" for a, ns in por_ano.items()]
+    texto = ", ".join(lista[:-1]) + " y " + lista[-1] if len(lista) > 1 else lista[0]
+    return (f"<p>¿Y en {escape(M)}? El IECA solo publica el nombre más puesto en un pueblo si lo recibieron al menos cinco bebés. "
+            f"En {escape(M)}, entre {B['anos_municipio'][0]} y {B['anos_municipio'][1]}, eso solo pasó en {escape(texto)}. "
+            "Los demás años ningún nombre llegó a cinco: nacen pocos niños para que uno se repita tanto.</p>")
+
+
 def nombres(D):
     N = D.d["nombres"]
     M, P = D.M, N["ine"]["provincia"]
@@ -829,6 +859,20 @@ def nombres(D):
         f'<tr><th scope="row">{escape(d["t"])}</th>'
         + "".join(f'<td>{" · ".join(f"{escape(n)} <span class=difer>{pct_mil(pm)}</span>" for n, _, pm in d[s][:3])}</td>' for s in ("m", "h"))
         + "</tr>" for d in N["decadas"])
+    B = N.get("bebes")
+    seccion_bebes = ""
+    if B:
+        ant = ", ".join(B["antes"][:-1]) + " y " + B["antes"][-1] if len(B["antes"]) > 1 else B["antes"][0]
+        nota_b = f'IECA, Estadística de nombres de los recién nacidos andaluces, {B["ano"]} · <a href="{escape(B["pagina"])}">Junta de Andalucía</a>'
+        seccion_bebes = f"""<section id="bebes">
+  <h2>Los nombres de los bebés</h2>
+  <p class="intro">Los más puestos a los niños nacidos en la provincia de {escape(P)} en {B["ano"]}, sobre los nacidos de cada sexo, y el puesto que tenían en {ant}.</p>
+  <div class="tarjetas">
+    <figure class="caja tarjeta"><h3>Niñas</h3><p class="nota">{nota_b}</p>{ranking_bebes(B["provincia"]["m"], 15, B["antes"])}</figure>
+    <figure class="caja tarjeta"><h3>Niños</h3><p class="nota">{nota_b}</p>{ranking_bebes(B["provincia"]["h"], 15, B["antes"])}</figure>
+  </div>
+  <div class="caja texto">{bebes_gines(D, B)}</div>
+</section>"""
     met = metodo([
         f"<strong>Nombres y apellidos de {escape(M)}.</strong> Del Instituto de Estadística y Cartografía de Andalucía (IECA), que los saca del "
         f"Registro de Población de Andalucía, hecho con los padrones de todos los municipios. Son los de quienes vivían en {escape(M)} a "
@@ -840,6 +884,8 @@ def nombres(D):
         f"en esa década, según el censo del INE a {fecha(N['ine']['fecha'])} (los 20 más comunes de cada sexo). Los apellidos no cambian con la edad: "
         f"son los más comunes de {escape(M)} de primero y de segundo, por separado. La sección sale de la pirámide de edad del censo de "
         f"{D.d['pir']['ano']}: la sección con más vecinos de tu sexo y tu edad. Nada de lo que eliges sale de tu navegador.",
+        "<strong>Los bebés.</strong> De la Estadística de nombres de los recién nacidos andaluces del IECA, que da los 100 nombres más puestos "
+        "cada año en cada provincia desde 1996. Para un pueblo solo da el más puesto, y solo si lo recibieron al menos cinco bebés.",
         "<strong>Tildes.</strong> Los registros guardan los nombres en mayúsculas, sin tildes y sin «del» o «de los»: «MARIA CARMEN» es "
         "María del Carmen. Aquí se escriben como se escriben.",
     ])
@@ -870,6 +916,7 @@ def nombres(D):
       <ul class="locales">{loc_lista}</ul></figure>
   </div>
 </section>
+{seccion_bebes}
 <section>
   <h2>Los nombres cambian con los años</h2>
   <p class="intro">Los tres más comunes entre los nacidos en la provincia de {escape(P)} en cada década, vivan donde vivan hoy. El porcentaje es sobre los nacidos de cada sexo en esa década.</p>
@@ -895,6 +942,7 @@ def fuentes_nombres(D):
         <td>{N["ieca"]["fecha"]}</td><td>{escape(N["ieca"]["descargado"])}</td><td><span class="difer">consulta web, sin fichero</span></td></tr>
       <tr><td><a href="{escape(N["ine"]["url"])}">Nombres más frecuentes por fecha de nacimiento</a><br><span class="difer">INE: los 20 nombres más comunes de cada sexo entre los nacidos en la provincia de {escape(N["ine"]["provincia"])}, década a década</span></td>
         <td>{N["ine"]["fecha"]}</td><td>{escape(N["ine"]["descargado"])}</td><td><code>{escape(N["ine"]["sha256"][:16])}…</code></td></tr>
+      {f'<tr><td><a href="{escape(N["bebes"]["pagina"])}">Estadística de nombres de los recién nacidos andaluces</a><br><span class="difer">IECA, Junta de Andalucía: los 100 nombres más puestos a los nacidos en la provincia en {", ".join(N["bebes"]["antes"])} y {N["bebes"]["ano"]}, y el más puesto en {escape(D.M)} cada año, cuando se publica</span></td><td>{N["bebes"]["ano"]}</td><td>{escape(N["bebes"]["descargado"])}</td><td><span class="difer">consulta web, sin fichero</span></td></tr>' if N.get("bebes") else ""}
     </tbody>
   </table></div>
 </section>"""

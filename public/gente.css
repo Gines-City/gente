@@ -187,3 +187,8 @@ ul.locales b { display: block; font: 800 20px var(--font-display); }
 ul.locales span { font-size: 14px; color: var(--muted); }
 table.decadas td { font-size: 14px; }
 @media (max-width: 600px) { ol.ranking li { grid-template-columns: 2ch minmax(0, 1fr) auto; } .r-b { display: none; } }
+
+/* Idas y venidas */
+.lienzo .l-salen { stroke: var(--cobalt); }
+.lienzo .l-entran { stroke: var(--albero); }
+ol.ranking li.r-otros .r-t { font-weight: 400; color: var(--muted); }

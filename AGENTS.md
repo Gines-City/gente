@@ -36,6 +36,13 @@ sections 500 m apart is often the surprise.
   `/capas/piscinas.geojson`) goes to the section its centre falls in; shade, trees, noise and heat come
   per street from `/calles.json` and are averaged per section weighted by street length. These figures
   carry `fuente` instead of an INE `tabla`.
+- Mobility: Ministerio de Transportes, estudio de movilidad con big data (estudios básicos, por
+  municipios): one file a day (~100 MB) with every trip between zones, from mobile phones, expanded to
+  the population. `tools/movilidad.py` streams the days of the current method (from 1 July 2025: the
+  ministry warns of a break there), Tuesday to Thursday of the newest full week, its weekend and the
+  newest August, and keeps only the rows that touch the town (`fuentes/movilidad/<date>.csv.gz`, SHA-256
+  of the whole file in `movilidad.json`). Estimates: totals rounded to hundreds, the rest to tens.
+  `/movilidad` only exists where `fuentes/movilidad.json` does.
 - Newborns' names: IECA, Estadística de nombres de los recién nacidos andaluces. The province's top 100
   per year; for the town only its top name, and only when 5 or more babies got it (Gines: 5 of 16 years).
 - Names and surnames (only Andalusian towns): IECA, Estadística de nombres y apellidos de los andaluces

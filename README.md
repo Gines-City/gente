@@ -15,6 +15,7 @@ Todo sale de tablas públicas del INE, solo totales por sección: nunca datos de
     python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
     .venv/bin/python -I tools/secciones.py gines   # límites de las secciones, en instancias/gines/secciones.geojson
     python3 -I tools/barrios.py gines          # barrios de OpenStreetMap en cada sección, en instancias/gines/barrios.json
+    python3 -I tools/movilidad.py gines        # viajes que salen y entran (Ministerio de Transportes, big data)
     python3 -I tools/nombres.py gines          # nombres y apellidos (IECA, solo Andalucía) y nombres por década (INE)
     python3 -I tools/construir.py gines        # public/datos.json y todas las páginas
 

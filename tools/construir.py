@@ -13,9 +13,11 @@ that is) would not match it.
 """
 
 import csv
+import gzip
 from datetime import datetime, timezone
 import hashlib
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -295,6 +297,88 @@ def casas_y_calles(base, rasgos, lugares, numeros):
     return ind, comp
 
 
+def nombre_zona(codigo, nombres):
+    """The ministry's zone names as people say them: 'Algaba, La' → 'La Algaba'; grouped small towns; abroad."""
+    if codigo == "externo":
+        return "Fuera de España"
+    if codigo.startswith("PT"):
+        return "Portugal"
+    t = nombres.get(codigo, codigo)
+    t = t.replace(" agregacion de municipios", " y pueblos cercanos")
+    m = re.match(r"^(.*), (El|La|Los|Las)( y pueblos cercanos)?$", t)
+    if m:
+        t = f"{m.group(2)} {m.group(1)}{m.group(3) or ''}"
+    return t
+
+
+def movilidad_de(carpeta, municipio):
+    """Trips to and from the town (fuentes/movilidad.json, from tools/movilidad.py), per day: totals, hours, where
+    people go to work or study and where those who come to work or study here come from, Sundays and long trips.
+    The ministry's figures are estimates from mobile phones: totals are rounded to hundreds and the rest to tens."""
+    fichero = carpeta / "fuentes" / "movilidad.json"
+    if not fichero.exists():
+        return None
+    M = json.loads(fichero.read_text())
+    Z, N = M["zona"], M["nombres"]
+
+    def filas(grupo):
+        for d in M["grupos"][grupo]:
+            with gzip.open(carpeta / "fuentes" / M["dias"][d]["fichero"], "rt", encoding="utf-8") as f:
+                for r in csv.DictReader(f, delimiter="|"):
+                    r["v"] = float(r["viajes"])
+                    yield r
+
+    cien = lambda x: int(round(x, -2))
+    diez = lambda x: int(round(x, -1))
+    totales, horas, datos = {}, {}, {}
+    for g, dias in M["grupos"].items():
+        if not dias:
+            continue
+        R = list(filas(g))
+        k = len(dias)
+        datos[g] = (R, k)
+        sal = sum(r["v"] for r in R if r["origen"] == Z != r["destino"]) / k
+        ent = sum(r["v"] for r in R if r["destino"] == Z != r["origen"]) / k
+        den = sum(r["v"] for r in R if r["origen"] == r["destino"] == Z) / k
+        totales[g] = {"salen": cien(sal), "entran": cien(ent), "dentro": cien(den)}
+        hs, he = [0.0] * 24, [0.0] * 24
+        for r in R:
+            h = int(r["periodo"])
+            if r["origen"] == Z != r["destino"]:
+                hs[h] += r["v"] / k
+            if r["destino"] == Z != r["origen"]:
+                he[h] += r["v"] / k
+        horas[g] = {"salen": [diez(x) for x in hs], "entran": [diez(x) for x in he]}
+
+    def ranking(grupo, cond, clave, cuantos=10):
+        R, k = datos[grupo]
+        c = {}
+        for r in R:
+            if cond(r):
+                c[r[clave]] = c.get(r[clave], 0) + r["v"] / k
+        total = sum(c.values())
+        orden = sorted(c.items(), key=lambda x: -x[1])
+        lista = [{"t": nombre_zona(z, N), "v": diez(v), "pct": round(100 * v / total, 1)} for z, v in orden[:cuantos]]
+        otros = sum(v for _, v in orden[cuantos:])
+        return {"total": diez(total), "lista": lista, "otros": diez(otros), "otros_pct": round(100 * otros / total, 1) if total else 0}
+
+    casa_trabajo = lambda r: r["actividad_origen"] == "casa" and r["actividad_destino"] == "trabajo_estudio"
+    trabajo_casa = lambda r: r["actividad_destino"] == "trabajo_estudio" and r["actividad_origen"] == "casa"
+    # Within the town counts apart: it is neither going out nor coming in.
+    dentro_trabajo = sum(r["v"] for r in datos["laborable"][0] if r["origen"] == r["destino"] == Z and casa_trabajo(r)) / datos["laborable"][1]
+    dias = sorted({d for ds in M["grupos"].values() for d in ds})
+    return {
+        "pagina": M["pagina"], "fuente": M["fuente"], "grupos": M["grupos"], "dias": dias,
+        "descargado": max(d["descargado"] for d in M["dias"].values()),
+        "totales": totales, "horas": horas,
+        "trabajo_fuera": ranking("laborable", lambda r: r["origen"] == Z != r["destino"] and casa_trabajo(r), "destino"),
+        "trabajo_dentro": diez(dentro_trabajo),
+        "trabajo_vienen": ranking("laborable", lambda r: r["destino"] == Z != r["origen"] and trabajo_casa(r), "origen"),
+        "domingo": ranking("domingo", lambda r: r["origen"] == Z != r["destino"], "destino") if "domingo" in datos else None,
+        "lejos": ranking("laborable", lambda r: r["origen"] == Z != r["destino"] and r["distancia"] == ">50", "destino", 8),
+    }
+
+
 def nombres_de(carpeta, pir):
     """Names and surnames (fuentes/nombres.json, from tools/nombres.py), or None if the town has none."""
     fichero = carpeta / "fuentes" / "nombres.json"
@@ -567,6 +651,7 @@ def main():
         "municipio": instancia["nombre"], "web": instancia.get("web", ""), "seccionado": geo.get("fuente", ""),
         "secciones": secciones, "ind": ind, "comp": comp, "pir": pir, "cambio_secciones": cambio,
         "nombres": nombres_de(carpeta, pir),
+        "movilidad": movilidad_de(carpeta, instancia["nombre"]),
         "fuentes": [{**m, **tablas_usadas.get(m["tabla"], {})} for m in fuentes_lista],
     }
     texto = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))

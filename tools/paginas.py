@@ -31,6 +31,7 @@ ICONOS = {
     "menu": "M4 6.5h16M4 12h16M4 17.5h16",
     "cerrar": "M6 6l12 12M18 6 6 18",
     "nombres": "M3.5 6.5h11l6 5.5-6 5.5h-11zM7.5 12h4",
+    "movilidad": "M4 7h13l-3-3M20 17H7l3 3",
     "casas": "M3.5 11 12 4l8.5 7M6 9v11h12V9M10 20v-5h4v5",
 }
 
@@ -41,6 +42,7 @@ TEMAS = [  # (key, path, menu label)
     ("edad", "/edad", "Edad y hogares"),
     ("origen", "/origen", "Origen"),
 ]
+MOVILIDAD_TEMA = ("movilidad", "/movilidad", "Idas y venidas")  # only with the ministry's mobility data
 CASAS_TEMA = ("casas", "/casas", "Casas y calles")  # only where the instance has a Callejero
 NOMBRES_TEMA = ("nombres", "/nombres", "Nombres y apellidos")  # only where the town has them (Andalucía, IECA)
 
@@ -398,6 +400,9 @@ def inicio(D):
     temas.append(("estudios", "/estudios", "Estudios", D.rango_corto("superior"), "con estudios superiores, según la sección"))
     temas.append(("edad", "/edad", "Edad y hogares", D.rango_corto("edad_media"), "de edad media, según la sección"))
     temas.append(("origen", "/origen", "Origen", D.f("nacidos_aqui", G), f"de los vecinos nació en {D.M}"))
+    if D.d.get("movilidad"):
+        T = D.d["movilidad"]["totales"]["laborable"]
+        temas.append(("movilidad", "/movilidad", "Idas y venidas", miles(T["salen"]), f"viajes salen de {D.M} cada día laborable. ¿Adónde?"))
     if "casas_pct" in D.d["ind"]:
         temas.append(("casas", "/casas", "Casas y calles", D.rango_corto("casas_pct"), "de las viviendas son casas, según la sección"))
     if D.d.get("nombres"):
@@ -757,7 +762,7 @@ def seccion(D, n):
     <thead><tr><th scope="col">Cifra</th><th scope="col" class="n">Sección {n}</th><th scope="col" class="n">{escape(D.M)}</th><th scope="col">Diferencia</th></tr></thead>
     <tbody>{"".join(filas)}</tbody>
   </table></div>
-</section>{fuentes_casas(D)}{fuentes_nombres(D)}
+</section>{fuentes_casas(D)}{fuentes_movilidad(D)}{fuentes_nombres(D)}
 <section>
   <h2>Cómo es por dentro</h2>
   <div class="tarjetas">{graficos}</div>
@@ -817,6 +822,130 @@ def nota_ieca(N):
 def nota_ine(N):
     return (f'INE, nombres más frecuentes por fecha de nacimiento, censo a {fecha(N["ine"]["fecha"])} · '
             f'<a href="{escape(N["ine"]["pagina"])}">INE</a>')
+
+
+DIAS_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+GRUPOS_MOV = {"laborable": "Día laborable", "sabado": "Sábado", "domingo": "Domingo", "verano": "Laborable de agosto"}
+
+
+def fecha_iso(d, con_dia=False):
+    from datetime import date
+    x = date.fromisoformat(d)
+    t = f"{x.day} de {MESES[x.month - 1]}"
+    return (DIAS_SEMANA[x.weekday()] + " " if con_dia else "") + t
+
+
+def dias_texto(ds):
+    """'14, 15 y 16 de octubre de 2025'."""
+    from datetime import date
+    xs = [date.fromisoformat(d) for d in ds]
+    if len({(x.month, x.year) for x in xs}) == 1:
+        nums = [str(x.day) for x in xs]
+        return (", ".join(nums[:-1]) + " y " + nums[-1] if len(nums) > 1 else nums[0]) + f" de {MESES[xs[0].month - 1]} de {xs[0].year}"
+    return ", ".join(fecha_iso(d) for d in ds) + f" de {xs[-1].year}"
+
+
+def ranking_mov(r, quien="viajes"):
+    """A list of places with bars: trips a day and their share."""
+    tope = max(x["v"] for x in r["lista"])
+    filas = "".join(
+        f'<li><span class="r-i">{i}</span><span class="r-t">{escape(x["t"])}</span>'
+        f'<span class="r-b" aria-hidden="true"><i style="width:{100 * x["v"] / tope:.1f}%"></i></span>'
+        f'<span class="r-v">{decimal(x["pct"], 0)} %<small>unos {miles(x["v"])} {quien}</small></span></li>'
+        for i, x in enumerate(r["lista"], 1))
+    if r["otros"]:
+        filas += (f'<li class="r-otros"><span class="r-i"></span><span class="r-t">Otros sitios</span><span class="r-b"></span>'
+                  f'<span class="r-v">{decimal(r["otros_pct"], 0)} %<small>unos {miles(r["otros"])} {quien}</small></span></li>')
+    return f'<ol class="ranking">{filas}</ol>'
+
+
+def horas_texto(V):
+    """'Un día laborable, la hora con más salidas es de 7 a 8 y la de más llegadas, de 14 a 15.' From the data."""
+    h = V["horas"]["laborable"]
+    s = max(range(24), key=lambda i: h["salen"][i])
+    e = max(range(24), key=lambda i: h["entran"][i])
+    return f"Un día laborable, la hora con más salidas es de {s} a {s + 1} y la de más llegadas, de {e} a {e + 1}."
+
+
+def movilidad(D):
+    V = D.d["movilidad"]
+    M = D.M
+    T = V["totales"]
+    L, Gr = T["laborable"], V["grupos"]
+    tf, tv = V["trabajo_fuera"], V["trabajo_vienen"]
+    primero = tf["lista"][0]
+    pob = D.val("poblacion", G)
+    nota = f'Ministerio de Transportes, estudio de movilidad con big data · <a href="{escape(V["pagina"])}">datos abiertos</a>'
+    lab = dias_texto(Gr["laborable"])
+    h1 = f"Cada día laborable salen de {M} unos {miles(L['salen'])} viajes"
+    lead = (f"Y entran otros tantos, para un pueblo de {miles(round(pob))} vecinos. Adónde va la gente, a qué hora y de dónde viene quien "
+            f"viene, según los datos de teléfonos móviles del Ministerio de Transportes. El día laborable es la media del martes, el miércoles y el "
+            f"jueves {lab}.")
+    cambio = lambda g: round(100 * (T[g]["salen"] - L["salen"]) / L["salen"])
+    cif = [
+        (f"{miles(L['salen'])}", f"viajes salen de {M} un día laborable, y {miles(L['entran'])} entran"),
+        (f"{decimal(primero['pct'], 0)} %", f"de los que salen de casa al trabajo o a estudiar van a {primero['t']}"),
+        (f"{miles(V['trabajo_dentro'])}", f"van de casa al trabajo o a estudiar sin salir de {M}"),
+    ]
+    if "domingo" in T:
+        cif.append((f"{-cambio('domingo')} % menos" if cambio("domingo") < 0 else f"{cambio('domingo')} % más", "viajes salen el domingo que un día laborable"))
+    filas_dias = "".join(
+        f'<tr><th scope="row">{GRUPOS_MOV[g]}<br><span class="difer">{escape(dias_texto(Gr[g]) if g != "laborable" else "media de " + lab)}</span></th>'
+        f'<td class="n"><b>{miles(T[g]["salen"])}</b></td><td class="n">{miles(T[g]["entran"])}</td><td class="n">{miles(T[g]["dentro"])}</td>'
+        f'<td class="difer">{"" if g == "laborable" else (str(cambio(g)) + " % que un laborable").replace("-", "−")}</td></tr>'
+        for g in GRUPOS_MOV if g in T)
+    botones = "".join(f'<button type="button" data-grupo="{g}" aria-pressed="{"true" if g == "laborable" else "false"}">{GRUPOS_MOV[g]}</button>'
+                      for g in GRUPOS_MOV if g in V["horas"])
+    domingo = ""
+    if V.get("domingo"):
+        domingo = f"""<figure class="caja tarjeta"><h3>Adónde van el domingo</h3><p class="nota">Todos los viajes que salen de {escape(M)} el {escape(fecha_iso(Gr["domingo"][0], True))}, por destino. {nota}</p>{ranking_mov(V["domingo"])}</figure>"""
+    met = metodo([
+        "<strong>Fuente.</strong> El estudio de movilidad con big data del Ministerio de Transportes y Movilidad Sostenible, hecho con los registros "
+        "de los teléfonos móviles de un operador y llevado al total de la población. Son estimaciones, no recuentos: aquí se redondean a la centena "
+        "los totales y a la decena el resto.",
+        "<strong>Qué es un viaje.</strong> Un desplazamiento de más de 500 metros entre dos sitios donde alguien se queda un rato. Los paseos cortos "
+        "dentro del pueblo no cuentan. Un viaje que sale de " + escape(M) + " lo puede hacer un vecino o alguien que estaba de visita y vuelve a su casa.",
+        "<strong>Casa, trabajo o estudios.</strong> El ministerio deduce qué hace cada uno en cada sitio por dónde pasa la noche y dónde está "
+        "las mañanas laborables, una y otra vez. Un viaje de casa al trabajo o a estudiar es el que empieza donde esa persona duerme y acaba donde "
+        "pasa las mañanas.",
+        f"<strong>Qué días.</strong> Solo los del método actual del ministerio, desde el 1 de julio de 2025 (cambió la forma de filtrar la muestra y "
+        f"la serie no es comparable con la de antes). De su última semana completa, la media de martes a jueves ({lab}) es el día laborable, como "
+        f"se hace en los estudios de movilidad; el sábado y el domingo, aparte. Agosto, con los laborables que publica: {dias_texto(Gr['verano'])}."
+        if Gr.get("verano") else "",
+        f"<strong>Zonas.</strong> {escape(M)} es una zona propia en el estudio. Los pueblos pequeños van agrupados («y pueblos cercanos»).",
+    ])
+    return cabecera('<a href="/#temas">Temas</a> · Idas y venidas', h1, lead) + cifras(cif) + f"""
+<section>
+  <h2>A qué hora</h2>
+  <p class="intro">Viajes que salen de {escape(M)} y que llegan, hora a hora. {escape(horas_texto(V))}</p>
+  <figure class="caja tarjeta ancha">
+    <h3>Viajes por hora</h3>
+    <div class="cambiar" role="group" aria-label="Qué día">{botones}</div>
+    <p class="nota">Por la hora en que empieza el viaje. {nota}</p>
+    <div class="lienzo" data-grafico="horas" data-grupo="laborable"></div>
+    <ul class="leyenda"></ul>
+  </figure>
+</section>
+<section>
+  <h2>A trabajar o a estudiar</h2>
+  <p class="intro">Viajes de casa al trabajo o a estudiar en un día laborable: unos {miles(tf["total"])} salen de {escape(M)}, unos {miles(tv["total"])} llegan, y unos {miles(V["trabajo_dentro"])} se quedan dentro.</p>
+  <div class="tarjetas">
+    <figure class="caja tarjeta"><h3>Adónde van los de {escape(M)}</h3><p class="nota">Viajes que salen de casa en {escape(M)} hacia el trabajo o los estudios fuera. {nota}</p>{ranking_mov(tf)}</figure>
+    <figure class="caja tarjeta"><h3>De dónde vienen a {escape(M)}</h3><p class="nota">Viajes de casa, fuera de {escape(M)}, al trabajo o los estudios en {escape(M)}. {nota}</p>{ranking_mov(tv)}</figure>
+  </div>
+</section>
+<section>
+  <h2>Entre semana, el fin de semana y en verano</h2>
+  <div class="caja scroll"><table class="ficha-datos">
+    <thead><tr><th scope="col">Día</th><th scope="col" class="n">Salen</th><th scope="col" class="n">Entran</th><th scope="col" class="n">Dentro de {escape(M)}</th><th scope="col"></th></tr></thead>
+    <tbody>{filas_dias}</tbody>
+  </table></div>
+  <div class="tarjetas" style="margin-top:16px">
+    {domingo}
+    <figure class="caja tarjeta"><h3>Lejos: a más de 50 km</h3><p class="nota">Viajes que salen de {escape(M)} un día laborable hacia sitios a más de 50 km: unos {miles(V["lejos"]["total"])} al día. {nota}</p>{ranking_mov(V["lejos"])}</figure>
+  </div>
+</section>
+{met}"""
 
 
 def casas(D):
@@ -995,6 +1124,22 @@ def nombres(D):
 {met}"""
 
 
+def fuentes_movilidad(D):
+    V = D.d.get("movilidad")
+    if not V:
+        return ""
+    return f"""
+<section>
+  <h2>Idas y venidas</h2>
+  <div class="caja texto">
+    <p><a href="{escape(V["pagina"])}">Estudio de movilidad con big data</a> del Ministerio de Transportes y Movilidad Sostenible, estudios básicos por
+    municipios: un fichero por día con todos los viajes entre zonas de España. Se usan los días {escape(", ".join(V["dias"]))}; de cada fichero se guardan
+    solo los viajes que salen de {escape(D.M)} o llegan a {escape(D.M)}, con la huella (SHA-256) del fichero entero en <code>movilidad.json</code>.
+    Descargados el {escape(V["descargado"])}.</p>
+  </div>
+</section>"""
+
+
 def fuentes_casas(D):
     if "casas_pct" not in D.d["ind"]:
         return ""
@@ -1057,7 +1202,7 @@ def fuentes(D):
     <thead><tr><th>Tabla</th><th>Año usado<br><span class="difer">años con estas secciones</span></th><th>Descargada</th><th>SHA-256</th></tr></thead>
     <tbody>{"".join(filas)}</tbody>
   </table></div>
-</section>{fuentes_casas(D)}{fuentes_nombres(D)}
+</section>{fuentes_casas(D)}{fuentes_movilidad(D)}{fuentes_nombres(D)}
 <section>
   <h2>Cómo se hace</h2>
   <div class="caja texto">
@@ -1096,6 +1241,8 @@ def escribir(publico, datos, version):
     D = Datos(datos)
     if "casas_pct" in datos["ind"] and CASAS_TEMA not in TEMAS:
         TEMAS = TEMAS + [CASAS_TEMA]
+    if datos.get("movilidad") and MOVILIDAD_TEMA not in TEMAS:
+        TEMAS = TEMAS + [MOVILIDAD_TEMA]
     if datos.get("nombres") and NOMBRES_TEMA not in TEMAS:
         TEMAS = TEMAS + [NOMBRES_TEMA]
     SECCIONES = D.ns
@@ -1110,6 +1257,8 @@ def escribir(publico, datos, version):
         ("/origen", "origen.html", "Origen", f"Dónde nació y qué nacionalidad tiene la gente de cada sección censal de {M}.", origen(D), None),
         *([("/casas", "casas.html", "Casas y calles", f"Viviendas, casas y pisos, piscinas, sombra, árboles, ruido y calor en cada sección censal de {M}, con los datos del Callejero.", casas(D), None)]
           if "casas_pct" in datos["ind"] else []),
+        *([("/movilidad", "movilidad.html", "Idas y venidas", f"Cuántos viajes salen y entran en {M} cada día, a qué hora, adónde va la gente a trabajar o estudiar y de dónde viene, con los datos de móviles del Ministerio de Transportes.", movilidad(D), None)]
+          if datos.get("movilidad") else []),
         *([("/nombres", "nombres.html", "Nombres y apellidos", f"Los nombres y apellidos más comunes de {M}, y un juego: dinos cuándo naciste y te decimos cómo te llamas y dónde vives.", nombres(D), None)]
           if datos.get("nombres") else []),
         ("/fuentes", "fuentes.html", "Fuentes y método", "Las tablas del INE que usa Gente de Gines, sus años y cómo se calcula cada cifra.", fuentes(D), None),

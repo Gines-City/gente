@@ -435,7 +435,32 @@ document.querySelectorAll('.adivina').forEach(caja => caja.addEventListener('cli
   adivinar(caja);
 }));
 
-const DIBUJA = { mapa, barras, evolucion, pilas, piramide, cien };
+// Trips per hour (Idas y venidas): leaving and arriving, for the chosen day.
+function horas(el) {
+  const V = D.movilidad, g = el.dataset.grupo, H = V.horas[g];
+  const w = ancho(el), h = 260, izq = 46, der = 10, arriba = 12, abajo = 28;
+  const tope = Math.max(...H.salen, ...H.entran), ticks = bonito(0, tope);
+  const X = i => izq + (i + 0.5) * (w - izq - der) / 24, Y = v => arriba + (1 - v / ticks.at(-1)) * (h - arriba - abajo);
+  let c = '';
+  for (const t of ticks) c += `<line class="rejilla" x1="${izq}" x2="${w - der}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}"/><text x="${izq - 6}" y="${(Y(t) + 4).toFixed(1)}" text-anchor="end">${num(t)}</text>`;
+  for (let i = 0; i < 24; i += 3) c += `<text x="${X(i).toFixed(1)}" y="${h - 8}" text-anchor="middle">${i} h</text>`;
+  const linea = (vs, clase) => `<path class="${clase}" fill="none" stroke-width="3" d="M${vs.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('L')}"/>`;
+  c += linea(H.salen, 'l-salen') + linea(H.entran, 'l-entran');
+  H.salen.forEach((v, i) => { c += `<rect x="${(X(i) - (w - izq - der) / 48).toFixed(1)}" y="${arriba}" width="${((w - izq - der) / 24).toFixed(1)}" height="${h - arriba - abajo}" fill="transparent"><title>De ${i} a ${i + 1} h: salen unos ${num(v)}, llegan unos ${num(H.entran[i])}</title></rect>`; });
+  el.innerHTML = svgTag(w, h, `Viajes por hora, ${g}: salen y llegan a ${D.municipio}`, c);
+  el.parentElement.querySelector('ul.leyenda').innerHTML = `<li><span class="llave larga" style="background:var(--cobalt)"></span>Salen de ${esc(D.municipio)}</li><li><span class="llave larga" style="background:var(--albero)"></span>Llegan a ${esc(D.municipio)}</li>`;
+}
+document.querySelectorAll('.lienzo[data-grafico="horas"]').forEach(el => {
+  el.closest('figure').querySelector('.cambiar').addEventListener('click', e => {
+    const b = e.target.closest('button[data-grupo]');
+    if (!b) return;
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    el.dataset.grupo = b.dataset.grupo;
+    horas(el);
+  });
+});
+
+const DIBUJA = { mapa, barras, evolucion, pilas, piramide, cien, horas };
 const lienzos = [...document.querySelectorAll('.lienzo[data-grafico]')];
 function dibujarTodo() {
   for (const el of lienzos) {

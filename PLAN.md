@@ -17,8 +17,8 @@
   go to work or study and where those who come from, weekdays against weekend and August, Sunday
   destinations and trips over 50 km (Ministerio de Transportes, big data).
 - `/nombres` (2026-12-17): the commonest names and surnames of Gines (IECA), the town's own surnames
-  against the province, names by decade of birth (INE), and "Si eres de Gines…": sex and decade of
-  birth give the likeliest name, surnames and section.
+  against the province, names by decade of birth (INE). Its "Si eres de Gines…" game was removed
+  on 2026-12-18 (not fun: the answer was nearly always the same).
 - Newborns' names on `/nombres` (province of Sevilla, 2025 against 2005 and 2015) and `/casas`
   (homes, houses or flats, age, size, pools, shade, trees, noise, heat per section, from the Callejero,
   which now serves `/calles.json`).

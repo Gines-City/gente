@@ -162,18 +162,7 @@ ul.cien-leyenda span { font-size: 16px; color: var(--ink); }
 ul.cien-leyenda small { display: block; font-size: 13px; color: var(--muted); }
 @media (max-width: 860px) { .cien-cuerpo { grid-template-columns: minmax(0, 1fr); } ul.cien-leyenda b { font-size: 32px; } }
 
-/* Names: "Si eres de Gines…", rankings with bars, the town's own surnames */
-.adivina { padding: 18px 22px 22px; }
-.adivina .pregunta { margin-bottom: 8px; }
-.adivina .pregunta > p { margin: 0 0 2px; font: 700 15px var(--font-display); }
-.adivina .cambiar button[aria-pressed="true"] { background: var(--tu); border-color: var(--tu); }
-.adivina-res { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 6px; max-width: 70ch; }
-.adivina-res p { margin: 4px 0 12px; color: var(--muted); }
-.adivina-res .adivina-espera { margin-top: 10px; }
-.adivina-res p.adivina-uno { margin: 18px 0 2px; color: var(--ink); }
-.adivina-uno span { display: block; font-size: 15px; color: var(--muted); }
-.adivina-uno b { font: 800 clamp(30px, 4.5vw, 46px)/1.1 var(--font-display); color: var(--ink); }
-.adivina-uno b a { color: var(--accent); }
+/* Names: rankings with bars, the town's own surnames */
 ol.ranking { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 7px; }
 ol.ranking li { display: grid; grid-template-columns: 2ch minmax(0, 11em) minmax(40px, 1fr) auto; align-items: center; gap: 10px; font-size: 15px; }
 .r-i { color: var(--muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -192,3 +181,16 @@ table.decadas td { font-size: 14px; }
 .lienzo .l-salen { stroke: var(--cobalt); }
 .lienzo .l-entran { stroke: var(--albero); }
 ol.ranking li.r-otros .r-t { font-weight: 400; color: var(--muted); }
+.calendario { overflow-x: auto; }
+.lienzo .dia, .leyenda .dia { stroke: none; }
+.c-3 { fill: var(--albero); background: var(--albero); }
+.c-2 { fill: color-mix(in srgb, var(--albero) 65%, var(--surface)); background: color-mix(in srgb, var(--albero) 65%, var(--surface)); }
+.c-1 { fill: color-mix(in srgb, var(--albero) 32%, var(--surface)); background: color-mix(in srgb, var(--albero) 32%, var(--surface)); }
+.c0 { fill: var(--surface-soft); background: var(--surface-soft); }
+.c1 { fill: color-mix(in srgb, var(--cobalt) 40%, var(--surface)); background: color-mix(in srgb, var(--cobalt) 40%, var(--surface)); }
+.c2 { fill: var(--cobalt); background: var(--cobalt); }
+.lienzo .dia.fest { stroke: var(--ink); stroke-width: 1.2; }
+.leyenda .dia.fest { outline: 1.5px solid var(--ink); outline-offset: -1.5px; }
+.leyenda .llave.dia { width: 12px; height: 12px; border-radius: 2px; }
+ol.ranking.raros li { grid-template-columns: 1fr auto; }
+ol.ranking.raros .r-t small { display: block; font-weight: 400; color: var(--muted); }

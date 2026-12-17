@@ -14,16 +14,18 @@ that is) would not match it.
 
 import csv
 import gzip
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 import re
 import sys
+from statistics import median
 import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves it out
 import paginas  # noqa: E402
+from movilidad import pascua  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 UA = "gente/0.1 (+https://gentede.gines.city)"
@@ -379,6 +381,59 @@ def movilidad_de(carpeta, municipio):
     }
 
 
+def festivos_de(desde, hasta):
+    """National holidays, Andalusia's day and Holy Week between two dates: they explain the odd days of the year."""
+    nombres = {(1, 1): "Año Nuevo", (1, 6): "Reyes", (2, 28): "Día de Andalucía", (5, 1): "Primero de mayo",
+               (8, 15): "La Asunción", (10, 12): "Fiesta Nacional", (11, 1): "Todos los Santos", (12, 6): "Día de la Constitución",
+               (12, 8): "La Inmaculada", (12, 24): "Nochebuena", (12, 25): "Navidad", (12, 31): "Nochevieja"}
+    out = {}
+    d = date.fromisoformat(desde)
+    while d <= date.fromisoformat(hasta):
+        if (d.month, d.day) in nombres:
+            out[d.isoformat()] = nombres[(d.month, d.day)]
+        d += timedelta(1)
+    for ano in range(date.fromisoformat(desde).year, date.fromisoformat(hasta).year + 1):
+        p = pascua(ano)
+        for dias, t in ((-7, "Domingo de Ramos"), (-3, "Jueves Santo"), (-2, "Viernes Santo"), (0, "Domingo de Resurrección")):
+            x = (p + timedelta(dias)).isoformat()
+            if desde <= x <= hasta:
+                out[x] = t
+    return out
+
+
+def movilidad_anual_de(carpeta):
+    """A year day by day (fuentes/movilidad-anual.json, from tools/movilidad_anual.py): each day against the usual
+    day of the same weekday (the median of that weekday over the year), weekday averages by month, the oddest days."""
+    fichero = carpeta / "fuentes" / "movilidad-anual.json"
+    if not fichero.exists():
+        return None
+    A = json.loads(fichero.read_text())
+    dias = sorted(A["dias"].items())
+    if len(dias) < 360:
+        return None
+    por_dia = {}
+    for d, t in dias:
+        por_dia.setdefault(date.fromisoformat(d).weekday(), []).append(t["salen"])
+    normal = {k: median(v) for k, v in por_dia.items()}
+    festivos = festivos_de(A["desde"], A["hasta"])
+    lista = []
+    for d, t in dias:
+        wd = date.fromisoformat(d).weekday()
+        lista.append([d, int(round(t["salen"], -1)), int(round(t["entran"], -1)), int(round(t["dentro"], -1)),
+                      int(round(t["trabajo_salen"], -1)), round(100 * (t["salen"] / normal[wd] - 1))])
+    meses = {}
+    for d, t in dias:
+        x = date.fromisoformat(d)
+        if x.weekday() in (1, 2, 3) and d not in festivos:
+            meses.setdefault(d[:7], []).append(t)
+    meses = [{"mes": m, "salen": int(round(sum(t["salen"] for t in ts) / len(ts), -1)),
+              "trabajo": int(round(sum(t["trabajo_salen"] for t in ts) / len(ts), -1)), "n": len(ts)} for m, ts in sorted(meses.items())]
+    return {"fuente": A["fuente"], "pagina": A["pagina"], "desde": A["desde"], "hasta": A["hasta"],
+            "normal": {str(k): int(round(v, -1)) for k, v in sorted(normal.items())},
+            "festivos": festivos, "dias": lista, "meses": meses,
+            "descargado": max(t["descargado"] for _, t in dias)}
+
+
 def nombres_de(carpeta, pir):
     """Names and surnames (fuentes/nombres.json, from tools/nombres.py), or None if the town has none."""
     fichero = carpeta / "fuentes" / "nombres.json"
@@ -652,6 +707,7 @@ def main():
         "secciones": secciones, "ind": ind, "comp": comp, "pir": pir, "cambio_secciones": cambio,
         "nombres": nombres_de(carpeta, pir),
         "movilidad": movilidad_de(carpeta, instancia["nombre"]),
+        "movilidad_anual": movilidad_anual_de(carpeta),
         "fuentes": [{**m, **tablas_usadas.get(m["tabla"], {})} for m in fuentes_lista],
     }
     texto = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))

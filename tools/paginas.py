@@ -408,7 +408,7 @@ def inicio(D):
     if D.d.get("nombres"):
         N = D.d["nombres"]
         temas.append(("nombres", "/nombres", "Nombres y apellidos", f"{N['nombres']['h'][0]['t']} y {N['nombres']['m'][0]['t']}",
-                      f"los nombres más comunes de {D.M}. ¿Adivinamos el tuyo?"))
+                      f"los nombres más comunes de {D.M}, y los apellidos que son de aquí"))
     tarjetas_temas = "".join(
         f'<a class="caja tema" href="{href}"><span class="tema-t">{icono(k, 22)}{t}</span><b>{escape(b_)}</b><span>{escape(s)}</span><span class="ir">Ver {t.lower()} →</span></a>'
         for k, href, t, b_, s in temas)
@@ -867,6 +867,69 @@ def horas_texto(V):
     return f"Un día laborable, la hora con más salidas es de {s} a {s + 1} y la de más llegadas, de {e} a {e + 1}."
 
 
+def ano_texto(A, M):
+    """What stands out in the year, from the data: the quietest working month against the busiest, the oddest day."""
+    from datetime import date
+    meses = A["meses"]
+    lo, hi = min(meses, key=lambda m: m["salen"]), max(meses, key=lambda m: m["salen"])
+    nombre_mes = lambda m: MESES[int(m["mes"][5:]) - 1]
+    menos = min(A["dias"], key=lambda d: d[5])
+    x = date.fromisoformat(menos[0])
+    fest = A["festivos"].get(menos[0])
+    return (f"Entre semana, el mes más tranquilo es {nombre_mes(lo)}: salen unos {miles(lo['salen'])} viajes al día, un "
+            f"{round(100 * (1 - lo['salen'] / hi['salen']))} % menos que en {nombre_mes(hi)}, el de más. El día más raro del año fue el "
+            f"{DIAS_SEMANA[x.weekday()]} {x.day} de {MESES[x.month - 1]} de {x.year}{' (' + fest + ')' if fest else ''}: "
+            f"un {-menos[5]} % menos viajes que un {DIAS_SEMANA[x.weekday()]} normal.")
+
+
+def dias_raros(A, cuantos=8):
+    """The days furthest from the usual day of their weekday."""
+    from datetime import date
+    filas = ""
+    for d in sorted(A["dias"], key=lambda d: d[5])[:cuantos]:
+        x = date.fromisoformat(d[0])
+        fest = A["festivos"].get(d[0])
+        filas += (f'<li><span class="r-t">{DIAS_SEMANA[x.weekday()].capitalize()} {x.day} de {MESES[x.month - 1]} de {x.year}'
+                  f'{"<small>" + escape(fest) + "</small>" if fest else ""}</span>'
+                  f'<span class="r-v">{str(d[5]).replace("-", "−")} %<small>unos {miles(d[1])} viajes</small></span></li>')
+    return f'<ol class="ranking raros">{filas}</ol>'
+
+
+def meses_lista(A):
+    tope = max(m["salen"] for m in A["meses"])
+    filas = "".join(
+        f'<li><span class="r-i"></span><span class="r-t">{MESES[int(m["mes"][5:]) - 1].capitalize()} de {m["mes"][:4]}</span>'
+        f'<span class="r-b" aria-hidden="true"><i style="width:{100 * m["salen"] / tope:.1f}%"></i></span>'
+        f'<span class="r-v">{miles(m["salen"])}<small>{m["n"]} días</small></span></li>' for m in A["meses"])
+    return f'<ol class="ranking meses">{filas}</ol>'
+
+
+def seccion_ano(D):
+    A = D.d.get("movilidad_anual")
+    if not A:
+        return ""
+    M = D.M
+    nota = f'Ministerio de Transportes, estudio de movilidad con big data · <a href="{escape(A["pagina"])}">datos abiertos</a>'
+    periodo = f"de {fecha_iso(A['desde'])} de {A['desde'][:4]} a {fecha_iso(A['hasta'])} de {A['hasta'][:4]}"
+    return f"""
+<section id="ano">
+  <h2>Un año, día a día</h2>
+  <p class="intro">{escape(ano_texto(A, M))}</p>
+  <figure class="caja tarjeta ancha">
+    <h3>Viajes que salen de {escape(M)} cada día, {escape(periodo)}</h3>
+    <p class="nota">Cada cuadro es un día. El color dice cuánto se aparta de un día normal de la misma semana (la mediana de todos los
+    lunes, de todos los martes…). Pasa por encima para ver la cifra. {nota}</p>
+    <div class="lienzo calendario" data-grafico="calendario"></div>
+    <ul class="leyenda"></ul>
+  </figure>
+  <div class="tarjetas" style="margin-top:16px">
+    <figure class="caja tarjeta"><h3>Entre semana, mes a mes</h3><p class="nota">Viajes que salen de {escape(M)} un martes, miércoles o jueves, de media, sin contar festivos. {nota}</p>{meses_lista(A)}</figure>
+    <figure class="caja tarjeta"><h3>Los días más tranquilos</h3><p class="nota">Los días con menos viajes frente a un día normal de la misma semana. {nota}</p>{dias_raros(A)}</figure>
+  </div>
+  <p class="nota">Estos días son del método anterior del ministerio y no se pueden comparar con las cifras de arriba, que son del actual.</p>
+</section>"""
+
+
 def movilidad(D):
     V = D.d["movilidad"]
     M = D.M
@@ -913,6 +976,10 @@ def movilidad(D):
         f"se hace en los estudios de movilidad; el sábado y el domingo, aparte. Agosto, con los laborables que publica: {dias_texto(Gr['verano'])}."
         if Gr.get("verano") else "",
         f"<strong>Zonas.</strong> {escape(M)} es una zona propia en el estudio. Los pueblos pequeños van agrupados («y pueblos cercanos»).",
+        (f"<strong>Un año, día a día.</strong> Desde julio de 2025 el ministerio solo publica algunas semanas sueltas. Con el método "
+         f"anterior publicaba todos los días, hasta el 30 de junio de 2025: el año de julio de 2024 a junio de 2025 sale de esos días, "
+         f"cada uno comparado con la mediana de su día de la semana en ese año. Los festivos que se señalan son los nacionales, el Día "
+         f"de Andalucía y la Semana Santa.") if D.d.get("movilidad_anual") else "",
     ])
     return cabecera('<a href="/#temas">Temas</a> · Idas y venidas', h1, lead) + cifras(cif) + f"""
 <section>
@@ -945,6 +1012,7 @@ def movilidad(D):
     <figure class="caja tarjeta"><h3>Lejos: a más de 50 km</h3><p class="nota">Viajes que salen de {escape(M)} un día laborable hacia sitios a más de 50 km: unos {miles(V["lejos"]["total"])} al día. {nota}</p>{ranking_mov(V["lejos"])}</figure>
   </div>
 </section>
+{seccion_ano(D)}
 {met}"""
 
 
@@ -1037,7 +1105,7 @@ def nombres(D):
     loc = locales(N)
     h1 = f"{h['t']} y {m['t']}, {a1['t']} y {a2['t']}"
     lead = (f"Los nombres y apellidos más comunes de {escape(M)}, del registro de población de la Junta de Andalucía a {fecha(N['ieca']['fecha'])}. "
-            f"Y un juego: dinos si eres hombre o mujer y cuándo naciste, y te decimos cómo te llamas.")
+            f"Los apellidos que aquí son mucho más comunes que en la provincia, y cómo han cambiado los nombres de los recién nacidos.")
     cif = [
         (pct_mil(h["pm"]), f"de los hombres de {M} se llama {h['t']}" + (f" ({miles(h['n'])})" if h.get("n") else "")),
         (pct_mil(m["pm"]), f"de las mujeres se llama {m['t']}" + (f" ({miles(m['n'])})" if m.get("n") else "")),
@@ -1046,8 +1114,6 @@ def nombres(D):
     if loc:
         a, x = loc[0]
         cif.append((f"{miles(a['n'])} {a['t']}", f"en {M}: {decimal(100 * a['n'] / a['n_prov'], 0)} % de los de la provincia de {P}"))
-    sexos = '<button type="button" data-sexo="m" aria-pressed="false">Mujer</button><button type="button" data-sexo="h" aria-pressed="false">Hombre</button>'
-    decadas = "".join(f'<button type="button" data-decada="{d["k"]}" aria-pressed="false">{escape(d["t"])}</button>' for d in N["decadas"])
     loc_lista = "".join(
         f'<li><b>{escape(a["t"])}</b><span>{miles(a["n"])} en {escape(M)} de {miles(a["n_prov"])} en la provincia · '
         f'{decimal(x, 0)} veces más común aquí</span></li>' for a, x in loc[:8])
@@ -1076,25 +1142,14 @@ def nombres(D):
         "sobre los vecinos de cada sexo y los de apellidos, sobre todos. No publica un nombre si lo llevan menos de cinco personas.",
         "<strong>Cuántos.</strong> Las cifras de personas salen de buscar cada nombre y cada apellido en el IECA, que da cuántos lo llevan en "
         "cada municipio y en la provincia. Las de apellidos cuentan a quien lo lleva de primero o de segundo.",
-        f"<strong>El juego.</strong> No hay datos de nombres por edad en un pueblo, así que el nombre sale de los nacidos en la provincia de {P} "
-        f"en esa década, según el censo del INE a {fecha(N['ine']['fecha'])} (los 20 más comunes de cada sexo). Los apellidos no cambian con la edad: "
-        f"son los más comunes de {escape(M)} de primero y de segundo, por separado. La sección sale de la pirámide de edad del censo de "
-        f"{D.d['pir']['ano']}: la sección con más vecinos de tu sexo y tu edad. Nada de lo que eliges sale de tu navegador.",
+        f"<strong>Por década.</strong> No hay datos de nombres por edad en un pueblo: los de cada década son de los nacidos en la provincia de "
+        f"{P}, según el censo del INE a {fecha(N['ine']['fecha'])} (los 20 más comunes de cada sexo).",
         "<strong>Los bebés.</strong> De la Estadística de nombres de los recién nacidos andaluces del IECA, que da los 100 nombres más puestos "
         "cada año en cada provincia desde 1996. Para un pueblo solo da el más puesto, y solo si lo recibieron al menos cinco bebés.",
         "<strong>Tildes.</strong> Los registros guardan los nombres en mayúsculas, sin tildes y sin «del» o «de los»: «MARIA CARMEN» es "
         "María del Carmen. Aquí se escriben como se escriben.",
     ])
     return cabecera('<a href="/#temas">Temas</a> · Nombres y apellidos', h1, lead) + cifras(cif) + f"""
-<section id="adivina">
-  <h2>Si eres de {escape(M)}…</h2>
-  <p class="intro">Dos preguntas y te decimos cómo te llamas, cómo te apellidas y en qué parte del pueblo vives. O lo más probable, que no es lo mismo.</p>
-  <div class="caja adivina">
-    <div class="pregunta"><p id="p-sexo">Eres…</p><div class="cambiar" role="group" aria-labelledby="p-sexo">{sexos}</div></div>
-    <div class="pregunta"><p id="p-decada">Naciste…</p><div class="cambiar" role="group" aria-labelledby="p-decada">{decadas}</div></div>
-    <div class="adivina-res" aria-live="polite"><p class="adivina-espera">Elige las dos cosas.</p></div>
-  </div>
-</section>
 <section>
   <h2>Los nombres de {escape(M)}</h2>
   <p class="intro">Los más comunes entre quienes viven en {escape(M)}, de todas las edades. El porcentaje es sobre los vecinos de cada sexo.</p>
@@ -1128,6 +1183,10 @@ def fuentes_movilidad(D):
     V = D.d.get("movilidad")
     if not V:
         return ""
+    A = D.d.get("movilidad_anual")
+    anual = (f'<p>«Un año, día a día»: los mismos ficheros, todos los días del {escape(A["desde"])} al {escape(A["hasta"])} (método de '
+             f'enero de 2022 a junio de 2025). De cada uno se guardan solo los totales de {escape(D.M)} y la huella del fichero, en '
+             f'<code>movilidad-anual.json</code>.</p>') if A else ""
     return f"""
 <section>
   <h2>Idas y venidas</h2>
@@ -1135,7 +1194,7 @@ def fuentes_movilidad(D):
     <p><a href="{escape(V["pagina"])}">Estudio de movilidad con big data</a> del Ministerio de Transportes y Movilidad Sostenible, estudios básicos por
     municipios: un fichero por día con todos los viajes entre zonas de España. Se usan los días {escape(", ".join(V["dias"]))}; de cada fichero se guardan
     solo los viajes que salen de {escape(D.M)} o llegan a {escape(D.M)}, con la huella (SHA-256) del fichero entero en <code>movilidad.json</code>.
-    Descargados el {escape(V["descargado"])}.</p>
+    Descargados el {escape(V["descargado"])}.</p>{anual}
   </div>
 </section>"""
 
@@ -1259,7 +1318,7 @@ def escribir(publico, datos, version):
           if "casas_pct" in datos["ind"] else []),
         *([("/movilidad", "movilidad.html", "Idas y venidas", f"Cuántos viajes salen y entran en {M} cada día, a qué hora, adónde va la gente a trabajar o estudiar y de dónde viene, con los datos de móviles del Ministerio de Transportes.", movilidad(D), None)]
           if datos.get("movilidad") else []),
-        *([("/nombres", "nombres.html", "Nombres y apellidos", f"Los nombres y apellidos más comunes de {M}, y un juego: dinos cuándo naciste y te decimos cómo te llamas y dónde vives.", nombres(D), None)]
+        *([("/nombres", "nombres.html", "Nombres y apellidos", f"Los nombres y apellidos más comunes de {M}, los apellidos propios del pueblo y los nombres de los recién nacidos.", nombres(D), None)]
           if datos.get("nombres") else []),
         ("/fuentes", "fuentes.html", "Fuentes y método", "Las tablas del INE que usa Gente de Gines, sus años y cómo se calcula cada cifra.", fuentes(D), None),
     ]

@@ -392,49 +392,6 @@ document.querySelectorAll('figure.cien').forEach(fig => {
   sel0.addEventListener('change', () => { el.dataset.donde = sel0.value; cien(el); });
 });
 
-// ---------- "Si eres de Gines…": your likeliest name, surnames and section ----------
-function adivinar(caja) {
-  const N = D.nombres;
-  const sexo = caja.querySelector('[data-sexo][aria-pressed="true"]')?.dataset.sexo;
-  const k = caja.querySelector('[data-decada][aria-pressed="true"]')?.dataset.decada;
-  const res = caja.querySelector('.adivina-res');
-  if (!sexo || !k) return;
-  const d = N.decadas.find(x => x.k === k);
-  const lista = d[sexo];
-  const [nom, , pm] = lista[0];
-  const nacidos = sexo === 'h' ? 'hombres nacidos' : 'mujeres nacidas';
-  const cuando = d.desde ? `en los ${minus(d.t)}` : minus(d.t);
-  const p = v => num(v / 10, 1) + ' %';
-  const otros = lista.slice(1, 3).map(([t, , v]) => `${esc(t)} (${p(v)})`).join(' o ');
-  const aqui = N.nombres[sexo].find(x => x.t === nom);
-  const vecinos = aqui?.n ? ` En ${esc(D.municipio)} hay ${num(aqui.n)} ${sexo === 'h' ? 'vecinos' : 'vecinas'} que se llaman así.` : '';
-  // Surnames: the commonest first one, and the commonest second one that is not the same.
-  const ap = N.apellidos;
-  const a1 = ap.primero[0], a2 = ap.segundo.find(a => a.t !== a1.t);
-  const locales = ap.cualquiera.filter(a => a.pm_prov && a.pm / a.pm_prov >= 3).sort((a, b) => b.pm / b.pm_prov - a.pm / a.pm_prov).slice(0, 3);
-  const deAqui = locales.length ? ` ¿Tu familia es de ${esc(D.municipio)} de toda la vida? Entonces prueba con ${locales.map(a => esc(a.t)).join(', ').replace(/, ([^,]*)$/, ' o $1')}: aquí son mucho más comunes que en la provincia.` : '';
-  // Section: where most people of that sex and age live (census pyramid).
-  const cuenta = u => d.grupos.reduce((t, g) => t + (D.pir.v[u]['n' + sexo][g] || 0), 0);
-  const total = cuenta(G);
-  const n = NS.reduce((a, b) => cuenta(b) > cuenta(a) ? b : a);
-  const edades = d.grupos.length === 1 && D.pir.grupos[d.grupos[0]].endsWith('+') ? `de ${D.pir.grupos[d.grupos[0]].replace('+', '')} años o más`
-    : `de ${D.pir.grupos[d.grupos[0]].split('–')[0]} a ${D.pir.grupos[d.grupos.at(-1)].split('–')[1]} años`;
-  res.innerHTML = `
-    <p class="adivina-uno"><span>Te llamas</span> <b>${esc(nom)}</b></p>
-    <p>Hay un ${p(pm)} de probabilidades: así se llama 1 de cada ${num(Math.round(1000 / pm))} ${nacidos} en la provincia de ${esc(N.ine.provincia)} ${esc(cuando)}. Si no, ${otros}.${vecinos}</p>
-    <p class="adivina-uno"><span>te apellidas</span> <b>${esc(a1.t)} ${esc(a2.t)}</b></p>
-    <p>El ${p(a1.pm)} de los vecinos de ${esc(D.municipio)} lleva ${esc(a1.t)} de primer apellido, y el ${p(a2.pm)}, ${esc(a2.t)} de segundo.${deAqui}</p>
-    <p class="adivina-uno"><span>y vives en</span> <b><a href="/seccion/${n}">${esc(NOMBRE[n])}</a></b></p>
-    <p>Allí vive el ${num(100 * cuenta(n) / total, 0)} % de ${sexo === 'h' ? 'los hombres' : 'las mujeres'} de ${esc(D.municipio)} ${edades}: ${num(cuenta(n))} de ${num(total)}, según el censo de ${D.pir.ano}.</p>`;
-}
-document.querySelectorAll('.adivina').forEach(caja => caja.addEventListener('click', e => {
-  const b = e.target.closest('button[data-sexo], button[data-decada]');
-  if (!b) return;
-  const attr = b.dataset.sexo ? 'data-sexo' : 'data-decada';
-  caja.querySelectorAll(`[${attr}]`).forEach(x => x.setAttribute('aria-pressed', x === b));
-  adivinar(caja);
-}));
-
 // Trips per hour (Idas y venidas): leaving and arriving, for the chosen day.
 function horas(el) {
   const V = D.movilidad, g = el.dataset.grupo, H = V.horas[g];
@@ -460,7 +417,36 @@ document.querySelectorAll('.lienzo[data-grafico="horas"]').forEach(el => {
   });
 });
 
-const DIBUJA = { mapa, barras, evolucion, pilas, piramide, cien, horas };
+// A year day by day (Idas y venidas): one square per day, coloured by how far it is from the usual day of its weekday.
+const MESES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIAS_L = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const TRAMOS = [[-40, 'c-3', 'Más del 40 % menos'], [-20, 'c-2', '20–40 % menos'], [-8, 'c-1', '8–20 % menos'], [8, 'c0', 'Normal (±8 %)'],
+  [20, 'c1', '8–20 % más'], [Infinity, 'c2', 'Más del 20 % más']];
+function calendario(el) {
+  const A = D.movilidad_anual, dias = A.dias;
+  const fecha = s => new Date(s + 'T12:00:00Z'), wd = f => (f.getUTCDay() + 6) % 7;
+  const f0 = fecha(dias[0][0]), lunes0 = new Date(f0.getTime() - wd(f0) * 864e5);
+  const semanas = Math.ceil((fecha(dias.at(-1)[0]) - lunes0) / 864e5 / 7) + 1;
+  const izq = 22, arriba = 18, w = Math.max(ancho(el), izq + semanas * 11 + 4), lado = Math.floor((w - izq - 4) / semanas), h = arriba + 7 * lado + 4;
+  let c = '';
+  'LMXJVSD'.split('').forEach((l, i) => { if (i % 2 === 0) c += `<text x="${izq - 6}" y="${arriba + i * lado + lado * 0.75}" text-anchor="end">${l}</text>`; });
+  let mesAnt = -1;
+  for (const [d, salen, , , , rel] of dias) {
+    const f = fecha(d), k = Math.floor((f - lunes0) / 864e5 / 7), x = izq + k * lado, y = arriba + wd(f) * lado;
+    if (f.getUTCMonth() !== mesAnt && f.getUTCDate() <= 7) { mesAnt = f.getUTCMonth(); c += `<text x="${x}" y="${arriba - 5}">${MESES_C[mesAnt]}</text>`; }
+    const clase = TRAMOS.find(t => rel < t[0])[1], fest = A.festivos[d];
+    const normal = A.normal[wd(f)];
+    const txt = `${DIAS_L[wd(f)]} ${f.getUTCDate()} de ${MESES_L[f.getUTCMonth()]} de ${f.getUTCFullYear()}${fest ? ' (' + fest + ')' : ''}: salen unos ${num(salen)} viajes, `
+      + (Math.abs(rel) < 1 ? `como un ${DIAS_L[wd(f)]} normal` : `un ${num(Math.abs(rel))} % ${rel < 0 ? 'menos' : 'más'} que un ${DIAS_L[wd(f)]} normal (${num(normal)})`);
+    c += `<rect class="dia ${clase}${fest ? ' fest' : ''}" x="${x + 0.5}" y="${y + 0.5}" width="${lado - 1}" height="${lado - 1}" rx="2"><title>${esc(txt)}</title></rect>`;
+  }
+  el.innerHTML = svgTag(w, h, `Viajes que salen de ${D.municipio} cada día, del ${dias[0][0]} al ${dias.at(-1)[0]}`, c);
+  el.parentElement.querySelector('ul.leyenda').innerHTML = TRAMOS.map(t => `<li><span class="llave dia ${t[1]}"></span>${t[2]}</li>`).join('')
+    + '<li><span class="llave dia c0 fest"></span>Festivo</li>';
+}
+
+const DIBUJA = { mapa, barras, evolucion, pilas, piramide, cien, horas, calendario };
 const lienzos = [...document.querySelectorAll('.lienzo[data-grafico]')];
 function dibujarTodo() {
   for (const el of lienzos) {

@@ -50,11 +50,10 @@ sections 500 m apart is often the surprise.
   commonest surnames, and per name or surname how many carry it in the town and the province. A JSF web
   form, no download: `tools/nombres.py` drives it one search at a time, with a pause. Plus the INE
   workbook of names by decade of birth (20 per sex per province of birth): there are no names by age
-  for a town, so the "Si eres de Gines…" game takes the name from the province's births of that decade,
-  the surnames from the town and the section from the census pyramid. `/nombres` only exists where
+  for a town, so the decades table is the province's (a "Si eres de Gines…" game built on it was dropped
+  on 2026-12-18: everyone came out Manuel or Carmen). `/nombres` only exists where
   `fuentes/nombres.json` does. Accents and particles ("MARIA CARMEN" → María del Carmen) are added in
   `construir.py` (`ACENTOS`, `PARTICULAS`): add any new word there.
-- Ministerio de Transportes mobility study: Gines (41047) is its own zone. Not used yet.
 - Rent reference index (MIVAU) by section: shown on the ministry's map; no bulk download found yet.
 
 ## Site

@@ -7,6 +7,12 @@ const G = 'gines';
 const S = D.secciones;
 const NS = S.map(s => s.n);
 const LS = 'gente.seccion';
+// Section names (chosen in instancia.json from the neighbourhoods inside each); the INE only numbers them.
+const NOMBRE = Object.fromEntries(S.map(s => [s.n, s.nombre || `Sección ${s.n}`]));
+const BREVE = Object.fromEntries(S.map(s => [s.n, s.nombre ? s.nombre.split(' y ')[0] : `Sección ${s.n}`]));
+const titulo = n => S.find(s => s.n === n).nombre ? `${NOMBRE[n]} (sección ${n})` : `Sección ${n}`;
+const etiquetas = w => w >= 560 ? NOMBRE : BREVE;
+const anchoEtq = (w, px = 13) => Math.ceil(Math.max(...NS.map(n => anchoTexto(etiquetas(w)[n], px)), anchoTexto(D.municipio, px))) + 12;
 
 // ---------- numbers ----------
 const num = (v, d = 0) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -78,7 +84,7 @@ if (fija) {
   const calle = new URLSearchParams(location.search).get('calle');
   const aviso = document.getElementById('encontrada');
   if (calle && aviso && S.find(s => s.n === fija).calles.includes(calle)) {
-    aviso.textContent = `${calle} está en la sección ${fija}. La recordaremos como tu sección.`;
+    aviso.textContent = `${calle} está en ${titulo(fija)}. La recordaremos como tu sección.`;
     aviso.hidden = false;
     recordar(fija);
   }
@@ -96,7 +102,7 @@ document.querySelectorAll('.tu-botones').forEach(g => g.addEventListener('click'
 const svgTag = (w, h, label, body) =>
   `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 const ancho = el => Math.max(280, Math.round(el.clientWidth || el.parentElement.clientWidth || 600));
-const anchoTexto = (t, px = 13) => t.length * px * 0.56;
+function anchoTexto(t, px = 13) { return t.length * px * 0.56; }
 const bonito = (lo, hi, n = 4) => {  // round ticks covering lo..hi
   const paso0 = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(paso0 || 1));
   const paso = [1, 2, 2.5, 5, 10].map(m => m * mag).find(p => p >= paso0) || mag * 10;
@@ -142,12 +148,12 @@ function mapa(el) {
     const v = d ? d.v[s.n] : null;
     const fill = d ? (v == null ? 'var(--surface-soft)' : `var(--r${clase(v)})`) : solo ? (s.n === solo ? 'var(--tu)' : 'var(--r0)') : 'var(--r1)';
     const on = s.n === marcada ? ' on' : '';
-    const titulo = d ? `Sección ${s.n}: ${fmt(v, d.u)}` : `Sección ${s.n}`;
-    cuerpo += `<path class="seccion${on}" data-n="${s.n}" fill="${fill}" d="M${q.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L')}Z"><title>${esc(titulo)}</title></path>`;
-    const conValor = d && w >= 520;  // on a phone the small sections have no room for the figure
+    const nota = d ? `${titulo(s.n)}: ${fmt(v, d.u)}` : titulo(s.n);
+    cuerpo += `<path class="seccion${on}" data-n="${s.n}" fill="${fill}" d="M${q.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L')}Z"><title>${esc(nota)}</title></path>`;
+    const conValor = d ? w >= 520 : (s.nombre && w >= 420);  // on a phone the small sections have no room for more than the number
     const tono = (d && v != null && clase(v) >= 3) || (solo && s.n === solo) ? 'num claro' : 'num';
     cuerpo += `<text class="${tono}" x="${cx.toFixed(0)}" y="${(cy - (conValor ? 7 : 0)).toFixed(0)}" text-anchor="middle" dominant-baseline="middle">${s.n}</text>`;
-    if (conValor) cuerpo += `<text class="${tono}" style="font-size:12px;font-weight:600" x="${cx.toFixed(0)}" y="${(cy + 10).toFixed(0)}" text-anchor="middle" dominant-baseline="middle">${esc(corto(v, d.u))}</text>`;
+    if (conValor) cuerpo += `<text class="${tono}" style="font-size:12px;font-weight:600" x="${cx.toFixed(0)}" y="${(cy + 10).toFixed(0)}" text-anchor="middle" dominant-baseline="middle">${esc(d ? corto(v, d.u) : BREVE[s.n])}</text>`;
   }
   // the selected section on top, so its outline is not hidden by its neighbours
   el.innerHTML = svgTag(w, Math.round(H), d ? `Mapa de las secciones de ${D.municipio}: ${d.t}` : `Mapa de las ${S.length} secciones de ${D.municipio}`, cuerpo);
@@ -167,7 +173,7 @@ function mapa(el) {
 function barras(el) {
   const d = D.ind[el.dataset.clave];
   const conN = d.n && ancho(el) >= 480;  // how many people, when the table counts them
-  const w = ancho(el), fila = 30, arriba = 22, izq = 82, der = conN ? 178 : 86;
+  const w = ancho(el), fila = 30, arriba = 22, izq = anchoEtq(w), der = conN ? 178 : 86, E = etiquetas(w);
   const vals = NS.map(n => d.v[n]), g = d.v[G];
   const tope = Math.max(...vals.filter(v => v != null), g ?? 0) * 1.04 || 1;
   const Xv = v => izq + v / tope * (w - izq - der);
@@ -175,12 +181,12 @@ function barras(el) {
   NS.forEach((n, i) => {
     const y = arriba + i * fila, v = d.v[n], on = n === sel ? ' on' : '';
     c += `<g data-n="${n}"><rect class="fondo" x="${izq}" y="${y + 5}" width="${w - izq - der}" height="${fila - 10}" rx="5"/>`;
-    c += `<text class="etq${on}" x="0" y="${y + fila / 2 + 4}">Sección ${n}</text>`;
+    c += `<text class="etq${on}" x="0" y="${y + fila / 2 + 4}">${esc(E[n])}</text>`;
     if (v == null) c += `<text class="oculto-ine" x="${izq + 8}" y="${y + fila / 2 + 4}">oculto por el INE</text>`;
     else c += `<rect class="barra${on}" x="${izq}" y="${y + 5}" width="${Math.max(2, Xv(v) - izq).toFixed(1)}" height="${fila - 10}" rx="5"/>`
       + `<text class="valor${on}" x="${w - der + 8}" y="${y + fila / 2 + 4}">${esc(fmt(v, d.u))}`
       + (conN && d.n[n] != null ? `<tspan class="cuenta" dx="8">${num(d.n[n])} ${esc(d.quien)}</tspan>` : '') + `</text>`;
-    c += `<title>Sección ${n}: ${esc(fmt(v, d.u))}${d.n && d.n[n] != null ? ` · ${num(d.n[n])} ${esc(d.quien)} de ${num(d.de[n])}` : ''}</title></g>`;
+    c += `<title>${esc(titulo(n))}: ${esc(fmt(v, d.u))}${d.n && d.n[n] != null ? ` · ${num(d.n[n])} ${esc(d.quien)} de ${num(d.de[n])}` : ''}</title></g>`;
   });
   const h = arriba + NS.length * fila + 4;
   if (g != null) {
@@ -217,20 +223,20 @@ function evolucion(el) {
   };
   const orden = [...NS].sort((a, b) => (a === sel) - (b === sel));
   c += `<path class="linea gines-l" d="${linea(G)}"><title>${esc(D.municipio)}</title></path>`;
-  for (const n of orden) c += `<path class="linea${n === sel ? ' on' : ''}" data-n="${n}" d="${linea(n)}"><title>Sección ${n}</title></path>`;
+  for (const n of orden) c += `<path class="linea${n === sel ? ' on' : ''}" data-n="${n}" d="${linea(n)}"><title>${esc(titulo(n))}</title></path>`;
   // end labels, pushed apart so they do not overlap
   const ult = anos[anos.length - 1];
   const etqs = NS.filter(n => d.serie[n][ult] != null).map(n => ({ n, y: Y(d.serie[n][ult]) })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < etqs.length; i++) if (etqs[i].y - etqs[i - 1].y < 13) etqs[i].y = etqs[i - 1].y + 13;
   const exceso = etqs.length ? etqs[etqs.length - 1].y - (h - m.b) : 0;
   if (exceso > 0) etqs.forEach(e => { e.y -= exceso; });
-  for (const e of etqs) c += `<text class="etq${e.n === sel ? ' on' : ''}" data-n="${e.n}" x="${w - m.r + 6}" y="${(e.y + 4).toFixed(1)}">${e.n}</text>`;
+  for (const e of etqs) c += `<text class="etq${e.n === sel ? ' on' : ''}" data-n="${e.n}" x="${w - m.r + 6}" y="${(e.y + 4).toFixed(1)}">${e.n}<title>${esc(titulo(e.n))}</title></text>`;
   el.innerHTML = svgTag(w, h, `${d.t}, ${anos[0]}–${ult}, en cada sección`, c);
   const leyenda = el.parentElement.querySelector('ul.leyenda') || el.insertAdjacentElement('afterend', document.createElement('ul'));
   leyenda.className = 'leyenda';
-  leyenda.innerHTML = `<li><span class="llave larga" style="background:var(--r2)"></span>Cada sección (número al final)</li>`
+  leyenda.innerHTML = `<li><span class="llave larga" style="background:var(--r2)"></span>Cada sección (su número al final: ${NS.map(n => `${n} ${BREVE[n]}`).join(', ')})</li>`
     + `<li><span class="llave larga" style="background:none;border-top:2px dashed var(--ink);border-radius:0;height:0;vertical-align:3px"></span>${esc(D.municipio)}</li>`
-    + (sel ? `<li><span class="llave larga" style="background:var(--tu)"></span>Sección ${sel}</li>` : '');
+    + (sel ? `<li><span class="llave larga" style="background:var(--tu)"></span>${esc(titulo(sel))}</li>` : '');
 }
 
 function pilas(el) {
@@ -238,12 +244,12 @@ function pilas(el) {
   const solo = +el.dataset.solo || null;
   const filas = solo ? [solo, G] : [...NS, G];
   const conN = !!c0.n;
-  const w = ancho(el), fila = conN ? 46 : 34, izq = conN ? 100 : 82;
+  const w = ancho(el), fila = conN ? 46 : 34, izq = Math.max(conN ? 100 : 0, anchoEtq(w)), E = etiquetas(w);
   let c = '';
   filas.forEach((u, i) => {
     const y = i * fila + (u === G ? 8 : 0), v = c0.v[u], on = u === sel ? ' on' : '';
     let x = izq;
-    const etq = u === G ? D.municipio : `Sección ${u}`;
+    const etq = u === G ? D.municipio : E[u];
     c += `<g${u === G ? '' : ` data-n="${u}"`}><text class="etq${on}" x="0" y="${y + fila / 2 + (conN ? -2 : 4)}" ${u === G ? 'style="fill:var(--ink)"' : ''}>${esc(etq)}</text>`;
     if (conN && c0.total[u] != null) c += `<text x="0" y="${y + fila / 2 + 13}" style="font-size:12px">${num(c0.total[u])} personas</text>`;
     const total = c0.partes.reduce((a, p) => a + (v[p.k] || 0), 0);
@@ -294,15 +300,90 @@ function piramide(el) {
     c += `<path class="contorno" d="${paso(Xh, g.h)}"/><path class="contorno" d="${paso(Xm, g.m)}"/>`;
   }
   const h = arriba + n * fila + 4;
-  el.innerHTML = svgTag(w, h, `Pirámide de edad de ${u === G ? D.municipio : 'la sección ' + u}`, c);
+  el.innerHTML = svgTag(w, h, `Pirámide de edad de ${u === G ? D.municipio : NOMBRE[u]}`, c);
   const fig = el.closest('figure');
-  if (!el.dataset.solo) fig.querySelector('h3').textContent = `Pirámide de edad: ${u === G ? D.municipio + ' entero' : 'sección ' + u}`;
+  if (!el.dataset.solo) fig.querySelector('h3').textContent = `Pirámide de edad: ${u === G ? D.municipio + ' entero' : titulo(u)}`;
   fig.querySelector('ul.leyenda').innerHTML = `<li><span class="llave" style="background:var(--cobalt)"></span>Hombres</li><li><span class="llave" style="background:var(--albero)"></span>Mujeres</li>`
     + (u !== G ? `<li><span class="llave larga" style="background:none;border:1.5px solid var(--ink);height:8px"></span>${esc(D.municipio)} entero</li>` : '<li>Marca una sección arriba para verla junto a la de todo el pueblo.</li>')
     + `<li>Cada barra: parte de la población (%) con esa edad y sexo.</li>`;
 }
 
-const DIBUJA = { mapa, barras, evolucion, pilas, piramide };
+// ---------- Gines as 100 neighbours ----------
+const CIEN = {
+  edad: {
+    base: 'vecinos',
+    partes: [['menos de 15 años', [0, 3]], ['de 15 a 29 años', [3, 6]], ['de 30 a 64 años', [6, 13]], ['65 años o más', [13, 18]]],
+    frase: (q, x) => `${q[3]} de cada 100 vecinos de ${x} tienen 65 años o más, y ${q[0]} menos de 15`,
+  },
+  nacimiento: {
+    base: 'vecinos', comp: 'nacimiento',
+    textos: ['nacieron en ' + D.municipio, 'en otro pueblo de la provincia', 'en otra provincia de la comunidad', 'en otra comunidad', 'en el extranjero'],
+    frase: (q, x) => `De cada 100 vecinos de ${x}, ${q[0]} nacieron en ${D.municipio} y ${q[1]} en otro pueblo de la provincia`,
+  },
+  actividad: {
+    base: 'vecinos de 16 años o más', comp: 'actividad',
+    textos: ['trabajan', 'están en paro', 'cobran una pensión de jubilación o incapacidad', 'estudian', 'en otra situación (en casa, sin pensión…)'],
+    frase: (q, x) => `De cada 100 vecinos de ${x} con 16 años o más, ${q[0]} trabajan y ${q[1]} están en paro`,
+  },
+  estudios: {
+    base: 'vecinos de 15 años o más', comp: 'estudios',
+    textos: ['con estudios superiores', 'con bachillerato o FP de grado medio', 'con la ESO o similar', 'con primaria o menos'],
+    frase: (q, x) => `De cada 100 vecinos de ${x} con 15 años o más, ${q[0]} tienen estudios superiores`,
+  },
+};
+function aCien(valores) {  // whole figures adding up to 100 (largest remainder)
+  const total = valores.reduce((a, v) => a + v, 0);
+  const exactos = valores.map(v => v / total * 100);
+  const q = exactos.map(Math.floor);
+  let falta = 100 - q.reduce((a, v) => a + v, 0);
+  exactos.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (falta > 0) { q[i]++; falta--; } });
+  return q;
+}
+function cien(el) {
+  const T = CIEN[el.dataset.tema], u = el.dataset.donde;
+  const donde = u === G ? D.municipio : NOMBRE[u];
+  let partes, cuentas, fuente;
+  if (el.dataset.tema === 'edad') {
+    const v = D.pir.v[u];
+    cuentas = T.partes.map(([, [a, b]]) => { let t = 0; for (let i = a; i < b; i++) t += (v.nh[i] || 0) + (v.nm[i] || 0); return t; });
+    partes = T.partes.map(([t]) => t);
+    fuente = { ano: D.pir.ano, tabla: D.pir.tabla };
+  } else {
+    const c0 = D.comp[T.comp];
+    cuentas = c0.partes.map(p => c0.n[u][p.k] || 0);
+    // the sentences follow the parts' order; if a part was dropped (empty everywhere), fall back to the labels
+    partes = c0.partes.length === T.textos.length ? T.textos : c0.partes.map(p => p.t);
+    fuente = c0;
+  }
+  const q = aCien(cuentas);
+  const total = cuentas.reduce((a, v) => a + v, 0);
+  const w = ancho(el), cols = 10, lado = Math.min(44, Math.floor(Math.min(w, 460) / cols));
+  const fig = el.closest('figure');
+  // one figure per person: head and shoulders
+  const persona = (x, y, s, color, i) => `<g style="transition-delay:${i * 6}ms"><circle cx="${x + s / 2}" cy="${y + s * 0.27}" r="${s * 0.17}" fill="${color}"/>`
+    + `<path d="M${x + s * 0.2},${y + s * 0.94}v-${s * 0.18}a${s * 0.3},${s * 0.3} 0 0 1 ${s * 0.6},0v${s * 0.18}z" fill="${color}"/></g>`;
+  let c = '', i = 0;
+  q.forEach((k, j) => { for (let m = 0; m < k; m++, i++) c += persona((i % cols) * lado, Math.floor(i / cols) * lado, lado, PALETA[j], i); });
+  el.innerHTML = svgTag(cols * lado, cols * lado, `${donde} como 100 vecinos: ${q.map((k, j) => `${k} ${partes[j]}`).join(', ')}`, c);
+  fig.querySelector('.cien-frase').textContent = T.frase(q, donde) + '.';
+  fig.querySelector('p.nota').innerHTML = `Cada figura: ${num(total / 100, 0)} ${T.base}. Censo anual ${fuente.ano} · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=${fuente.tabla}">INE, tabla ${fuente.tabla}</a>`;
+  fig.querySelector('.cien-leyenda').innerHTML = q.map((k, j) => `<li><b style="color:${PALETA[j]}">${k}</b><span>${esc(partes[j])}<small>${num(cuentas[j])} personas</small></span></li>`).join('');
+}
+document.querySelectorAll('figure.cien').forEach(fig => {
+  const el = fig.querySelector('.lienzo');
+  fig.querySelector('.cambiar').addEventListener('click', e => {
+    const b = e.target.closest('button[data-cien]');
+    if (!b) return;
+    fig.querySelectorAll('button[data-cien]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    el.dataset.tema = b.dataset.cien;
+    cien(el);
+  });
+  const sel0 = fig.querySelector('select');
+  if (sel) { sel0.value = String(sel); el.dataset.donde = String(sel); }
+  sel0.addEventListener('change', () => { el.dataset.donde = sel0.value; cien(el); });
+});
+
+const DIBUJA = { mapa, barras, evolucion, pilas, piramide, cien };
 const lienzos = [...document.querySelectorAll('.lienzo[data-grafico]')];
 function dibujarTodo() {
   for (const el of lienzos) {

@@ -14,6 +14,7 @@ Todo sale de tablas públicas del INE, solo totales por sección: nunca datos de
     python3 -I tools/descargar.py gines        # tablas del INE, recortadas a Gines, en instancias/gines/fuentes/
     python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
     .venv/bin/python -I tools/secciones.py gines   # límites de las secciones, en instancias/gines/secciones.geojson
+    python3 -I tools/barrios.py gines          # barrios de OpenStreetMap en cada sección, en instancias/gines/barrios.json
     python3 -I tools/construir.py gines        # public/datos.json y todas las páginas
 
 `descargar.py` busca la primera vez qué tabla del INE es la de la provincia y guarda sus números en
@@ -30,7 +31,8 @@ Las fuentes son nacionales: el mismo código sirve para cualquier municipio de E
     mkdir instancias/mipueblo
     echo '{"slug": "mipueblo", "nombre": "Mi Pueblo", "municipio_ine": "41XXX"}' > instancias/mipueblo/instancia.json
 
-y los tres pasos de arriba con `mipueblo`. `"lugares"` (opcional) es un GeoJSON de calles y lugares
+y los pasos de arriba con `mipueblo`. El INE solo numera las secciones: `"nombres"` en `instancia.json`
+(opcional) les da nombre, a partir de los barrios de `barrios.json`. `"lugares"` (opcional) es un GeoJSON de calles y lugares
 para decir qué hay en cada sección; en Gines, el del [Callejero](https://callejero.gines.city).
 Los titulares salen de los datos; los textos fijos están en `tools/paginas.py` y `tools/construir.py`.
 

@@ -105,11 +105,23 @@ class Datos:
         con = [n for n in self.ns if self.val(k, n) is not None]
         return min(con, key=lambda n: self.val(k, n)), max(con, key=lambda n: self.val(k, n))
 
+    def nom(self, n):
+        """'Villanueva', or 'la sección 3' where the instance names no sections."""
+        return self.secc[n].get("nombre") or f"la sección {n}"
+
+    def Nom(self, n):
+        t = self.nom(n)
+        return t[0].upper() + t[1:]
+
+    def titulo(self, n):
+        """'Villanueva (sección 3)' or 'Sección 3'."""
+        return f"{self.secc[n]['nombre']} (sección {n})" if self.secc[n].get("nombre") else f"Sección {n}"
+
     def rango(self, k):
         """'de 12.593 € en la sección 1 a 21.440 € en la 7' (del … al … for percentages)."""
         a, b = self.extremos(k)
         de, a_ = ("del", "al") if self.i(k)["u"] == "pct" else ("de", "a")
-        return f"{de} {self.f(k, a)} en la sección {a} {a_} {self.f(k, b)} en la {b}"
+        return f"{de} {self.f(k, a)} en {self.nom(a)} {a_} {self.f(k, b)} en {self.nom(b)}"
 
     def rango_corto(self, k):
         a, b = self.extremos(k)
@@ -131,7 +143,7 @@ def menu_lateral(ruta):
 
     grupos = [
         ("Temas", [(k, href, t) for k, href, t in TEMAS]),
-        ("Secciones", [("seccion", f"/seccion/{n}", f"Sección {n}") for n in SECCIONES]),
+        ("Secciones", [("seccion", f"/seccion/{n}", f"{n} · {NOMBRES[n]}" if NOMBRES.get(n) else f"Sección {n}") for n in SECCIONES]),
         ("Sobre esta web", [("fuentes", "/fuentes", "Fuentes y método"), ("codigo", "https://github.com/Gines-City/gente", "Código abierto", True)]),
         ("gines.city", [("transparencia", "https://transparencia.gines.city/", "Transparencia Ciudadana", True),
                         ("callejero", "https://callejero.gines.city/", "Callejero de Gines", True),
@@ -294,7 +306,9 @@ def mapa(D, claves, ir=False, solo=None, titulo=None):
 
 
 def tu_seccion(D):
-    botones = "".join(f'<button type="button" data-n="{n}" aria-pressed="false">{n}</button>' for n in D.ns)
+    botones = "".join(f'<button type="button" data-n="{n}" aria-pressed="false" title="{escape(D.titulo(n))}">{n}'
+                      + (f'<span class="tu-nom"> {escape(D.secc[n]["nombre"].split(" y ")[0])}</span>' if D.secc[n].get("nombre") else "")
+                      + '</button>' for n in D.ns)
     return (f'<div class="tu" role="group" aria-label="Marcar tu sección en los gráficos"><span>Marca tu sección:</span>'
             f'<div class="tu-botones">{botones}</div><span class="tu-ayuda">o búscala por tu calle arriba.</span></div>')
 
@@ -344,15 +358,15 @@ def evolucion_texto(D, k, sujeto):
     bajos, altos = set(puesto(min)), set(puesto(max))
     extra = []
     if len(bajos) == 1:
-        extra.append(f"la sección {next(iter(bajos))} es la más baja todos los años")
+        extra.append(f"{D.nom(next(iter(bajos)))} es la más baja todos los años")
     elif len(bajos) == 2:
         x, y = sorted(bajos)
-        extra.append(f"la más baja es siempre la {x} o la {y}")
+        extra.append(f"la más baja es siempre {D.nom(x)} o {D.nom(y)}")
     if len(altos) == 1:
-        extra.append(f"la {next(iter(altos))}, la más alta" if extra else f"la sección {next(iter(altos))} es la más alta todos los años")
+        extra.append(f"{D.nom(next(iter(altos)))}, la más alta" if extra else f"{D.nom(next(iter(altos)))} es la más alta todos los años")
     elif len(altos) == 2:
         x, y = sorted(altos)
-        extra.append(f"la más alta, la {x} o la {y}" if extra else f"la más alta es siempre la {x} o la {y}")
+        extra.append(f"la más alta, {D.nom(x)} o {D.nom(y)}" if extra else f"la más alta es siempre {D.nom(x)} o {D.nom(y)}")
     return frase + ("; " + ", y ".join(extra) if extra else "") + "."
 
 
@@ -365,7 +379,7 @@ def inicio(D):
     r_a, r_b = D.extremos("renta_persona")
     veces = D.val("renta_persona", r_b) / D.val("renta_persona", r_a)
     temas.append(("renta", "/renta", "Renta", f"{decimal(veces)} veces",
-                  f"más renta por persona en la sección {r_b} que en la {r_a}"))
+                  f"más renta por persona en {D.nom(r_b)} que en {D.nom(r_a)}"))
     temas.append(("trabajo", "/trabajo", "Trabajo", D.rango_corto("paro"), "de paro, según la sección"))
     temas.append(("estudios", "/estudios", "Estudios", D.rango_corto("superior"), "con estudios superiores, según la sección"))
     temas.append(("edad", "/edad", "Edad y hogares", D.rango_corto("edad_media"), "de edad media, según la sección"))
@@ -374,7 +388,8 @@ def inicio(D):
         f'<a class="caja tema" href="{href}"><span class="tema-t">{icono(k, 22)}{t}</span><b>{escape(b_)}</b><span>{escape(s)}</span><span class="ir">Ver {t.lower()} →</span></a>'
         for k, href, t, b_, s in temas)
     secciones = "".join(
-        f'<a class="caja tema" href="/seccion/{n}"><span class="tema-t">{icono("seccion", 22)}Sección {n}</span>'
+        f'<a class="caja tema" href="/seccion/{n}"><span class="tema-t">{icono("seccion", 22)}{escape(D.secc[n].get("nombre") or f"Sección {n}")}</span>'
+        f'<span class="tema-sub">Sección {n}</span>'
         f'<span>{escape(D.f("poblacion", n))} habitantes · {escape(D.f("renta_persona", n))} por persona</span>'
         f'<span>{escape(", ".join(D.secc[n]["lugares"][:3]))}</span><span class="ir">Ver la sección →</span></a>'
         for n in D.ns)
@@ -387,6 +402,7 @@ def inicio(D):
   </div>
   {mapa(D, [], ir=True)}
 </div>
+{cien(D)}
 <section id="temas">
   <h2>Por temas</h2>
   <p class="intro">Cada tema compara las {len(D.ns)} secciones entre sí y con {escape(D.M)} entero.</p>
@@ -400,6 +416,31 @@ def inicio(D):
     return cuerpo
 
 
+def cien(D):
+    """Gines as 100 neighbours: 100 figures coloured by age, birthplace, activity or education (drawn by gente.js)."""
+    temas = [("edad", "Edad"), ("nacimiento", "Dónde nacieron"), ("actividad", "Trabajo"), ("estudios", "Estudios")]
+    botones = "".join(f'<button type="button" data-cien="{k}" aria-pressed="{"true" if i == 0 else "false"}">{t}</button>'
+                      for i, (k, t) in enumerate(temas))
+    opciones = f'<option value="{G}">{escape(D.M)} entero</option>' + "".join(
+        f'<option value="{n}">{escape(D.titulo(n))}</option>' for n in D.ns)
+    return f"""<section id="cien">
+  <h2>Si {escape(D.M)} fuera 100 vecinos</h2>
+  <p class="intro">Los {D.f("poblacion", G)} vecinos de {escape(D.M)}, en 100 figuras: cada una vale por unas {miles(round(D.val("poblacion", G) / 100))} personas. Cambia de tema o mira solo una sección.</p>
+  <figure class="caja tarjeta ancha cien">
+    <h3 class="cien-frase" aria-live="polite">{escape(D.M)} en 100 vecinos</h3>
+    <div class="cien-mandos">
+      <div class="cambiar" role="group" aria-label="Qué mirar">{botones}</div>
+      <label class="cien-donde">Dónde <select id="cien-donde">{opciones}</select></label>
+    </div>
+    <p class="nota"></p>
+    <div class="cien-cuerpo">
+      <div class="lienzo" data-grafico="cien" data-tema="edad" data-donde="{G}"></div>
+      <ul class="cien-leyenda"></ul>
+    </div>
+  </figure>
+</section>"""
+
+
 def renta(D):
     k = "renta_persona"
     a, b = D.extremos(k)
@@ -409,7 +450,7 @@ def renta(D):
             f"otros registros. Cifras de {A}, netas: después de impuestos y cotizaciones.")
     c = cifras([
         (D.f(k, G), f"renta neta media por persona en {D.M}"),
-        (f"{decimal(D.val(k, b) / D.val(k, a))} veces", f"más en la sección {b} que en la {a}"),
+        (f"{decimal(D.val(k, b) / D.val(k, a))} veces", f"más en {D.nom(b)} que en {D.nom(a)}"),
         (D.rango_corto("bajo60"), "por debajo del 60 % de la mediana española"),
         (D.f("pensiones_renta", G), "de la renta son pensiones"),
     ])
@@ -657,7 +698,9 @@ def seccion(D, n):
     anterior = f'<a href="/seccion/{n - 1}">← Sección {n - 1}</a>' if n - 1 in D.secc else "<span></span>"
     siguiente = f'<a href="/seccion/{n + 1}">Sección {n + 1} →</a>' if n + 1 in D.secc else "<span></span>"
     lugares = (f"Por aquí: {', '.join(s['lugares'])} y {s['num_lugares'] - len(s['lugares'])} lugares más." if s["lugares"] else "")
-    lead = f"{D.f('poblacion', n)} habitantes ({D.i('poblacion')['ano']}). {escape(lugares)}"
+    barrios = s.get("barrios") or []
+    en = f"Sección {n} del INE, con {', '.join(barrios[:-1]) + ' y ' + barrios[-1] if len(barrios) > 1 else barrios[0]}. " if barrios else ""
+    lead = f"{escape(en)}{D.f('poblacion', n)} habitantes ({D.i('poblacion')['ano']}). {escape(lugares)}"
     c = cifras([
         (D.f("renta_persona", n), f"renta por persona ({D.f('renta_persona', G)} en {D.M})"),
         (D.f("paro", n), f"de paro ({D.f('paro', G)} en {D.M})"),
@@ -665,27 +708,27 @@ def seccion(D, n):
         (D.f("edad_media", n), f"de edad media ({D.f('edad_media', G)})"),
     ])
     graficos = "".join([
-        tarjeta(D, "piramide", "pir", titulo=f"Pirámide de edad de la sección {n}", solo=n),
+        tarjeta(D, "piramide", "pir", titulo=f"Pirámide de edad de {D.nom(n)}", solo=n),
         tarjeta(D, "pilas", "fuentes", solo=n),
         tarjeta(D, "pilas", "actividad", solo=n),
         tarjeta(D, "pilas", "estudios", solo=n),
         tarjeta(D, "pilas", "nacimiento", solo=n),
         tarjeta(D, "pilas", "ocupacion", solo=n),
     ])
-    return f"""<p class="antetitulo"><a href="/#secciones">Secciones</a> · {escape(s["id"])}</p>
+    return f"""<p class="antetitulo"><a href="/#secciones">Secciones</a> · Sección {n} · {escape(s["id"])}</p>
 <div class="hero">
   <div>
-    <h1>Sección {n}</h1>
+    <h1>{escape(D.secc[n].get("nombre") or f"Sección {n}")}</h1>
     <p class="lead">{lead}</p>
     <p class="encontrada" id="encontrada" role="status" hidden></p>
     <p><button type="button" class="v2-pill-claro" id="es-mia" aria-pressed="false">Es mi sección</button></p>
     {c}
   </div>
-  {mapa(D, [], ir=True, solo=n, titulo=f"Dónde está la sección {n}")}
+  {mapa(D, [], ir=True, solo=n, titulo=f"Dónde está {D.nom(n)}")}
 </div>
 <section>
   <h2>Todas las cifras</h2>
-  <p class="intro">Cada cifra de la sección {n} junto a la de {escape(D.M)} entero. Entre paréntesis, el año de cada dato.</p>
+  <p class="intro">Cada cifra de {escape(D.nom(n))} junto a la de {escape(D.M)} entero. Entre paréntesis, el año de cada dato.</p>
   <div class="caja scroll"><table class="ficha-datos">
     <thead><tr><th scope="col">Cifra</th><th scope="col" class="n">Sección {n}</th><th scope="col" class="n">{escape(D.M)}</th><th scope="col">Diferencia</th></tr></thead>
     <tbody>{"".join(filas)}</tbody>
@@ -740,6 +783,9 @@ def fuentes(D):
     el censo anual de población, antes. Cada cifra dice de qué año es.</p>
     <p><strong>Lo que el INE no publica.</strong> Cuando una cifra correspondería a muy pocas personas, el INE la oculta para que nadie pueda ser
     reconocido. Aquí se muestra como «—», nunca se estima.</p>
+    <p><strong>Los nombres de las secciones.</strong> El INE solo las numera. Los nombres que usa esta web
+    son de barrios y urbanizaciones que <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> sitúa dentro de cada
+    sección; no son oficiales, y una sección tiene más barrios que los de su nombre (los demás salen en su página).</p>
     <p><strong>Las calles de cada sección.</strong> Salen del <a href="https://callejero.gines.city">Callejero de Gines</a>: cada calle, plaza o
     edificio se asigna a la sección por la que pasa la mayor parte de su trazado.</p>
     <p><strong>Para reutilizar.</strong> Todas las cifras están en <a href="/datos.json">datos.json</a> (CC BY 4.0, citando al INE como fuente
@@ -756,13 +802,15 @@ def no_encontrada():
 
 
 SECCIONES = []
+NOMBRES = {}
 
 
 def escribir(publico, datos, version):
     """Write every page under public/; returns the paths written."""
-    global SECCIONES
+    global SECCIONES, NOMBRES
     D = Datos(datos)
     SECCIONES = D.ns
+    NOMBRES = {n: D.secc[n].get("nombre") for n in D.ns}
     M = D.M
     paginas = [
         ("/", "index.html", SITIO, f"Quién vive en cada parte de {M}: renta, trabajo, estudios, edad y origen en sus {len(D.ns)} secciones censales, con datos del INE.", inicio(D), None),
@@ -774,8 +822,8 @@ def escribir(publico, datos, version):
         ("/fuentes", "fuentes.html", "Fuentes y método", "Las tablas del INE que usa Gente de Gines, sus años y cómo se calcula cada cifra.", fuentes(D), None),
     ]
     for n in D.ns:
-        paginas.append((f"/seccion/{n}", f"seccion/{n}.html", f"Sección {n}",
-                        f"Renta, trabajo, estudios, edad y origen de la sección censal {n} de {M}, comparados con el pueblo entero.", seccion(D, n), n))
+        paginas.append((f"/seccion/{n}", f"seccion/{n}.html", D.titulo(n),
+                        f"Renta, trabajo, estudios, edad y origen de {D.nom(n)}, sección censal {n} de {M}, comparados con el pueblo entero.", seccion(D, n), n))
     escritas = []
     for ruta, fichero, titulo, desc, cuerpo, n in paginas:
         destino = Path(publico) / fichero

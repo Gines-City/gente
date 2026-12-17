@@ -1,24 +1,34 @@
 {
-  "slug": "gines",
-  "nombre": "Gines",
-  "provincia": "Sevilla",
-  "municipio_ine": "41047",
-  "web": "https://gentede.gines.city",
-  "lugares": "https://callejero.gines.city/lugares.geojson",
-  "tablas_ine": {
-    "Indicadores de renta media y mediana": 31205,
-    "Distribución por fuente de ingresos": 31206,
-    "Índice de Gini y Distribución de la renta P80/P20": 37716,
-    "Indicadores demográficos": 31213,
-    "Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo": 31210,
-    "Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo": 31207,
-    "Población de 15 y más años por sexo y nivel de estudios (agrupado)": 66801,
-    "Población de 16 y más años por sexo y relación con la actividad (agrupado)": 66803,
-    "Población por sexo y edad (grupos quinquenales)": 69261,
-    "Población por sexo y relación entre lugar de nacimiento y lugar de residencia": 69260,
-    "Población por sexo y nacionalidad (española/extranjera)": 69258,
-    "Ocupados de 16 y más años por sexo y rama de actividad": 70134,
-    "Ocupados de 16 y más años por sexo y ocupación (agregada)": 70133,
-    "Ocupados de 16 y más años por sexo y situación profesional (agregada)": 70135
-  }
+ "slug": "gines",
+ "nombre": "Gines",
+ "provincia": "Sevilla",
+ "municipio_ine": "41047",
+ "web": "https://gentede.gines.city",
+ "lugares": "https://callejero.gines.city/lugares.geojson",
+ "tablas_ine": {
+  "Indicadores de renta media y mediana": 31205,
+  "Distribución por fuente de ingresos": 31206,
+  "Índice de Gini y Distribución de la renta P80/P20": 37716,
+  "Indicadores demográficos": 31213,
+  "Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo": 31210,
+  "Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo": 31207,
+  "Población de 15 y más años por sexo y nivel de estudios (agrupado)": 66801,
+  "Población de 16 y más años por sexo y relación con la actividad (agrupado)": 66803,
+  "Población por sexo y edad (grupos quinquenales)": 69261,
+  "Población por sexo y relación entre lugar de nacimiento y lugar de residencia": 69260,
+  "Población por sexo y nacionalidad (española/extranjera)": 69258,
+  "Ocupados de 16 y más años por sexo y rama de actividad": 70134,
+  "Ocupados de 16 y más años por sexo y ocupación (agregada)": 70133,
+  "Ocupados de 16 y más años por sexo y situación profesional (agregada)": 70135
+ },
+ "nombres": {
+  "1": "La Mogaba",
+  "2": "Santa Rosa y El Prado",
+  "3": "Villanueva",
+  "4": "El Majuelo",
+  "5": "La Cerca y El Lorón",
+  "6": "Biedma y La Encina",
+  "7": "Los Zajaríes"
+ },
+ "_nombres": "El INE solo numera las secciones. Estos nombres son de barrios y urbanizaciones que están dentro de cada una (barrios.json, de OpenStreetMap)."
 }

@@ -319,12 +319,16 @@ def main():
 
     # Places, outlines
     lugares = lugares_por_seccion(instancia["lugares"], rasgos) if instancia.get("lugares") else {}
+    barrios = {}
+    if (carpeta / "barrios.json").exists():
+        barrios = json.loads((carpeta / "barrios.json").read_text())["secciones"]
     codigos = {int(f["properties"]["seccion"][-3:]): f["properties"]["seccion"] for f in geo["features"]}
     secciones = []
     for n, g in rasgos:
         anillo = g["coordinates"][0] if g["type"] == "Polygon" else max((p[0] for p in g["coordinates"]), key=len)
         aqui = lugares.get(n, [])
-        secciones.append({"n": n, "id": codigos[n],
+        secciones.append({"n": n, "id": codigos[n], "nombre": instancia.get("nombres", {}).get(str(n)),
+            "barrios": barrios.get(str(n), []),
             "geom": [[round(a, 5), round(b, 5)] for a, b in anillo],
             "lugares": [p["nombre"] for p in aqui[:5]], "num_lugares": len(aqui),
             "calles": sorted({p["nombre"] for p in aqui}, key=lambda s: s.lower())})

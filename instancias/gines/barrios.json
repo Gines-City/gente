@@ -1,0 +1,51 @@
+{
+ "fuente": "© colaboradores de OpenStreetMap (ODbL), vía Overpass",
+ "secciones": {
+  "1": [
+   "Barrio de Nicolás",
+   "Urbanización La Mogaba"
+  ],
+  "2": [
+   "El Prado",
+   "Parque Real",
+   "Santa Rosa",
+   "Villas de Gines"
+  ],
+  "3": [
+   "La Alcoyana",
+   "Los Linares",
+   "Los Pintores",
+   "Villanueva Norte",
+   "Villanueva Sur"
+  ],
+  "4": [
+   "El Majuelo",
+   "Granadilla",
+   "Tabladilla"
+  ],
+  "5": [
+   "La Cerca",
+   "La Cerca del Pino",
+   "La Cerca del Pino II",
+   "Urbanización El Lorón",
+   "Urbanización Granja Ochoa",
+   "Urbanización Guadaljarafe",
+   "Urbanización La Pilarica",
+   "Urbanización La Pilarica II"
+  ],
+  "6": [
+   "Biedma",
+   "La Encina",
+   "Los Minaretes",
+   "Tau Parque"
+  ],
+  "7": [
+   "Estacada del Barbero",
+   "Poblado de Rozas",
+   "Residencial Casa 31",
+   "Urbanización Los Zajaríes",
+   "Urbanización Puntal del Ancla",
+   "Urbanización Virgen del Valle"
+  ]
+ }
+}

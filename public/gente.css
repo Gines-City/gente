@@ -143,3 +143,21 @@ details.metodo > :last-child { padding-bottom: 18px; }
 .v2-pill-claro:hover { border-color: var(--accent); }
 .v2-pill-claro[aria-pressed="true"] { background: var(--tu); border-color: var(--tu); color: var(--on-accent); }
 figure.tarjeta.mapa { padding: 16px; }
+.tema-sub { font-size: 13px !important; font-weight: 600; color: var(--accent) !important; margin-top: -4px; }
+.tu-nom { font: 600 14px var(--font-body); }
+@media (max-width: 860px) { .tu-nom { display: none; } }
+
+/* Gines as 100 neighbours */
+figure.cien h3.cien-frase { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; max-width: 40ch; }
+.cien-mandos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 12px 0 4px; }
+.cien-donde { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.cien-donde select { font: 600 14px var(--font-body); min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.cien-cuerpo { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 20px 36px; align-items: center; }
+.cien-cuerpo .lienzo svg { max-width: 460px; }
+.cien-cuerpo g { transition: opacity 0.3s; }
+ul.cien-leyenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+ul.cien-leyenda li { display: flex; align-items: center; gap: 14px; }
+ul.cien-leyenda b { font: 800 40px/1 var(--font-display); min-width: 2.2ch; text-align: right; }
+ul.cien-leyenda span { font-size: 16px; color: var(--ink); }
+ul.cien-leyenda small { display: block; font-size: 13px; color: var(--muted); }
+@media (max-width: 860px) { .cien-cuerpo { grid-template-columns: minmax(0, 1fr); } ul.cien-leyenda b { font-size: 32px; } }

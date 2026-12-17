@@ -31,6 +31,15 @@ sections 500 m apart is often the surprise.
   the INE added an 8th (split mostly from section 2). The site keeps the 2025 map and reads each table
   at its latest year with exactly the map's sections (`construir.py` picks it), and says so on /fuentes.
   Move to the new map when the Atlas and the whole census have the 8 sections.
+- Names and surnames (only Andalusian towns): IECA, Estadística de nombres y apellidos de los andaluces
+  (from the municipal padrones, yearly at 1 January): the town's 50 commonest names per sex and 50
+  commonest surnames, and per name or surname how many carry it in the town and the province. A JSF web
+  form, no download: `tools/nombres.py` drives it one search at a time, with a pause. Plus the INE
+  workbook of names by decade of birth (20 per sex per province of birth): there are no names by age
+  for a town, so the "Si eres de Gines…" game takes the name from the province's births of that decade,
+  the surnames from the town and the section from the census pyramid. `/nombres` only exists where
+  `fuentes/nombres.json` does. Accents and particles ("MARIA CARMEN" → María del Carmen) are added in
+  `construir.py` (`ACENTOS`, `PARTICULAS`): add any new word there.
 - Ministerio de Transportes mobility study: Gines (41047) is its own zone. Not used yet.
 - Rent reference index (MIVAU) by section: shown on the ministry's map; no bulk download found yet.
 

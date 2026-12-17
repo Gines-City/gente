@@ -383,6 +383,49 @@ document.querySelectorAll('figure.cien').forEach(fig => {
   sel0.addEventListener('change', () => { el.dataset.donde = sel0.value; cien(el); });
 });
 
+// ---------- "Si eres de Gines…": your likeliest name, surnames and section ----------
+function adivinar(caja) {
+  const N = D.nombres;
+  const sexo = caja.querySelector('[data-sexo][aria-pressed="true"]')?.dataset.sexo;
+  const k = caja.querySelector('[data-decada][aria-pressed="true"]')?.dataset.decada;
+  const res = caja.querySelector('.adivina-res');
+  if (!sexo || !k) return;
+  const d = N.decadas.find(x => x.k === k);
+  const lista = d[sexo];
+  const [nom, , pm] = lista[0];
+  const nacidos = sexo === 'h' ? 'hombres nacidos' : 'mujeres nacidas';
+  const cuando = d.desde ? `en los ${minus(d.t)}` : minus(d.t);
+  const p = v => num(v / 10, 1) + ' %';
+  const otros = lista.slice(1, 3).map(([t, , v]) => `${esc(t)} (${p(v)})`).join(' o ');
+  const aqui = N.nombres[sexo].find(x => x.t === nom);
+  const vecinos = aqui?.n ? ` En ${esc(D.municipio)} hay ${num(aqui.n)} ${sexo === 'h' ? 'vecinos' : 'vecinas'} que se llaman así.` : '';
+  // Surnames: the commonest first one, and the commonest second one that is not the same.
+  const ap = N.apellidos;
+  const a1 = ap.primero[0], a2 = ap.segundo.find(a => a.t !== a1.t);
+  const locales = ap.cualquiera.filter(a => a.pm_prov && a.pm / a.pm_prov >= 3).sort((a, b) => b.pm / b.pm_prov - a.pm / a.pm_prov).slice(0, 3);
+  const deAqui = locales.length ? ` ¿Tu familia es de ${esc(D.municipio)} de toda la vida? Entonces prueba con ${locales.map(a => esc(a.t)).join(', ').replace(/, ([^,]*)$/, ' o $1')}: aquí son mucho más comunes que en la provincia.` : '';
+  // Section: where most people of that sex and age live (census pyramid).
+  const cuenta = u => d.grupos.reduce((t, g) => t + (D.pir.v[u]['n' + sexo][g] || 0), 0);
+  const total = cuenta(G);
+  const n = NS.reduce((a, b) => cuenta(b) > cuenta(a) ? b : a);
+  const edades = d.grupos.length === 1 && D.pir.grupos[d.grupos[0]].endsWith('+') ? `de ${D.pir.grupos[d.grupos[0]].replace('+', '')} años o más`
+    : `de ${D.pir.grupos[d.grupos[0]].split('–')[0]} a ${D.pir.grupos[d.grupos.at(-1)].split('–')[1]} años`;
+  res.innerHTML = `
+    <p class="adivina-uno"><span>Te llamas</span> <b>${esc(nom)}</b></p>
+    <p>Hay un ${p(pm)} de probabilidades: así se llama 1 de cada ${num(Math.round(1000 / pm))} ${nacidos} en la provincia de ${esc(N.ine.provincia)} ${esc(cuando)}. Si no, ${otros}.${vecinos}</p>
+    <p class="adivina-uno"><span>te apellidas</span> <b>${esc(a1.t)} ${esc(a2.t)}</b></p>
+    <p>El ${p(a1.pm)} de los vecinos de ${esc(D.municipio)} lleva ${esc(a1.t)} de primer apellido, y el ${p(a2.pm)}, ${esc(a2.t)} de segundo.${deAqui}</p>
+    <p class="adivina-uno"><span>y vives en</span> <b><a href="/seccion/${n}">${esc(NOMBRE[n])}</a></b></p>
+    <p>Allí vive el ${num(100 * cuenta(n) / total, 0)} % de ${sexo === 'h' ? 'los hombres' : 'las mujeres'} de ${esc(D.municipio)} ${edades}: ${num(cuenta(n))} de ${num(total)}, según el censo de ${D.pir.ano}.</p>`;
+}
+document.querySelectorAll('.adivina').forEach(caja => caja.addEventListener('click', e => {
+  const b = e.target.closest('button[data-sexo], button[data-decada]');
+  if (!b) return;
+  const attr = b.dataset.sexo ? 'data-sexo' : 'data-decada';
+  caja.querySelectorAll(`[${attr}]`).forEach(x => x.setAttribute('aria-pressed', x === b));
+  adivinar(caja);
+}));
+
 const DIBUJA = { mapa, barras, evolucion, pilas, piramide, cien };
 const lienzos = [...document.querySelectorAll('.lienzo[data-grafico]')];
 function dibujarTodo() {

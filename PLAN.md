@@ -13,6 +13,9 @@
   figure, bars for every section against the town, evolution, compositions, age pyramid and a
   folded "Cómo se calcula"; a page per section with every figure and its streets; fuentes y método;
   street search that remembers your section; "Copiar imagen" on every chart; sitemap, og image, 404.
+- `/nombres` (2026-12-17): the commonest names and surnames of Gines (IECA), the town's own surnames
+  against the province, names by decade of birth (INE), and "Si eres de Gines…": sex and decade of
+  birth give the likeliest name, surnames and section.
 
 ## What the data says (Atlas 2024, census 2024/2025)
 

@@ -30,6 +30,7 @@ ICONOS = {
     "buscar": "M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.6 15.6 21 21",
     "menu": "M4 6.5h16M4 12h16M4 17.5h16",
     "cerrar": "M6 6l12 12M18 6 6 18",
+    "nombres": "M3.5 6.5h11l6 5.5-6 5.5h-11zM7.5 12h4",
 }
 
 TEMAS = [  # (key, path, menu label)
@@ -39,6 +40,7 @@ TEMAS = [  # (key, path, menu label)
     ("edad", "/edad", "Edad y hogares"),
     ("origen", "/origen", "Origen"),
 ]
+NOMBRES_TEMA = ("nombres", "/nombres", "Nombres y apellidos")  # only where the town has them (Andalucía, IECA)
 
 BOTON_TEMA = ('<button class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>'
               '<svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>')
@@ -384,6 +386,10 @@ def inicio(D):
     temas.append(("estudios", "/estudios", "Estudios", D.rango_corto("superior"), "con estudios superiores, según la sección"))
     temas.append(("edad", "/edad", "Edad y hogares", D.rango_corto("edad_media"), "de edad media, según la sección"))
     temas.append(("origen", "/origen", "Origen", D.f("nacidos_aqui", G), f"de los vecinos nació en {D.M}"))
+    if D.d.get("nombres"):
+        N = D.d["nombres"]
+        temas.append(("nombres", "/nombres", "Nombres y apellidos", f"{N['nombres']['h'][0]['t']} y {N['nombres']['m'][0]['t']}",
+                      f"los nombres más comunes de {D.M}. ¿Adivinamos el tuyo?"))
     tarjetas_temas = "".join(
         f'<a class="caja tema" href="{href}"><span class="tema-t">{icono(k, 22)}{t}</span><b>{escape(b_)}</b><span>{escape(s)}</span><span class="ir">Ver {t.lower()} →</span></a>'
         for k, href, t, b_, s in temas)
@@ -733,7 +739,7 @@ def seccion(D, n):
     <thead><tr><th scope="col">Cifra</th><th scope="col" class="n">Sección {n}</th><th scope="col" class="n">{escape(D.M)}</th><th scope="col">Diferencia</th></tr></thead>
     <tbody>{"".join(filas)}</tbody>
   </table></div>
-</section>
+</section>{fuentes_nombres(D)}
 <section>
   <h2>Cómo es por dentro</h2>
   <div class="tarjetas">{graficos}</div>
@@ -744,6 +750,153 @@ def seccion(D, n):
   cruzar a otra sección.</p>
   <div class="caja texto"><ul class="calles">{calles}</ul></div>
   <nav class="navsecc" aria-label="Otras secciones">{anterior}{siguiente}</nav>
+</section>"""
+
+
+# ----- names and surnames (IECA and INE; only in Andalusian towns) -----
+
+def pct_mil(pm):
+    """Per mil to a percentage as the pages write it: 35.14 ‰ → '3,5 %'."""
+    return f"{decimal(pm / 10)} %"
+
+
+def uno_de_cada(pm):
+    return f"1 de cada {miles(round(1000 / pm))}"
+
+
+def locales(N, minimo=3):
+    """Surnames far more common in the town than in its province: (surname, times more common), most local first."""
+    con = [a for a in N["apellidos"]["cualquiera"] if a.get("pm_prov") and a.get("n")]
+    return sorted(((a, a["pm"] / a["pm_prov"]) for a in con if a["pm"] / a["pm_prov"] >= minimo), key=lambda x: -x[1])
+
+
+def ranking(items, cuantos, quien):
+    """A list with bars: name, share and how many people. items: dicts with t, pm and n."""
+    items = items[:cuantos]
+    tope = max(x["pm"] for x in items)
+    filas = "".join(
+        f'<li><span class="r-i">{i}</span><span class="r-t">{escape(x["t"])}</span>'
+        f'<span class="r-b" aria-hidden="true"><i style="width:{100 * x["pm"] / tope:.1f}%"></i></span>'
+        f'<span class="r-v">{pct_mil(x["pm"])}' + (f'<small>{miles(x["n"])} {quien}</small>' if x.get("n") else "") + '</span></li>'
+        for i, x in enumerate(items, 1))
+    return f'<ol class="ranking">{filas}</ol>'
+
+
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fecha(dma):
+    """'01/01/2026' → '1 de enero de 2026'."""
+    d, m, a = dma.split("/")
+    return f"{int(d)} de {MESES[int(m) - 1]} de {a}"
+
+
+def nota_ieca(N):
+    return (f'IECA, Estadística de nombres y apellidos de los andaluces, a {fecha(N["ieca"]["fecha"])} · '
+            f'<a href="{escape(N["ieca"]["pagina"])}">Junta de Andalucía</a>')
+
+
+def nota_ine(N):
+    return (f'INE, nombres más frecuentes por fecha de nacimiento, censo a {fecha(N["ine"]["fecha"])} · '
+            f'<a href="{escape(N["ine"]["pagina"])}">INE</a>')
+
+
+def nombres(D):
+    N = D.d["nombres"]
+    M, P = D.M, N["ine"]["provincia"]
+    h, m = N["nombres"]["h"][0], N["nombres"]["m"][0]
+    ap = N["apellidos"]
+    a1 = ap["primero"][0]
+    a2 = next(a for a in ap["segundo"] if a["t"] != a1["t"])
+    loc = locales(N)
+    h1 = f"{h['t']} y {m['t']}, {a1['t']} y {a2['t']}"
+    lead = (f"Los nombres y apellidos más comunes de {escape(M)}, del registro de población de la Junta de Andalucía a {fecha(N['ieca']['fecha'])}. "
+            f"Y un juego: dinos si eres hombre o mujer y cuándo naciste, y te decimos cómo te llamas.")
+    cif = [
+        (pct_mil(h["pm"]), f"de los hombres de {M} se llama {h['t']}" + (f" ({miles(h['n'])})" if h.get("n") else "")),
+        (pct_mil(m["pm"]), f"de las mujeres se llama {m['t']}" + (f" ({miles(m['n'])})" if m.get("n") else "")),
+        (pct_mil(ap["cualquiera"][0]["pm"]), f"de los vecinos lleva {ap['cualquiera'][0]['t']} de primer o segundo apellido"),
+    ]
+    if loc:
+        a, x = loc[0]
+        cif.append((f"{miles(a['n'])} {a['t']}", f"en {M}: {decimal(100 * a['n'] / a['n_prov'], 0)} % de los de la provincia de {P}"))
+    sexos = '<button type="button" data-sexo="m" aria-pressed="false">Mujer</button><button type="button" data-sexo="h" aria-pressed="false">Hombre</button>'
+    decadas = "".join(f'<button type="button" data-decada="{d["k"]}" aria-pressed="false">{escape(d["t"])}</button>' for d in N["decadas"])
+    loc_lista = "".join(
+        f'<li><b>{escape(a["t"])}</b><span>{miles(a["n"])} en {escape(M)} de {miles(a["n_prov"])} en la provincia · '
+        f'{decimal(x, 0)} veces más común aquí</span></li>' for a, x in loc[:8])
+    filas_dec = "".join(
+        f'<tr><th scope="row">{escape(d["t"])}</th>'
+        + "".join(f'<td>{" · ".join(f"{escape(n)} <span class=difer>{pct_mil(pm)}</span>" for n, _, pm in d[s][:3])}</td>' for s in ("m", "h"))
+        + "</tr>" for d in N["decadas"])
+    met = metodo([
+        f"<strong>Nombres y apellidos de {escape(M)}.</strong> Del Instituto de Estadística y Cartografía de Andalucía (IECA), que los saca del "
+        f"Registro de Población de Andalucía, hecho con los padrones de todos los municipios. Son los de quienes vivían en {escape(M)} a "
+        f"{fecha(N['ieca']['fecha'])}. El IECA da los 50 nombres más comunes de cada sexo y los 50 apellidos más comunes; los porcentajes de nombres son "
+        "sobre los vecinos de cada sexo y los de apellidos, sobre todos. No publica un nombre si lo llevan menos de cinco personas.",
+        "<strong>Cuántos.</strong> Las cifras de personas salen de buscar cada nombre y cada apellido en el IECA, que da cuántos lo llevan en "
+        "cada municipio y en la provincia. Las de apellidos cuentan a quien lo lleva de primero o de segundo.",
+        f"<strong>El juego.</strong> No hay datos de nombres por edad en un pueblo, así que el nombre sale de los nacidos en la provincia de {P} "
+        f"en esa década, según el censo del INE a {fecha(N['ine']['fecha'])} (los 20 más comunes de cada sexo). Los apellidos no cambian con la edad: "
+        f"son los más comunes de {escape(M)} de primero y de segundo, por separado. La sección sale de la pirámide de edad del censo de "
+        f"{D.d['pir']['ano']}: la sección con más vecinos de tu sexo y tu edad. Nada de lo que eliges sale de tu navegador.",
+        "<strong>Tildes.</strong> Los registros guardan los nombres en mayúsculas, sin tildes y sin «del» o «de los»: «MARIA CARMEN» es "
+        "María del Carmen. Aquí se escriben como se escriben.",
+    ])
+    return cabecera('<a href="/#temas">Temas</a> · Nombres y apellidos', h1, lead) + cifras(cif) + f"""
+<section id="adivina">
+  <h2>Si eres de {escape(M)}…</h2>
+  <p class="intro">Dos preguntas y te decimos cómo te llamas, cómo te apellidas y en qué parte del pueblo vives. O lo más probable, que no es lo mismo.</p>
+  <div class="caja adivina">
+    <div class="pregunta"><p id="p-sexo">Eres…</p><div class="cambiar" role="group" aria-labelledby="p-sexo">{sexos}</div></div>
+    <div class="pregunta"><p id="p-decada">Naciste…</p><div class="cambiar" role="group" aria-labelledby="p-decada">{decadas}</div></div>
+    <div class="adivina-res" aria-live="polite"><p class="adivina-espera">Elige las dos cosas.</p></div>
+  </div>
+</section>
+<section>
+  <h2>Los nombres de {escape(M)}</h2>
+  <p class="intro">Los más comunes entre quienes viven en {escape(M)}, de todas las edades. El porcentaje es sobre los vecinos de cada sexo.</p>
+  <div class="tarjetas">
+    <figure class="caja tarjeta"><h3>Mujeres</h3><p class="nota">{nota_ieca(N)}</p>{ranking(N["nombres"]["m"], 20, "vecinas")}</figure>
+    <figure class="caja tarjeta"><h3>Hombres</h3><p class="nota">{nota_ieca(N)}</p>{ranking(N["nombres"]["h"], 20, "vecinos")}</figure>
+  </div>
+</section>
+<section>
+  <h2>Los apellidos</h2>
+  <p class="intro">Los más comunes, de primero o de segundo, sobre todos los vecinos. Y los que son de aquí: mucho más comunes en {escape(M)} que en la provincia.</p>
+  <div class="tarjetas">
+    <figure class="caja tarjeta"><h3>Los más comunes</h3><p class="nota">{nota_ieca(N)}</p>{ranking(ap["cualquiera"], 20, "vecinos")}</figure>
+    <figure class="caja tarjeta"><h3>Apellidos de {escape(M)}</h3><p class="nota">Entre los 50 más comunes, los que lo son al menos tres veces más aquí que en la provincia de {escape(P)}. {nota_ieca(N)}</p>
+      <ul class="locales">{loc_lista}</ul></figure>
+  </div>
+</section>
+<section>
+  <h2>Los nombres cambian con los años</h2>
+  <p class="intro">Los tres más comunes entre los nacidos en la provincia de {escape(P)} en cada década, vivan donde vivan hoy. El porcentaje es sobre los nacidos de cada sexo en esa década.</p>
+  <figure class="caja tarjeta ancha"><p class="nota">{nota_ine(N)}</p>
+    <div class="scroll"><table class="ficha-datos decadas"><thead><tr><th scope="col">Nacidos</th><th scope="col">Mujeres</th><th scope="col">Hombres</th></tr></thead>
+    <tbody>{filas_dec}</tbody></table></div>
+  </figure>
+</section>
+{met}"""
+
+
+def fuentes_nombres(D):
+    N = D.d.get("nombres")
+    if not N:
+        return ""
+    return f"""
+<section>
+  <h2>Nombres y apellidos</h2>
+  <div class="caja scroll"><table class="tabla-fuentes">
+    <thead><tr><th>Fuente</th><th>Fecha</th><th>Descargada</th><th>SHA-256</th></tr></thead>
+    <tbody>
+      <tr><td><a href="{escape(N["ieca"]["pagina"])}">Estadística de nombres y apellidos de los andaluces</a><br><span class="difer">IECA, Junta de Andalucía: los 50 nombres de cada sexo y los 50 apellidos más comunes de {escape(D.M)}, y cuántos llevan cada uno en {escape(D.M)} y en la provincia</span></td>
+        <td>{N["ieca"]["fecha"]}</td><td>{escape(N["ieca"]["descargado"])}</td><td><span class="difer">consulta web, sin fichero</span></td></tr>
+      <tr><td><a href="{escape(N["ine"]["url"])}">Nombres más frecuentes por fecha de nacimiento</a><br><span class="difer">INE: los 20 nombres más comunes de cada sexo entre los nacidos en la provincia de {escape(N["ine"]["provincia"])}, década a década</span></td>
+        <td>{N["ine"]["fecha"]}</td><td>{escape(N["ine"]["descargado"])}</td><td><code>{escape(N["ine"]["sha256"][:16])}…</code></td></tr>
+    </tbody>
+  </table></div>
 </section>"""
 
 
@@ -764,7 +917,7 @@ def fuentes(D):
                         f"las secciones anteriores, esta web usa el mapa de antes y los datos hasta el último año con esas mismas secciones.</p>")
     return f"""<p class="antetitulo">Sobre esta web</p>
 <h1>Fuentes y método</h1>
-<p class="lead">Todo sale de tablas públicas del Instituto Nacional de Estadística (INE). Solo hay totales por sección: ningún dato de una persona o de un hogar.</p>
+<p class="lead">Todo sale de tablas públicas del Instituto Nacional de Estadística (INE){" y, los nombres y apellidos, del Instituto de Estadística y Cartografía de Andalucía (IECA)" if D.d.get("nombres") else ""}. Solo hay totales: ningún dato de una persona o de un hogar.</p>
 <section>
   <h2>Las tablas</h2>
   <p class="intro">Cada tabla se descarga entera para la provincia y se guarda solo la parte de {escape(D.M)}, con la huella (SHA-256) de la descarga completa para poder comprobarla.</p>
@@ -772,7 +925,7 @@ def fuentes(D):
     <thead><tr><th>Tabla</th><th>Año usado<br><span class="difer">años con estas secciones</span></th><th>Descargada</th><th>SHA-256</th></tr></thead>
     <tbody>{"".join(filas)}</tbody>
   </table></div>
-</section>
+</section>{fuentes_nombres(D)}
 <section>
   <h2>Cómo se hace</h2>
   <div class="caja texto">
@@ -807,8 +960,10 @@ NOMBRES = {}
 
 def escribir(publico, datos, version):
     """Write every page under public/; returns the paths written."""
-    global SECCIONES, NOMBRES
+    global SECCIONES, NOMBRES, TEMAS
     D = Datos(datos)
+    if datos.get("nombres") and NOMBRES_TEMA not in TEMAS:
+        TEMAS = TEMAS + [NOMBRES_TEMA]
     SECCIONES = D.ns
     NOMBRES = {n: D.secc[n].get("nombre") for n in D.ns}
     M = D.M
@@ -819,6 +974,8 @@ def escribir(publico, datos, version):
         ("/estudios", "estudios.html", "Estudios", f"Hasta dónde llegó en los estudios la gente de cada sección censal de {M}.", estudios(D), None),
         ("/edad", "edad.html", "Edad y hogares", f"Habitantes, edad, pirámide de población y hogares en cada sección censal de {M}.", edad(D), None),
         ("/origen", "origen.html", "Origen", f"Dónde nació y qué nacionalidad tiene la gente de cada sección censal de {M}.", origen(D), None),
+        *([("/nombres", "nombres.html", "Nombres y apellidos", f"Los nombres y apellidos más comunes de {M}, y un juego: dinos cuándo naciste y te decimos cómo te llamas y dónde vives.", nombres(D), None)]
+          if datos.get("nombres") else []),
         ("/fuentes", "fuentes.html", "Fuentes y método", "Las tablas del INE que usa Gente de Gines, sus años y cómo se calcula cada cifra.", fuentes(D), None),
     ]
     for n in D.ns:

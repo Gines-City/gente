@@ -143,6 +143,83 @@ def redondo(x, d=1):
     return None if x is None else round(x, d)
 
 
+# Names as people write them. The registers keep them in capitals without accents and drop the
+# particles ("MARIA CARMEN" is María del Carmen): the accents of every word, and the particles of the
+# compound names that carry one, go here. A word not listed is only capitalised.
+ACENTOS = {
+    "ADRIAN": "Adrián", "AGUSTIN": "Agustín", "ALVARO": "Álvaro", "ALVAREZ": "Álvarez", "ANDRES": "Andrés", "ANGEL": "Ángel",
+    "ANGELA": "Ángela", "ANGELES": "Ángeles", "BELEN": "Belén", "BENITEZ": "Benítez", "CONCEPCION": "Concepción", "CORTES": "Cortés",
+    "DIAZ": "Díaz", "DOMINGUEZ": "Domínguez", "ENCARNACION": "Encarnación", "FERNANDEZ": "Fernández", "GOMEZ": "Gómez",
+    "GONZALEZ": "González", "GUTIERREZ": "Gutiérrez", "HERNANDEZ": "Hernández", "IVAN": "Iván", "JESUS": "Jesús", "JIMENEZ": "Jiménez",
+    "JOAQUIN": "Joaquín", "JOSE": "José", "LEON": "León", "LOPEZ": "López", "LUCIA": "Lucía", "MARIA": "María", "MARIN": "Marín",
+    "MARQUEZ": "Márquez", "MARTIN": "Martín", "MARTINEZ": "Martínez", "MIGUEZ": "Míguez", "NICOLAS": "Nicolás", "PEREZ": "Pérez",
+    "RAMIREZ": "Ramírez", "RAMON": "Ramón", "RAUL": "Raúl", "ROCIO": "Rocío", "RODRIGUEZ": "Rodríguez", "RUBEN": "Rubén",
+    "SANCHEZ": "Sánchez", "SOFIA": "Sofía", "SUAREZ": "Suárez", "VAZQUEZ": "Vázquez", "VICTOR": "Víctor", "INES": "Inés",
+    "OSCAR": "Óscar", "SEBASTIAN": "Sebastián", "TOMAS": "Tomás", "JULIAN": "Julián", "FERMIN": "Fermín", "CRISTOBAL": "Cristóbal",
+    "ASCENSION": "Ascensión", "ASUNCION": "Asunción", "PURIFICACION": "Purificación", "VERONICA": "Verónica", "MONICA": "Mónica",
+    "SALVADOR": "Salvador", "EUGENIA": "Eugenia", "ESTEFANIA": "Estefanía", "NOEMI": "Noemí", "VALERIA": "Valeria", "ANA": "Ana",
+    "MARTI": "Martí", "ADAN": "Adán", "IÑIGO": "Íñigo", "ALEJANDRA": "Alejandra", "GARCIA": "García", "MUÑOZ": "Muñoz",
+    "GALVEZ": "Gálvez", "BAÑOS": "Baños", "MENDEZ": "Méndez", "NUÑEZ": "Núñez", "IBAÑEZ": "Ibáñez", "VELAZQUEZ": "Velázquez",
+    "RODRIGO": "Rodrigo", "LIDIA": "Lidia", "NATIVIDAD": "Natividad", "MILAGROS": "Milagros", "LAZARO": "Lázaro", "ESTEBAN": "Esteban",
+}
+PARTICULAS = {
+    "MARIA CARMEN": "María del Carmen", "MARIA MAR": "María del Mar", "MARIA PILAR": "María del Pilar",
+    "MARIA ANGELES": "María de los Ángeles", "MARIA ROCIO": "María del Rocío", "MARIA ROSARIO": "María del Rosario",
+    "MARIA VALLE": "María del Valle", "MARIA CONSOLACION": "María de la Consolación", "MARIA REYES": "María de los Reyes",
+    "MARIA MERCEDES": "María de las Mercedes", "MARIA LUZ": "María de la Luz", "MARIA ROSA": "María Rosa",
+}
+
+
+def legible(nombre):
+    """'MARIA CARMEN' → 'María del Carmen', 'RODRIGUEZ' → 'Rodríguez'."""
+    if nombre in PARTICULAS:
+        return PARTICULAS[nombre]
+    return " ".join(ACENTOS.get(p, p[:1] + p[1:].lower()) for p in nombre.split(" "))
+
+
+def nombres_de(carpeta, pir):
+    """Names and surnames (fuentes/nombres.json, from tools/nombres.py), or None if the town has none."""
+    fichero = carpeta / "fuentes" / "nombres.json"
+    if not fichero.exists():
+        return None
+    N = json.loads(fichero.read_text())
+    ieca, ine = N["ieca"], N["ine"]
+    det_n, det_a = ieca["detalle"]["nombres"], ieca["detalle"]["apellidos"]
+
+    def nombre(t, pm):
+        d = det_n.get(t) or {}
+        return {"t": legible(t), "pm": pm, "n": d.get("n"), "pm_prov": d.get("pm_prov"), "edad_prov": d.get("edad_media_prov")}
+
+    def apellido(t, pm):
+        d = det_a.get(t) or {}
+        return {"t": legible(t), "pm": pm, "n": d.get("n"), "n_prov": d.get("n_prov"), "pm_prov": d.get("pm_prov")}
+
+    # Each decade of birth, with the age groups of the census pyramid it falls in (ages at 1 January of the pyramid's year).
+    ano = int(pir["ano"])
+    inicios = [5 * i for i in range(len(pir["grupos"]))]  # 0, 5, … 85 (the last one is 85 and over)
+    decadas = []
+    for d in ine["decadas"]:
+        joven, viejo = ano - d["hasta"] - 1, (ano - d["desde"] - 1 if d["desde"] else 200)
+        grupos = [i for i, a in enumerate(inicios) if joven <= a <= viejo or (i == len(inicios) - 1 and viejo >= a)]
+        if d["desde"] is None:
+            etiqueta = f"Antes de {d['hasta'] + 1}"
+        elif d["desde"] < 2000:
+            etiqueta = f"Años {str(d['desde'])[2:]}"
+        else:
+            etiqueta = f"Años {d['desde']}"
+        decadas.append({"k": str(d["desde"] or "antes"), "t": etiqueta, "desde": d["desde"], "hasta": d["hasta"], "grupos": grupos,
+                        "h": [[legible(n), f, pm] for n, f, pm in d["h"]], "m": [[legible(n), f, pm] for n, f, pm in d["m"]]})
+    provincia = ine["provincia"].split(" - ", 1)[1].title()
+    return {
+        "ieca": {"fecha": ieca["fecha"], "ano": ieca["fecha"][-4:], "pagina": ieca["pagina"], "descargado": ieca["descargado"]},
+        "ine": {"fecha": ine["fecha"], "ano": ine["fecha"][-4:], "pagina": ine["pagina"], "url": ine["url"], "sha256": ine["sha256"],
+                "descargado": ine["descargado"], "provincia": provincia},
+        "nombres": {s: [nombre(t, pm) for t, pm in ieca["nombres"][s]] for s in ("m", "h")},
+        "apellidos": {k: [apellido(t, pm) for t, pm in v] for k, v in ieca["apellidos"].items()},
+        "decadas": decadas,
+    }
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -352,6 +429,7 @@ def main():
     datos = {
         "municipio": instancia["nombre"], "web": instancia.get("web", ""), "seccionado": geo.get("fuente", ""),
         "secciones": secciones, "ind": ind, "comp": comp, "pir": pir, "cambio_secciones": cambio,
+        "nombres": nombres_de(carpeta, pir),
         "fuentes": [{**m, **tablas_usadas.get(m["tabla"], {})} for m in fuentes_lista],
     }
     texto = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))

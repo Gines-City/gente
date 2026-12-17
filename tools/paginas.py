@@ -885,16 +885,16 @@ def ano_texto(A, M):
             f"un {-menos[5]} % menos viajes que un {DIAS_SEMANA[x.weekday()]} normal.")
 
 
-def dias_raros(A, cuantos=8):
-    """The days furthest from the usual day of their weekday."""
+def dias_raros(A, cuantos=8, mas=False):
+    """The days furthest from the usual day of their weekday: below it, or above it with mas."""
     from datetime import date
     filas = ""
-    for d in sorted(A["dias"], key=lambda d: d[5])[:cuantos]:
+    for d in sorted(A["dias"], key=lambda d: -d[5] if mas else d[5])[:cuantos]:
         x = date.fromisoformat(d[0])
         fest = A["festivos"].get(d[0])
         filas += (f'<li><span class="r-t">{DIAS_SEMANA[x.weekday()].capitalize()} {x.day} de {MESES[x.month - 1]} de {x.year}'
                   f'{"<small>" + escape(fest) + "</small>" if fest else ""}</span>'
-                  f'<span class="r-v">{str(d[5]).replace("-", "−")} %<small>unos {miles(d[1])} viajes</small></span></li>')
+                  f'<span class="r-v">{("+" if d[5] > 0 else "") + str(d[5]).replace("-", "−")} %<small>unos {miles(d[1])} viajes</small></span></li>')
     return f'<ol class="ranking raros">{filas}</ol>'
 
 
@@ -931,6 +931,7 @@ def seccion_ano(D):
   <div class="tarjetas" style="margin-top:16px">
     <figure class="caja tarjeta"><h3>Entre semana, mes a mes</h3><p class="nota">Viajes que salen de {escape(M)} un martes, miércoles o jueves, de media, sin contar festivos. {nota}</p>{meses_lista(A)}</figure>
     <figure class="caja tarjeta"><h3>Los días más tranquilos</h3><p class="nota">Los días con menos viajes frente a un día normal de la misma semana. {nota}</p>{dias_raros(A)}</figure>
+    <figure class="caja tarjeta"><h3>Los días con más movimiento</h3><p class="nota">Los días con más viajes frente a un día normal de la misma semana. {nota}</p>{dias_raros(A, 5, mas=True)}</figure>
   </div>
   {sin}<p class="nota">Estos días son del método anterior del ministerio y no se pueden comparar con las cifras de arriba, que son del actual.</p>
 </section>"""

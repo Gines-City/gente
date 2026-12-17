@@ -1,0 +1,3617 @@
+{
+"fuente": "Ministerio de Transportes y Movilidad Sostenible, estudio de movilidad con big data (estudios básicos, por municipios), método de enero de 2022 a junio de 2025",
+"pagina": "https://www.transportes.gob.es/ministerio/proyectos-singulares/estudios-de-movilidad-con-big-data/opendata-movilidad",
+"url": "https://movilidad-opendata.mitma.es/estudios_basicos/por-municipios/viajes/ficheros-diarios/",
+"zona": "41047",
+"desde": "2024-07-01",
+"hasta": "2025-06-30",
+"sin_publicar": [
+"2024-11-09",
+"2024-11-10",
+"2024-11-26",
+"2025-04-28",
+"2025-04-29"
+],
+"dias": {
+"2024-07-01": {
+"salen": 44660,
+"entran": 44503,
+"dentro": 7820,
+"trabajo_salen": 2952,
+"trabajo_entran": 2827,
+"trabajo_dentro": 665,
+"sha256": "838d31240446fa984319465696f3a4c3d2ef2f2cea3dcd3576ff99edfb530080",
+"descargado": "2026-12-17"
+},
+"2024-07-02": {
+"salen": 45923,
+"entran": 45476,
+"dentro": 7584,
+"trabajo_salen": 3265,
+"trabajo_entran": 2907,
+"trabajo_dentro": 710,
+"sha256": "51c82ee8ca114989719661a295f45a494ddc1e87c0a26d67c579f84a8e15bdee",
+"descargado": "2026-12-17"
+},
+"2024-07-03": {
+"salen": 47879,
+"entran": 48035,
+"dentro": 7891,
+"trabajo_salen": 3182,
+"trabajo_entran": 3119,
+"trabajo_dentro": 678,
+"sha256": "a60504145d6cc4d9e14110392f39647265d36519993b79b9b5eede61c1339619",
+"descargado": "2026-12-17"
+},
+"2024-07-04": {
+"salen": 45777,
+"entran": 45185,
+"dentro": 7838,
+"trabajo_salen": 3118,
+"trabajo_entran": 2953,
+"trabajo_dentro": 765,
+"sha256": "df32f100ff8fed5f8f26e0c254824706c8a0e68ca0877e21ba708cfa85e4541c",
+"descargado": "2026-12-17"
+},
+"2024-07-05": {
+"salen": 41180,
+"entran": 42538,
+"dentro": 7023,
+"trabajo_salen": 2724,
+"trabajo_entran": 2788,
+"trabajo_dentro": 636,
+"sha256": "06c30397fa0cb0d494d8f6c40372d8ab6b36569676b22d00bc8a8ee84992c4b6",
+"descargado": "2026-12-17"
+},
+"2024-07-06": {
+"salen": 42348,
+"entran": 42467,
+"dentro": 7611,
+"trabajo_salen": 1680,
+"trabajo_entran": 1919,
+"trabajo_dentro": 699,
+"sha256": "e43862d105f1c00735164f819e8b1f656cb69f903ea2466e757be03982d8f5c2",
+"descargado": "2026-12-17"
+},
+"2024-07-07": {
+"salen": 35959,
+"entran": 34562,
+"dentro": 7160,
+"trabajo_salen": 1389,
+"trabajo_entran": 1604,
+"trabajo_dentro": 651,
+"sha256": "7018f4c531b5ea4fb50cdeb7de07e62e6903af5f785ba5d725d560e231382038",
+"descargado": "2026-12-17"
+},
+"2024-07-08": {
+"salen": 46446,
+"entran": 45654,
+"dentro": 7374,
+"trabajo_salen": 2969,
+"trabajo_entran": 2732,
+"trabajo_dentro": 518,
+"sha256": "d8716dd70f94b60b796f2fd7d8aa134f285f92bde8b7aa5ae87b0e9a5fe3e38b",
+"descargado": "2026-12-17"
+},
+"2024-07-09": {
+"salen": 42834,
+"entran": 42172,
+"dentro": 7628,
+"trabajo_salen": 3017,
+"trabajo_entran": 2864,
+"trabajo_dentro": 687,
+"sha256": "a22a393aa8bed22044c3b686485e157a0df064bd1b55503f22720bc2755dd14b",
+"descargado": "2026-12-17"
+},
+"2024-07-10": {
+"salen": 43879,
+"entran": 43685,
+"dentro": 7901,
+"trabajo_salen": 2908,
+"trabajo_entran": 2820,
+"trabajo_dentro": 814,
+"sha256": "6e2cffe539741c3f9b520a8f9984157d08b7f066b02fe64961445360d02b1378",
+"descargado": "2026-12-17"
+},
+"2024-07-11": {
+"salen": 42842,
+"entran": 42378,
+"dentro": 7263,
+"trabajo_salen": 3152,
+"trabajo_entran": 2785,
+"trabajo_dentro": 705,
+"sha256": "55117f9c7aef41d0ca1d192e497b772b255bc0096e94642e20bc0f222ef6c3c6",
+"descargado": "2026-12-17"
+},
+"2024-07-12": {
+"salen": 41781,
+"entran": 41534,
+"dentro": 6929,
+"trabajo_salen": 2791,
+"trabajo_entran": 2729,
+"trabajo_dentro": 572,
+"sha256": "a3b8ccfaa040a18381ca6f059d4948e813b489b7da3d9d28f1b16172cb43a022",
+"descargado": "2026-12-17"
+},
+"2024-07-13": {
+"salen": 35409,
+"entran": 34805,
+"dentro": 6747,
+"trabajo_salen": 1463,
+"trabajo_entran": 1623,
+"trabajo_dentro": 571,
+"sha256": "2677ea2e64be8413bf25b4cb88cd954bcf89b6d867d85aa4a64fc979bcbeee6e",
+"descargado": "2026-12-17"
+},
+"2024-07-14": {
+"salen": 28651,
+"entran": 28848,
+"dentro": 5989,
+"trabajo_salen": 1288,
+"trabajo_entran": 1404,
+"trabajo_dentro": 482,
+"sha256": "a19f5b56c6a1ea116505b96e6bb928cfd8e5aa7eee5359f02036bffafa0a8fa3",
+"descargado": "2026-12-17"
+},
+"2024-07-15": {
+"salen": 41524,
+"entran": 41550,
+"dentro": 7193,
+"trabajo_salen": 2740,
+"trabajo_entran": 2627,
+"trabajo_dentro": 740,
+"sha256": "e8d9f0adc819e6cd48b0b42699a303dc4cb7c8581db24b154c888dbba792f111",
+"descargado": "2026-12-17"
+},
+"2024-07-16": {
+"salen": 42740,
+"entran": 42539,
+"dentro": 7345,
+"trabajo_salen": 2758,
+"trabajo_entran": 2842,
+"trabajo_dentro": 592,
+"sha256": "6fe8180f393cd88cff914e10ad6092e1bab596ce31795775ec5b7a3b35e4d6e8",
+"descargado": "2026-12-17"
+},
+"2024-07-17": {
+"salen": 43863,
+"entran": 43525,
+"dentro": 7068,
+"trabajo_salen": 2687,
+"trabajo_entran": 2859,
+"trabajo_dentro": 666,
+"sha256": "e3cd6723a93ca09205b5f0d834399d3609aeb7db34445bdb7136113d3b265fc6",
+"descargado": "2026-12-17"
+},
+"2024-07-18": {
+"salen": 41222,
+"entran": 40908,
+"dentro": 6963,
+"trabajo_salen": 2733,
+"trabajo_entran": 2698,
+"trabajo_dentro": 669,
+"sha256": "ec483d12d03b19e1db1e3d5909b9c00f30e2308a2fef23bbb6766b9ecf62a6d9",
+"descargado": "2026-12-17"
+},
+"2024-07-19": {
+"salen": 37636,
+"entran": 36574,
+"dentro": 6870,
+"trabajo_salen": 2518,
+"trabajo_entran": 2375,
+"trabajo_dentro": 628,
+"sha256": "41f3fa00f2810f0551bcabcdd92632a97f5d9b9a3207be5a2869faf89762245e",
+"descargado": "2026-12-17"
+},
+"2024-07-20": {
+"salen": 31452,
+"entran": 31704,
+"dentro": 6361,
+"trabajo_salen": 1394,
+"trabajo_entran": 1563,
+"trabajo_dentro": 631,
+"sha256": "069549d34fb0e4369306eb4880d9935d79c551e8bf9e8940c4425aae7ea995ef",
+"descargado": "2026-12-17"
+},
+"2024-07-21": {
+"salen": 27544,
+"entran": 27870,
+"dentro": 6110,
+"trabajo_salen": 1211,
+"trabajo_entran": 1241,
+"trabajo_dentro": 465,
+"sha256": "05181314022a69a8ffefdc97d8f696597a13231d8999fa53006ad238fad363b3",
+"descargado": "2026-12-17"
+},
+"2024-07-22": {
+"salen": 41591,
+"entran": 40823,
+"dentro": 7325,
+"trabajo_salen": 2710,
+"trabajo_entran": 2432,
+"trabajo_dentro": 681,
+"sha256": "f0756f455b53cfcf6940705eedd4fe30fcc59eba1a9d8747ed2cbab5f4c7b80f",
+"descargado": "2026-12-17"
+},
+"2024-07-23": {
+"salen": 40326,
+"entran": 40101,
+"dentro": 7006,
+"trabajo_salen": 2861,
+"trabajo_entran": 2420,
+"trabajo_dentro": 591,
+"sha256": "8c4d11a0a5887b15b3f3157dfffd2d473aa12d41bfc7f0fa930493306ef95554",
+"descargado": "2026-12-17"
+},
+"2024-07-24": {
+"salen": 40720,
+"entran": 40573,
+"dentro": 7445,
+"trabajo_salen": 2573,
+"trabajo_entran": 2465,
+"trabajo_dentro": 619,
+"sha256": "ae05b56d7c27be0c72a1d52c4a15d7c1719194ab90ec95eb9fb49fdc587b8b89",
+"descargado": "2026-12-17"
+},
+"2024-07-25": {
+"salen": 41361,
+"entran": 40983,
+"dentro": 6904,
+"trabajo_salen": 2880,
+"trabajo_entran": 2630,
+"trabajo_dentro": 587,
+"sha256": "f055091a33e9bad9c30cb3e059f1b474b28ad5fc7f79d27f414c86610e9b74c4",
+"descargado": "2026-12-17"
+},
+"2024-07-26": {
+"salen": 40423,
+"entran": 39999,
+"dentro": 7002,
+"trabajo_salen": 2449,
+"trabajo_entran": 2501,
+"trabajo_dentro": 689,
+"sha256": "60f948fcc1466aa9a430083b6cbc3d49b4fe92d2c0d0f953f154a8bffd0bab95",
+"descargado": "2026-12-17"
+},
+"2024-07-27": {
+"salen": 34588,
+"entran": 34921,
+"dentro": 6018,
+"trabajo_salen": 1530,
+"trabajo_entran": 1555,
+"trabajo_dentro": 487,
+"sha256": "cbf1285098e16538a50e75f16d37d8b6a78555d67f19461d13a896b34e0d9d1e",
+"descargado": "2026-12-17"
+},
+"2024-07-28": {
+"salen": 30170,
+"entran": 30547,
+"dentro": 6185,
+"trabajo_salen": 1264,
+"trabajo_entran": 1459,
+"trabajo_dentro": 530,
+"sha256": "ca0e255c2a2217dca7d12d701cc50a87369373fb284115b3b464d6cb719f7e63",
+"descargado": "2026-12-17"
+},
+"2024-07-29": {
+"salen": 41737,
+"entran": 41476,
+"dentro": 7776,
+"trabajo_salen": 2733,
+"trabajo_entran": 2468,
+"trabajo_dentro": 627,
+"sha256": "f4696a33a8d24d4d26b216f3881d1b9a8a36b9c5c6a72e06d73b93ddeb1a006b",
+"descargado": "2026-12-17"
+},
+"2024-07-30": {
+"salen": 41944,
+"entran": 42066,
+"dentro": 7413,
+"trabajo_salen": 2870,
+"trabajo_entran": 2554,
+"trabajo_dentro": 699,
+"sha256": "d389f86f3d0a83aa3c26f961b9d08d0422550a8aa6d65493485ca330e445c72a",
+"descargado": "2026-12-17"
+},
+"2024-07-31": {
+"salen": 42931,
+"entran": 43542,
+"dentro": 7500,
+"trabajo_salen": 2973,
+"trabajo_entran": 2655,
+"trabajo_dentro": 616,
+"sha256": "a53af21dfb0347ae4ed8d8548cca69545d834f0cb8e80e94bceab4ebb13dbb07",
+"descargado": "2026-12-17"
+},
+"2024-08-01": {
+"salen": 42043,
+"entran": 41608,
+"dentro": 7539,
+"trabajo_salen": 2732,
+"trabajo_entran": 2391,
+"trabajo_dentro": 759,
+"sha256": "ecf42d75cba4b9d80543b243a8991cc4c8609eb21e732a0ef6d5b5567e8000b5",
+"descargado": "2026-12-17"
+},
+"2024-08-02": {
+"salen": 38548,
+"entran": 38019,
+"dentro": 7183,
+"trabajo_salen": 2257,
+"trabajo_entran": 2365,
+"trabajo_dentro": 668,
+"sha256": "9a6a2a80d49ab9159c22b7e8fbec45baaf65cc900d7d5caa3625248dd8288041",
+"descargado": "2026-12-17"
+},
+"2024-08-03": {
+"salen": 32365,
+"entran": 32527,
+"dentro": 6287,
+"trabajo_salen": 1343,
+"trabajo_entran": 1599,
+"trabajo_dentro": 702,
+"sha256": "84a7e6a7113e85742dc54a90e96155676d9cfcc44e39f85afc06d4e43fe69886",
+"descargado": "2026-12-17"
+},
+"2024-08-04": {
+"salen": 27572,
+"entran": 26819,
+"dentro": 5746,
+"trabajo_salen": 1125,
+"trabajo_entran": 1589,
+"trabajo_dentro": 537,
+"sha256": "fef6a32fbd082dfd6399cb74d3de3af17a38580bca35629f9baf859e4dfde98d",
+"descargado": "2026-12-17"
+},
+"2024-08-05": {
+"salen": 37444,
+"entran": 37232,
+"dentro": 6965,
+"trabajo_salen": 2208,
+"trabajo_entran": 2263,
+"trabajo_dentro": 649,
+"sha256": "916693aa8f92d6d31f9c9a6dba3c78d7809ef72170daaa025d8f7dce3fcbcefa",
+"descargado": "2026-12-17"
+},
+"2024-08-06": {
+"salen": 38609,
+"entran": 38248,
+"dentro": 6840,
+"trabajo_salen": 2449,
+"trabajo_entran": 2117,
+"trabajo_dentro": 714,
+"sha256": "97c49f0352159e7ffa0179e1ee89f5bbc6cc92c8e8ed9e32084fc1dfd06f0ba6",
+"descargado": "2026-12-17"
+},
+"2024-08-07": {
+"salen": 38946,
+"entran": 38834,
+"dentro": 6478,
+"trabajo_salen": 2351,
+"trabajo_entran": 2260,
+"trabajo_dentro": 596,
+"sha256": "bc5cd2e9a83fbd222f40bdf3945ac4fa2bffc25dd2de1a052b2cab7e848ba3af",
+"descargado": "2026-12-17"
+},
+"2024-08-08": {
+"salen": 39209,
+"entran": 38403,
+"dentro": 6981,
+"trabajo_salen": 2239,
+"trabajo_entran": 2251,
+"trabajo_dentro": 697,
+"sha256": "4c82a2f1dbce40e4060beffed0678577ac6dc01069a01a4931d1959ef49a1ded",
+"descargado": "2026-12-17"
+},
+"2024-08-09": {
+"salen": 37770,
+"entran": 37409,
+"dentro": 6511,
+"trabajo_salen": 2208,
+"trabajo_entran": 2387,
+"trabajo_dentro": 649,
+"sha256": "3852433faf6cb3023c424f0acabef064c88496409a84f5cdd771043baaeb630d",
+"descargado": "2026-12-17"
+},
+"2024-08-10": {
+"salen": 32672,
+"entran": 32841,
+"dentro": 6035,
+"trabajo_salen": 1550,
+"trabajo_entran": 1582,
+"trabajo_dentro": 504,
+"sha256": "62c712cd14acd80fbbd8220229d2428d9040a5eaf6d8fbfbdd69ed0c5ec8a3b2",
+"descargado": "2026-12-17"
+},
+"2024-08-11": {
+"salen": 26248,
+"entran": 26275,
+"dentro": 6286,
+"trabajo_salen": 1249,
+"trabajo_entran": 1431,
+"trabajo_dentro": 544,
+"sha256": "c745cad481713d816675e731d06607db1ff5872eb519d7a5391ca6675e604454",
+"descargado": "2026-12-17"
+},
+"2024-08-12": {
+"salen": 36912,
+"entran": 37101,
+"dentro": 6876,
+"trabajo_salen": 2331,
+"trabajo_entran": 2274,
+"trabajo_dentro": 542,
+"sha256": "6539059178c7fcf8001374a693c7dd2faa530dd7b8369ca58bd56dba876914e0",
+"descargado": "2026-12-17"
+},
+"2024-08-13": {
+"salen": 38473,
+"entran": 38077,
+"dentro": 6516,
+"trabajo_salen": 2120,
+"trabajo_entran": 2256,
+"trabajo_dentro": 471,
+"sha256": "6aef95047909f32f809bafeefc6a0a7f7f14651c85ebe5dc34a84996c16ec9a6",
+"descargado": "2026-12-17"
+},
+"2024-08-14": {
+"salen": 39213,
+"entran": 39206,
+"dentro": 6831,
+"trabajo_salen": 2267,
+"trabajo_entran": 2380,
+"trabajo_dentro": 551,
+"sha256": "094f9d420ac69438e668072618003d6c73abc65b3e926df0fad85fb53b78dd1a",
+"descargado": "2026-12-17"
+},
+"2024-08-15": {
+"salen": 31531,
+"entran": 30784,
+"dentro": 6442,
+"trabajo_salen": 1469,
+"trabajo_entran": 1407,
+"trabajo_dentro": 532,
+"sha256": "4fe41583f3bc65c23604b5c294418bd45be3269ee0e0480f022db512fcbf5be7",
+"descargado": "2026-12-17"
+},
+"2024-08-16": {
+"salen": 34567,
+"entran": 34162,
+"dentro": 6022,
+"trabajo_salen": 1759,
+"trabajo_entran": 1865,
+"trabajo_dentro": 486,
+"sha256": "44718002140799cd5c17e2655096abdf8aa19147a0077339dc47f4b5a913d3e5",
+"descargado": "2026-12-17"
+},
+"2024-08-17": {
+"salen": 30007,
+"entran": 29791,
+"dentro": 6396,
+"trabajo_salen": 1325,
+"trabajo_entran": 1380,
+"trabajo_dentro": 559,
+"sha256": "242b078f32267fff227eb24e8998e1368d87fe26558d8a1e4be95f393fc34149",
+"descargado": "2026-12-17"
+},
+"2024-08-18": {
+"salen": 25239,
+"entran": 25787,
+"dentro": 6030,
+"trabajo_salen": 1205,
+"trabajo_entran": 1276,
+"trabajo_dentro": 521,
+"sha256": "d7119ea2649d166f638be289d9d0f6d5482b7a999ede97266456f69ef18df43d",
+"descargado": "2026-12-17"
+},
+"2024-08-19": {
+"salen": 36077,
+"entran": 35457,
+"dentro": 6698,
+"trabajo_salen": 2090,
+"trabajo_entran": 2145,
+"trabajo_dentro": 591,
+"sha256": "8c1006bfed597e7cb7d30b27878f45cc87f512e4ac63b6e41975dca186c5503d",
+"descargado": "2026-12-17"
+},
+"2024-08-20": {
+"salen": 37832,
+"entran": 37416,
+"dentro": 6537,
+"trabajo_salen": 2285,
+"trabajo_entran": 2266,
+"trabajo_dentro": 618,
+"sha256": "7509b56ae9fcd3be3d7f7ba65236bc0a0b043b3b98701e1c69a91f992a9b2120",
+"descargado": "2026-12-17"
+},
+"2024-08-21": {
+"salen": 36891,
+"entran": 36995,
+"dentro": 6825,
+"trabajo_salen": 2070,
+"trabajo_entran": 2307,
+"trabajo_dentro": 690,
+"sha256": "6a3f19b00dab216ada5366fd298cceeec18bba1328e1addd552f829a87b78a9a",
+"descargado": "2026-12-17"
+},
+"2024-08-22": {
+"salen": 38061,
+"entran": 37290,
+"dentro": 6596,
+"trabajo_salen": 2145,
+"trabajo_entran": 2320,
+"trabajo_dentro": 650,
+"sha256": "59e98d18005f705d8958c03dfaaf1082e0b0366a6f40d04d8c808810a008a72a",
+"descargado": "2026-12-17"
+},
+"2024-08-23": {
+"salen": 37738,
+"entran": 37365,
+"dentro": 6665,
+"trabajo_salen": 2093,
+"trabajo_entran": 2177,
+"trabajo_dentro": 582,
+"sha256": "fcdbe14936f3ad8e865a48a5a5364032b5c80af770b58041c0435801f6f3ee1f",
+"descargado": "2026-12-17"
+},
+"2024-08-24": {
+"salen": 32922,
+"entran": 32178,
+"dentro": 6169,
+"trabajo_salen": 1493,
+"trabajo_entran": 1296,
+"trabajo_dentro": 473,
+"sha256": "4fee46105cc4dc73a858e8b6125d8101df9873894e50908c8416cba9661091ee",
+"descargado": "2026-12-17"
+},
+"2024-08-25": {
+"salen": 28051,
+"entran": 28558,
+"dentro": 5521,
+"trabajo_salen": 1385,
+"trabajo_entran": 1412,
+"trabajo_dentro": 423,
+"sha256": "810afa29ec25d8e8e540894097088b29ebd96280c29fbadfd1fa3315cc4cc778",
+"descargado": "2026-12-17"
+},
+"2024-08-26": {
+"salen": 40124,
+"entran": 39926,
+"dentro": 7054,
+"trabajo_salen": 2643,
+"trabajo_entran": 2375,
+"trabajo_dentro": 682,
+"sha256": "5dfc5d9186e281675661412a77eb44ca8f883b45f4191c7aac62ec819c935e10",
+"descargado": "2026-12-17"
+},
+"2024-08-27": {
+"salen": 39307,
+"entran": 39190,
+"dentro": 6462,
+"trabajo_salen": 2356,
+"trabajo_entran": 2326,
+"trabajo_dentro": 631,
+"sha256": "cf15ed31536fbb95f298c4701ba20d03ce0714d580328638942a38cd15f2b32b",
+"descargado": "2026-12-17"
+},
+"2024-08-28": {
+"salen": 41214,
+"entran": 42185,
+"dentro": 7648,
+"trabajo_salen": 2686,
+"trabajo_entran": 2421,
+"trabajo_dentro": 695,
+"sha256": "0ff42874e3bd786384d2454559eb38ec0649ef0bb1c9a3f4e4048877d9757609",
+"descargado": "2026-12-17"
+},
+"2024-08-29": {
+"salen": 41032,
+"entran": 41718,
+"dentro": 7312,
+"trabajo_salen": 2508,
+"trabajo_entran": 2387,
+"trabajo_dentro": 605,
+"sha256": "4e7953976d1afd65c5a6f894cdd182a20995d7b6e84268c81aa8d3a5d008b270",
+"descargado": "2026-12-17"
+},
+"2024-08-30": {
+"salen": 40896,
+"entran": 41026,
+"dentro": 7842,
+"trabajo_salen": 2360,
+"trabajo_entran": 2413,
+"trabajo_dentro": 733,
+"sha256": "6321374ed1c71cbd4826fa08ca1fe788380d7c1356d2cdaad5e1504512020279",
+"descargado": "2026-12-17"
+},
+"2024-08-31": {
+"salen": 40423,
+"entran": 41481,
+"dentro": 7362,
+"trabajo_salen": 1629,
+"trabajo_entran": 2038,
+"trabajo_dentro": 572,
+"sha256": "2a5d0f7276ae64396446ffa6b21f304c37217c29e60032a9c4f48e09eae3b89f",
+"descargado": "2026-12-17"
+},
+"2024-09-01": {
+"salen": 37821,
+"entran": 35922,
+"dentro": 7267,
+"trabajo_salen": 1523,
+"trabajo_entran": 1748,
+"trabajo_dentro": 584,
+"sha256": "1c127c2a88fdc025abed4387c39295c2b5c7e47726aa1ef7eb5ea2412d099ca9",
+"descargado": "2026-12-17"
+},
+"2024-09-02": {
+"salen": 45370,
+"entran": 43716,
+"dentro": 7558,
+"trabajo_salen": 2886,
+"trabajo_entran": 2895,
+"trabajo_dentro": 637,
+"sha256": "4b78818e06bc260c5748f7438e5eaeddb5bdbac1b11aaf1f4b7dab989d2382fd",
+"descargado": "2026-12-17"
+},
+"2024-09-03": {
+"salen": 44156,
+"entran": 43689,
+"dentro": 7888,
+"trabajo_salen": 3072,
+"trabajo_entran": 2830,
+"trabajo_dentro": 617,
+"sha256": "042a36cd357e05d5172e32c141b7d530bf44032cb20cfa3cc7043f8081d394b3",
+"descargado": "2026-12-17"
+},
+"2024-09-04": {
+"salen": 44127,
+"entran": 43541,
+"dentro": 7748,
+"trabajo_salen": 3039,
+"trabajo_entran": 2671,
+"trabajo_dentro": 696,
+"sha256": "fc0d70b55642502aff1747498eeeeef51cb84fa2e8efa0c922af17bf7b28fa9e",
+"descargado": "2026-12-17"
+},
+"2024-09-05": {
+"salen": 44050,
+"entran": 43291,
+"dentro": 8141,
+"trabajo_salen": 2933,
+"trabajo_entran": 2743,
+"trabajo_dentro": 702,
+"sha256": "1a68cf394190d54c1fdb374966b185a7051c4a3c66e3ea10e33d94f62fc9ac60",
+"descargado": "2026-12-17"
+},
+"2024-09-06": {
+"salen": 44617,
+"entran": 44070,
+"dentro": 7878,
+"trabajo_salen": 2918,
+"trabajo_entran": 2655,
+"trabajo_dentro": 718,
+"sha256": "49327565ff3a5521a26c8049d36cfb3ae5491b281a8150cbbafe5534f9b4b6e5",
+"descargado": "2026-12-17"
+},
+"2024-09-07": {
+"salen": 38676,
+"entran": 38925,
+"dentro": 7366,
+"trabajo_salen": 1473,
+"trabajo_entran": 1733,
+"trabajo_dentro": 780,
+"sha256": "8519d95ce940753d0629d67f9047cd755ac72c6a477fa093ad8ac5fd235ace2a",
+"descargado": "2026-12-17"
+},
+"2024-09-08": {
+"salen": 33093,
+"entran": 33425,
+"dentro": 6308,
+"trabajo_salen": 1515,
+"trabajo_entran": 1521,
+"trabajo_dentro": 600,
+"sha256": "65bd2e05ff3f8c0bff28e50766a85bdd2b726231054c55af965d77d0a95a537d",
+"descargado": "2026-12-17"
+},
+"2024-09-09": {
+"salen": 46346,
+"entran": 45999,
+"dentro": 8064,
+"trabajo_salen": 3210,
+"trabajo_entran": 2724,
+"trabajo_dentro": 705,
+"sha256": "e91c28fed2930b657bc1dd9d19400b9310d81d0c9741ee955b6d7b8b55704c67",
+"descargado": "2026-12-17"
+},
+"2024-09-10": {
+"salen": 43445,
+"entran": 42809,
+"dentro": 7875,
+"trabajo_salen": 3255,
+"trabajo_entran": 2950,
+"trabajo_dentro": 607,
+"sha256": "ec9fa9e74cf44eac3ffbd498c745601d278e7965a605fdc5f7e83ca4ef9f9255",
+"descargado": "2026-12-17"
+},
+"2024-09-11": {
+"salen": 43956,
+"entran": 43887,
+"dentro": 7459,
+"trabajo_salen": 2974,
+"trabajo_entran": 2587,
+"trabajo_dentro": 680,
+"sha256": "5e189a88aa75934f2047c4e2d8ea3b7af1376e70e50aed6f4693a36156fffd7e",
+"descargado": "2026-12-17"
+},
+"2024-09-12": {
+"salen": 43101,
+"entran": 42501,
+"dentro": 7332,
+"trabajo_salen": 2919,
+"trabajo_entran": 2778,
+"trabajo_dentro": 728,
+"sha256": "f2ff63e578f57d422680b39ae5c461ef26ef7a301f69ace1adc6b703225b242b",
+"descargado": "2026-12-17"
+},
+"2024-09-13": {
+"salen": 42606,
+"entran": 42475,
+"dentro": 6823,
+"trabajo_salen": 2770,
+"trabajo_entran": 2545,
+"trabajo_dentro": 548,
+"sha256": "a7042a1a5ec52b0d79e9e37574c1cec3aafba5c1a739aca32b4ff58ff1e0e232",
+"descargado": "2026-12-17"
+},
+"2024-09-14": {
+"salen": 38396,
+"entran": 37524,
+"dentro": 6810,
+"trabajo_salen": 1696,
+"trabajo_entran": 1525,
+"trabajo_dentro": 616,
+"sha256": "b61c3b379cd61a3d42d4529d9793f22fa020119fb96323b1568d22de99c9034b",
+"descargado": "2026-12-17"
+},
+"2024-09-15": {
+"salen": 32000,
+"entran": 32914,
+"dentro": 6149,
+"trabajo_salen": 1511,
+"trabajo_entran": 1679,
+"trabajo_dentro": 541,
+"sha256": "09b0db99d6f03fac3898b61424c565ca350024aa0039b845d67c76b1173ec1b2",
+"descargado": "2026-12-17"
+},
+"2024-09-16": {
+"salen": 45427,
+"entran": 44889,
+"dentro": 7455,
+"trabajo_salen": 3373,
+"trabajo_entran": 2885,
+"trabajo_dentro": 611,
+"sha256": "6bf11927edb96427b52e01e52079e6909c03cdaef9940c61945c9b3fba27572e",
+"descargado": "2026-12-17"
+},
+"2024-09-17": {
+"salen": 45712,
+"entran": 45676,
+"dentro": 7870,
+"trabajo_salen": 3311,
+"trabajo_entran": 2855,
+"trabajo_dentro": 839,
+"sha256": "e1551bb5766c860995de9cbabca2c7b23536a0889d676c7d1113f39775e137e8",
+"descargado": "2026-12-17"
+},
+"2024-09-18": {
+"salen": 46972,
+"entran": 47063,
+"dentro": 7732,
+"trabajo_salen": 3367,
+"trabajo_entran": 3017,
+"trabajo_dentro": 753,
+"sha256": "6d2cc0f2d89b291effc01f105f731b9557ec0d0d137007050dc8c2e6fb22e59b",
+"descargado": "2026-12-17"
+},
+"2024-09-19": {
+"salen": 46277,
+"entran": 45861,
+"dentro": 8066,
+"trabajo_salen": 3399,
+"trabajo_entran": 3091,
+"trabajo_dentro": 761,
+"sha256": "03d2f5073ca8d1ea3649c02fd468de57e51dc52c1c17721dacd3cb5c0c2fbdf1",
+"descargado": "2026-12-17"
+},
+"2024-09-20": {
+"salen": 48286,
+"entran": 47923,
+"dentro": 8155,
+"trabajo_salen": 3216,
+"trabajo_entran": 2887,
+"trabajo_dentro": 608,
+"sha256": "8c658667559beffb593043890ae5115be8e7c744fbc2858f82b0a12f59044645",
+"descargado": "2026-12-17"
+},
+"2024-09-21": {
+"salen": 43209,
+"entran": 43368,
+"dentro": 7776,
+"trabajo_salen": 1997,
+"trabajo_entran": 1928,
+"trabajo_dentro": 694,
+"sha256": "568a30e06dc195908f6faa7a1d88515bc0ddf74c8f8c16b080b00d3d3dea56c2",
+"descargado": "2026-12-17"
+},
+"2024-09-22": {
+"salen": 35857,
+"entran": 35162,
+"dentro": 6792,
+"trabajo_salen": 1625,
+"trabajo_entran": 1679,
+"trabajo_dentro": 564,
+"sha256": "a9d5588c648daf98e831eb396e695a0dba3fd69c4c55ad5b1d165fa006b665e8",
+"descargado": "2026-12-17"
+},
+"2024-09-23": {
+"salen": 46035,
+"entran": 46065,
+"dentro": 9246,
+"trabajo_salen": 3060,
+"trabajo_entran": 3103,
+"trabajo_dentro": 796,
+"sha256": "46303ea34b77fc6aea4b1adee3d9d63dfbf5de33290f798360933ca061cb3850",
+"descargado": "2026-12-17"
+},
+"2024-09-24": {
+"salen": 46219,
+"entran": 45914,
+"dentro": 7401,
+"trabajo_salen": 3352,
+"trabajo_entran": 3118,
+"trabajo_dentro": 678,
+"sha256": "a78e096233fba50df665a7448c31d2ab2d2d6290e533bd909635160ed494b945",
+"descargado": "2026-12-17"
+},
+"2024-09-25": {
+"salen": 46169,
+"entran": 45765,
+"dentro": 7541,
+"trabajo_salen": 3238,
+"trabajo_entran": 2883,
+"trabajo_dentro": 597,
+"sha256": "380ced46ba7a209cf29618a49779f3f73df94d3a926c6fed91b3ffec9f6e6eca",
+"descargado": "2026-12-17"
+},
+"2024-09-26": {
+"salen": 47143,
+"entran": 46565,
+"dentro": 8257,
+"trabajo_salen": 3357,
+"trabajo_entran": 3048,
+"trabajo_dentro": 733,
+"sha256": "42f8763f2f0da6e7029fd4879d4e5fae1d69bdf9561a9707caa6c386ba66f276",
+"descargado": "2026-12-17"
+},
+"2024-09-27": {
+"salen": 48380,
+"entran": 48525,
+"dentro": 8535,
+"trabajo_salen": 3123,
+"trabajo_entran": 2973,
+"trabajo_dentro": 695,
+"sha256": "0a08965e4f8bc0853e70887a5ca6bfa62b7b984b1168a8f007b85e7501c33c5b",
+"descargado": "2026-12-17"
+},
+"2024-09-28": {
+"salen": 45294,
+"entran": 44835,
+"dentro": 7306,
+"trabajo_salen": 1935,
+"trabajo_entran": 1981,
+"trabajo_dentro": 595,
+"sha256": "ddbe27c2ea8e74cebdcadaf5a84ba60d105c9e5bef5e3fff40f2db6ffef26ce8",
+"descargado": "2026-12-17"
+},
+"2024-09-29": {
+"salen": 36110,
+"entran": 35636,
+"dentro": 7406,
+"trabajo_salen": 1667,
+"trabajo_entran": 1538,
+"trabajo_dentro": 701,
+"sha256": "855cbc70de2a2e8be2558f14d39d94daf7de8f8c23316d10bd98ae40833dd604",
+"descargado": "2026-12-17"
+},
+"2024-09-30": {
+"salen": 47854,
+"entran": 47356,
+"dentro": 8467,
+"trabajo_salen": 3151,
+"trabajo_entran": 3002,
+"trabajo_dentro": 804,
+"sha256": "1aede37047ff0f196aa49cac8b275eddede1acf90d1e8e40c60c51b804ad1e8a",
+"descargado": "2026-12-17"
+},
+"2024-10-01": {
+"salen": 47226,
+"entran": 47048,
+"dentro": 8403,
+"trabajo_salen": 3374,
+"trabajo_entran": 2951,
+"trabajo_dentro": 785,
+"sha256": "bf143d32521ce1ec2b85edaa352d57f5dbc2eea003609dbf45b565dbd0316526",
+"descargado": "2026-12-17"
+},
+"2024-10-02": {
+"salen": 48624,
+"entran": 48255,
+"dentro": 8147,
+"trabajo_salen": 3250,
+"trabajo_entran": 3068,
+"trabajo_dentro": 745,
+"sha256": "b9995d2787c4cf47a368f6ec66c6b109c266b6cbaede91943b6af0806bb5c51f",
+"descargado": "2026-12-17"
+},
+"2024-10-03": {
+"salen": 47726,
+"entran": 48041,
+"dentro": 7966,
+"trabajo_salen": 3123,
+"trabajo_entran": 2990,
+"trabajo_dentro": 682,
+"sha256": "0d3904fb61e62ef290bab2040bd75e0d854373a08a08d97fd62045743e0c5ea1",
+"descargado": "2026-12-17"
+},
+"2024-10-04": {
+"salen": 49860,
+"entran": 50031,
+"dentro": 8699,
+"trabajo_salen": 3145,
+"trabajo_entran": 2960,
+"trabajo_dentro": 814,
+"sha256": "ad63d79fad78cf0623159985c9520462cf6db5f7f2d766592fc24c4874c62b55",
+"descargado": "2026-12-17"
+},
+"2024-10-05": {
+"salen": 45080,
+"entran": 46031,
+"dentro": 8162,
+"trabajo_salen": 1853,
+"trabajo_entran": 2119,
+"trabajo_dentro": 658,
+"sha256": "b49d0fa8c82c645f24356499550ef7c34705665134ac5f58a2c23a3cf3623d6c",
+"descargado": "2026-12-17"
+},
+"2024-10-06": {
+"salen": 37574,
+"entran": 36494,
+"dentro": 6796,
+"trabajo_salen": 1595,
+"trabajo_entran": 1646,
+"trabajo_dentro": 475,
+"sha256": "8e2690395b6f82f23a68e5b0c18387fcbded9da2af3ef5e2848a497001d3542c",
+"descargado": "2026-12-17"
+},
+"2024-10-07": {
+"salen": 47021,
+"entran": 46109,
+"dentro": 8304,
+"trabajo_salen": 3366,
+"trabajo_entran": 2828,
+"trabajo_dentro": 893,
+"sha256": "3d7880441f7a078357877905dbb29e44cf1cb54e28c01f198ef6aeba354edc53",
+"descargado": "2026-12-17"
+},
+"2024-10-08": {
+"salen": 47580,
+"entran": 47100,
+"dentro": 8052,
+"trabajo_salen": 3248,
+"trabajo_entran": 3069,
+"trabajo_dentro": 755,
+"sha256": "72cd7eec8586c7be9b4227a81e37ca1e12ef9ef0415867858588392575f7e1d8",
+"descargado": "2026-12-17"
+},
+"2024-10-09": {
+"salen": 48715,
+"entran": 48936,
+"dentro": 8184,
+"trabajo_salen": 3384,
+"trabajo_entran": 2829,
+"trabajo_dentro": 743,
+"sha256": "641bcc4c9d1302301a6e54a950bba73280de34333fb7a6991c81ae11d9620e62",
+"descargado": "2026-12-17"
+},
+"2024-10-10": {
+"salen": 48207,
+"entran": 47788,
+"dentro": 8534,
+"trabajo_salen": 3304,
+"trabajo_entran": 2999,
+"trabajo_dentro": 807,
+"sha256": "624fa6bf596ed5d90cde4622f3b8fe1fbe88662f71282eeddd2eb231e65dbd1c",
+"descargado": "2026-12-17"
+},
+"2024-10-11": {
+"salen": 46842,
+"entran": 46085,
+"dentro": 7651,
+"trabajo_salen": 3051,
+"trabajo_entran": 2808,
+"trabajo_dentro": 659,
+"sha256": "612ac9e3faa13445a74440d8a58daa13721e249e332671856a2c495fdee38d5b",
+"descargado": "2026-12-17"
+},
+"2024-10-12": {
+"salen": 35973,
+"entran": 37088,
+"dentro": 7564,
+"trabajo_salen": 1588,
+"trabajo_entran": 1602,
+"trabajo_dentro": 653,
+"sha256": "00fe6bb3b9cc392dd29fde9d4383fd8346e2b55f3233acb534aebf72a09ca68e",
+"descargado": "2026-12-17"
+},
+"2024-10-13": {
+"salen": 36108,
+"entran": 35417,
+"dentro": 7447,
+"trabajo_salen": 1459,
+"trabajo_entran": 1705,
+"trabajo_dentro": 736,
+"sha256": "367b7726c83503f581433c226204a182224c2e9ecdc3721c77620d0a5c6adda4",
+"descargado": "2026-12-17"
+},
+"2024-10-14": {
+"salen": 48568,
+"entran": 48106,
+"dentro": 7600,
+"trabajo_salen": 3443,
+"trabajo_entran": 3253,
+"trabajo_dentro": 633,
+"sha256": "417fa4f3763b50b41a04e226b605223eb6329a4f32a1314066d9d798f9bd1903",
+"descargado": "2026-12-17"
+},
+"2024-10-15": {
+"salen": 45264,
+"entran": 44964,
+"dentro": 7770,
+"trabajo_salen": 3258,
+"trabajo_entran": 2961,
+"trabajo_dentro": 853,
+"sha256": "ca3e83e81f42aee5a4e6dd1d6f41c7215d8cf14dc825d5136a8c3564aca5eb4a",
+"descargado": "2026-12-17"
+},
+"2024-10-16": {
+"salen": 47040,
+"entran": 46937,
+"dentro": 7895,
+"trabajo_salen": 3198,
+"trabajo_entran": 2795,
+"trabajo_dentro": 768,
+"sha256": "0532bd9cabef882abe036e5062e9c2027571cc119a2ae93c2d04d66f5fd09a78",
+"descargado": "2026-12-17"
+},
+"2024-10-17": {
+"salen": 47580,
+"entran": 47588,
+"dentro": 8115,
+"trabajo_salen": 3267,
+"trabajo_entran": 2936,
+"trabajo_dentro": 816,
+"sha256": "a199fbe6fd3ca3b12ba9025a97da2c309f15e2b86431ef66981355cd79525b3f",
+"descargado": "2026-12-17"
+},
+"2024-10-18": {
+"salen": 48445,
+"entran": 47584,
+"dentro": 8001,
+"trabajo_salen": 3231,
+"trabajo_entran": 2607,
+"trabajo_dentro": 753,
+"sha256": "9968696e41b3409bc2d172d6af8f36d8dcb59c39411bc4650be29ec12ad55671",
+"descargado": "2026-12-17"
+},
+"2024-10-19": {
+"salen": 42312,
+"entran": 42406,
+"dentro": 7759,
+"trabajo_salen": 1733,
+"trabajo_entran": 1772,
+"trabajo_dentro": 645,
+"sha256": "496598a75823d2e5e0049fd58c6baeeb26a80b5b99507ee35dcda820709969a9",
+"descargado": "2026-12-17"
+},
+"2024-10-20": {
+"salen": 35382,
+"entran": 34913,
+"dentro": 7280,
+"trabajo_salen": 1515,
+"trabajo_entran": 1586,
+"trabajo_dentro": 618,
+"sha256": "d525ab0c53600a65365942acfa3c0dd8176ca7943f11f8c55a270bbbfd587f39",
+"descargado": "2026-12-17"
+},
+"2024-10-21": {
+"salen": 47945,
+"entran": 47374,
+"dentro": 8166,
+"trabajo_salen": 3373,
+"trabajo_entran": 2907,
+"trabajo_dentro": 655,
+"sha256": "1623f29f79e1bf23e8bb8528115c1590c8f484c19b5b9df1a93b1e73bea57554",
+"descargado": "2026-12-17"
+},
+"2024-10-22": {
+"salen": 47480,
+"entran": 47044,
+"dentro": 7908,
+"trabajo_salen": 3390,
+"trabajo_entran": 3123,
+"trabajo_dentro": 914,
+"sha256": "13593a84e5ec1071ec1f681a9ce4d05c7717f38c03a5f47e6996d461683f2432",
+"descargado": "2026-12-17"
+},
+"2024-10-23": {
+"salen": 46906,
+"entran": 46845,
+"dentro": 8253,
+"trabajo_salen": 3318,
+"trabajo_entran": 2979,
+"trabajo_dentro": 753,
+"sha256": "3052df1c74b030035ffd66671469dafbc02561e5cf8b2980f36b8deb57480e85",
+"descargado": "2026-12-17"
+},
+"2024-10-24": {
+"salen": 47994,
+"entran": 47570,
+"dentro": 7646,
+"trabajo_salen": 3262,
+"trabajo_entran": 3129,
+"trabajo_dentro": 742,
+"sha256": "21989e90c4cb8ab39e5b22d7a3bc17485f66af492f5f4462af162c84a1cf0dc9",
+"descargado": "2026-12-17"
+},
+"2024-10-25": {
+"salen": 48580,
+"entran": 48517,
+"dentro": 8470,
+"trabajo_salen": 3134,
+"trabajo_entran": 2973,
+"trabajo_dentro": 721,
+"sha256": "f4b4a5378d114289e31b600fa7c3a69aaf9495ed5b27ed8c11f877fa9ebd9b53",
+"descargado": "2026-12-17"
+},
+"2024-10-26": {
+"salen": 42670,
+"entran": 42529,
+"dentro": 7257,
+"trabajo_salen": 1672,
+"trabajo_entran": 1794,
+"trabajo_dentro": 600,
+"sha256": "4183ac5589a0f843885c8e1d6015defb98c968f4afbfadd06b0ff6ae0fcf4053",
+"descargado": "2026-12-17"
+},
+"2024-10-27": {
+"salen": 36897,
+"entran": 35698,
+"dentro": 7353,
+"trabajo_salen": 1614,
+"trabajo_entran": 1610,
+"trabajo_dentro": 782,
+"sha256": "f9801829638484ab434e79443fe78b7f0a00661c010c07d718fd504c9ee12ebf",
+"descargado": "2026-12-17"
+},
+"2024-10-28": {
+"salen": 49333,
+"entran": 49022,
+"dentro": 8036,
+"trabajo_salen": 3304,
+"trabajo_entran": 3019,
+"trabajo_dentro": 753,
+"sha256": "60a3f5a2aeebe5714df28d173975145b0fce3a1476dee9f26f33c70db373a7e9",
+"descargado": "2026-12-17"
+},
+"2024-10-29": {
+"salen": 46528,
+"entran": 45877,
+"dentro": 7456,
+"trabajo_salen": 3325,
+"trabajo_entran": 3009,
+"trabajo_dentro": 684,
+"sha256": "04c05519d15ccf41c9015e5b226cfa746a3784a7283a805508c1d656e6ea9a4e",
+"descargado": "2026-12-17"
+},
+"2024-10-30": {
+"salen": 44577,
+"entran": 44393,
+"dentro": 7134,
+"trabajo_salen": 3420,
+"trabajo_entran": 3079,
+"trabajo_dentro": 649,
+"sha256": "3ea042d04edbc05f9f03c9e249e2782dc689832b10919ddcfb1144f3d2dbbb20",
+"descargado": "2026-12-17"
+},
+"2024-10-31": {
+"salen": 48419,
+"entran": 48385,
+"dentro": 8171,
+"trabajo_salen": 3129,
+"trabajo_entran": 3058,
+"trabajo_dentro": 739,
+"sha256": "3e704cbd63644617ce7431b3f0eaeaf93b4b91b76b505a0f606952cc603f4503",
+"descargado": "2026-12-17"
+},
+"2024-11-01": {
+"salen": 39095,
+"entran": 38494,
+"dentro": 7217,
+"trabajo_salen": 1782,
+"trabajo_entran": 1949,
+"trabajo_dentro": 614,
+"sha256": "daf7776ff28d5da7addca8988fcace428f7417d26474d1085307eafb9bfeaa63",
+"descargado": "2026-12-17"
+},
+"2024-11-02": {
+"salen": 44932,
+"entran": 45307,
+"dentro": 7831,
+"trabajo_salen": 1740,
+"trabajo_entran": 2178,
+"trabajo_dentro": 607,
+"sha256": "8b72c193fadc6b700a1df51b4ad89f09f43b79eba51f0fc544bd5c51a150d2bf",
+"descargado": "2026-12-17"
+},
+"2024-11-03": {
+"salen": 34818,
+"entran": 34456,
+"dentro": 6715,
+"trabajo_salen": 1529,
+"trabajo_entran": 1529,
+"trabajo_dentro": 498,
+"sha256": "ba766c647a888f0fa8f9eadc67e0c02788900a61fee90605007144a276d24602",
+"descargado": "2026-12-17"
+},
+"2024-11-04": {
+"salen": 48863,
+"entran": 48390,
+"dentro": 8276,
+"trabajo_salen": 3416,
+"trabajo_entran": 2816,
+"trabajo_dentro": 757,
+"sha256": "eece90e639f5041d828c2b3282d7a45079383453dd32ad99fad6aac4f8a311b2",
+"descargado": "2026-12-17"
+},
+"2024-11-05": {
+"salen": 48698,
+"entran": 47959,
+"dentro": 7994,
+"trabajo_salen": 3424,
+"trabajo_entran": 2988,
+"trabajo_dentro": 680,
+"sha256": "c639a25d6a20731c03dd21853478e2e76a3c475efe958a6dd193a2bc96e82714",
+"descargado": "2026-12-17"
+},
+"2024-11-06": {
+"salen": 48981,
+"entran": 48739,
+"dentro": 8272,
+"trabajo_salen": 3393,
+"trabajo_entran": 3062,
+"trabajo_dentro": 716,
+"sha256": "901a65767856812d4ef9c07c92f7273b80e0d6be3b3b77b44f7f8bd658f22129",
+"descargado": "2026-12-17"
+},
+"2024-11-07": {
+"salen": 49250,
+"entran": 49073,
+"dentro": 8743,
+"trabajo_salen": 3256,
+"trabajo_entran": 3031,
+"trabajo_dentro": 793,
+"sha256": "2bcfe38369aa908fc9795646681cd632b5fd949cadac0f304c20fe5346eb868b",
+"descargado": "2026-12-17"
+},
+"2024-11-08": {
+"salen": 50422,
+"entran": 50104,
+"dentro": 8309,
+"trabajo_salen": 3090,
+"trabajo_entran": 2962,
+"trabajo_dentro": 698,
+"sha256": "2e1fe9ad263addb07c0ac048e9bd286c415ed16514dfc931d5cc31410323487e",
+"descargado": "2026-12-17"
+},
+"2024-11-11": {
+"salen": 47331,
+"entran": 47089,
+"dentro": 8794,
+"trabajo_salen": 3243,
+"trabajo_entran": 2936,
+"trabajo_dentro": 783,
+"sha256": "7752024852a0ff4280edd4e8318fd4c96ac712f1776172efd84af159bb283a6b",
+"descargado": "2026-12-17"
+},
+"2024-11-12": {
+"salen": 47536,
+"entran": 47033,
+"dentro": 8564,
+"trabajo_salen": 3018,
+"trabajo_entran": 3027,
+"trabajo_dentro": 824,
+"sha256": "91e81abe555e28c7e377c4b529f6bc40d61c664dcd2a2c075a3ee54d5624372a",
+"descargado": "2026-12-17"
+},
+"2024-11-13": {
+"salen": 47355,
+"entran": 47184,
+"dentro": 8033,
+"trabajo_salen": 3516,
+"trabajo_entran": 3083,
+"trabajo_dentro": 729,
+"sha256": "2fcb895776432f766a652a4fe06c5f7cca34d71a2698953c063f41f93442ad66",
+"descargado": "2026-12-17"
+},
+"2024-11-14": {
+"salen": 35170,
+"entran": 34770,
+"dentro": 7396,
+"trabajo_salen": 2582,
+"trabajo_entran": 2695,
+"trabajo_dentro": 760,
+"sha256": "c7a58d804e38fa946233475aaa52cef37ba0cc63e48464a2dcf7b20778282eb6",
+"descargado": "2026-12-17"
+},
+"2024-11-15": {
+"salen": 49538,
+"entran": 49467,
+"dentro": 8140,
+"trabajo_salen": 3386,
+"trabajo_entran": 2960,
+"trabajo_dentro": 632,
+"sha256": "90eecad7a4ff40361bfb590d39f04ab40296586d5c54b906e0a8737fd264deb7",
+"descargado": "2026-12-17"
+},
+"2024-11-16": {
+"salen": 43970,
+"entran": 43591,
+"dentro": 8010,
+"trabajo_salen": 1841,
+"trabajo_entran": 1822,
+"trabajo_dentro": 723,
+"sha256": "1001b1f99ccfd4d0876de7e7423cf27debf78535eadf98a4bb4a60010a2eaf4d",
+"descargado": "2026-12-17"
+},
+"2024-11-17": {
+"salen": 34733,
+"entran": 34521,
+"dentro": 6805,
+"trabajo_salen": 1466,
+"trabajo_entran": 1595,
+"trabajo_dentro": 647,
+"sha256": "ce9e03fbcc55fbb6e5f185a690d85ed4c728d578a83f5588702bdd280bdedb51",
+"descargado": "2026-12-17"
+},
+"2024-11-18": {
+"salen": 48131,
+"entran": 47445,
+"dentro": 8459,
+"trabajo_salen": 3211,
+"trabajo_entran": 3024,
+"trabajo_dentro": 783,
+"sha256": "e653c3859a3689e8c8464a43bd34761be549ec78a63fd57bef9009b7c66a1580",
+"descargado": "2026-12-17"
+},
+"2024-11-19": {
+"salen": 47055,
+"entran": 46811,
+"dentro": 7992,
+"trabajo_salen": 3440,
+"trabajo_entran": 2820,
+"trabajo_dentro": 812,
+"sha256": "8cd2e7eae9cd43a887fac4ca85682a0066ccb4fa7b41b8ac1eb3d55fd358d15a",
+"descargado": "2026-12-17"
+},
+"2024-11-20": {
+"salen": 47692,
+"entran": 47663,
+"dentro": 7997,
+"trabajo_salen": 3170,
+"trabajo_entran": 3263,
+"trabajo_dentro": 732,
+"sha256": "542fa2cea9ac8a508aad2c5a6e032cf629e6f679da95d038050c7c3e9ff3bf32",
+"descargado": "2026-12-17"
+},
+"2024-11-21": {
+"salen": 46751,
+"entran": 46462,
+"dentro": 8716,
+"trabajo_salen": 3198,
+"trabajo_entran": 3175,
+"trabajo_dentro": 798,
+"sha256": "89b8133c31f1fdd5fe0837d3e051f723335a9a9aab4a0bbd3e0399427b977ef9",
+"descargado": "2026-12-17"
+},
+"2024-11-22": {
+"salen": 48639,
+"entran": 48305,
+"dentro": 7854,
+"trabajo_salen": 3120,
+"trabajo_entran": 2789,
+"trabajo_dentro": 775,
+"sha256": "94e23bfb77cf0c6656a17d515d8675edade0ecbf14d060b4466ace60906bcd4b",
+"descargado": "2026-12-17"
+},
+"2024-11-23": {
+"salen": 43007,
+"entran": 43039,
+"dentro": 7099,
+"trabajo_salen": 1771,
+"trabajo_entran": 1703,
+"trabajo_dentro": 575,
+"sha256": "4e71e169db92a5f438358aef1875a132540061b50cda92c7e1ccb073a4974de4",
+"descargado": "2026-12-17"
+},
+"2024-11-24": {
+"salen": 34669,
+"entran": 34005,
+"dentro": 6905,
+"trabajo_salen": 1669,
+"trabajo_entran": 1514,
+"trabajo_dentro": 615,
+"sha256": "cc38bb46697de52b9a510571689e7c73382daf9f9e732c29f78b60c6824a63a2",
+"descargado": "2026-12-17"
+},
+"2024-11-25": {
+"salen": 48588,
+"entran": 48806,
+"dentro": 8177,
+"trabajo_salen": 3113,
+"trabajo_entran": 2882,
+"trabajo_dentro": 675,
+"sha256": "b0677fe11ca4750181a3c0c19d76f7ef259e79b4f95f33f70d3e3fb6154c56ed",
+"descargado": "2026-12-17"
+},
+"2024-11-27": {
+"salen": 48421,
+"entran": 47986,
+"dentro": 8161,
+"trabajo_salen": 3309,
+"trabajo_entran": 2771,
+"trabajo_dentro": 693,
+"sha256": "b71b6f56994b9eabdbfe8145884a7bf41ecf8aa56b2066d4dba2df71082a1479",
+"descargado": "2026-12-17"
+},
+"2024-11-28": {
+"salen": 48420,
+"entran": 47534,
+"dentro": 7981,
+"trabajo_salen": 3212,
+"trabajo_entran": 2983,
+"trabajo_dentro": 670,
+"sha256": "97ae09cb5b23c7067770a450d2b4ef405d46974c2a37c8eb884d02d348130851",
+"descargado": "2026-12-17"
+},
+"2024-11-29": {
+"salen": 49909,
+"entran": 50249,
+"dentro": 8593,
+"trabajo_salen": 3133,
+"trabajo_entran": 2564,
+"trabajo_dentro": 786,
+"sha256": "91a545f7e3b72f865e277796a60794b999a6edd0a223b6abd5dd153300c8712d",
+"descargado": "2026-12-17"
+},
+"2024-11-30": {
+"salen": 45847,
+"entran": 45782,
+"dentro": 7967,
+"trabajo_salen": 2129,
+"trabajo_entran": 1821,
+"trabajo_dentro": 617,
+"sha256": "bf0ae1fea23734493f135188726524b0fd0590fb75e2621542f907e002169dbd",
+"descargado": "2026-12-17"
+},
+"2024-12-01": {
+"salen": 37069,
+"entran": 35929,
+"dentro": 7099,
+"trabajo_salen": 1635,
+"trabajo_entran": 1565,
+"trabajo_dentro": 531,
+"sha256": "8f2110851352e82d69338f561bc46a947f4c4f869c6b6c81f38663269852dd2c",
+"descargado": "2026-12-17"
+},
+"2024-12-02": {
+"salen": 48407,
+"entran": 47892,
+"dentro": 8092,
+"trabajo_salen": 3112,
+"trabajo_entran": 2793,
+"trabajo_dentro": 725,
+"sha256": "1765a6b442e1b315e51f741d6c809fae85e17e4cac36ce99cf1426394f5c1668",
+"descargado": "2026-12-17"
+},
+"2024-12-03": {
+"salen": 48404,
+"entran": 48237,
+"dentro": 8402,
+"trabajo_salen": 3201,
+"trabajo_entran": 2973,
+"trabajo_dentro": 786,
+"sha256": "dd079d8c4782cd2845c8bae280a2d6c2bedc431151778116cde2feb1dfce6e12",
+"descargado": "2026-12-17"
+},
+"2024-12-04": {
+"salen": 50745,
+"entran": 50731,
+"dentro": 8467,
+"trabajo_salen": 3209,
+"trabajo_entran": 2997,
+"trabajo_dentro": 691,
+"sha256": "31873d633f4e553880ac49c579c6c8fad4db5678ab324b2985c145d0e81e4623",
+"descargado": "2026-12-17"
+},
+"2024-12-05": {
+"salen": 50865,
+"entran": 50950,
+"dentro": 8237,
+"trabajo_salen": 3031,
+"trabajo_entran": 2719,
+"trabajo_dentro": 807,
+"sha256": "9d03ed6056ff4f975b83446322ebdac4e67c9986297d50c207aa8b2722dd3286",
+"descargado": "2026-12-17"
+},
+"2024-12-06": {
+"salen": 39376,
+"entran": 38324,
+"dentro": 7820,
+"trabajo_salen": 1844,
+"trabajo_entran": 1523,
+"trabajo_dentro": 618,
+"sha256": "1f3bfa1910b2d86c3ff68b899ec56531a271ff8a0e121f124ade157c6814ac78",
+"descargado": "2026-12-17"
+},
+"2024-12-07": {
+"salen": 39229,
+"entran": 39372,
+"dentro": 7203,
+"trabajo_salen": 1652,
+"trabajo_entran": 1697,
+"trabajo_dentro": 435,
+"sha256": "f2be2aee29ffe976755dadcf14aa3f877991c99a6b0dd13d5ac4914cb6675295",
+"descargado": "2026-12-17"
+},
+"2024-12-08": {
+"salen": 34518,
+"entran": 34184,
+"dentro": 6214,
+"trabajo_salen": 1278,
+"trabajo_entran": 1594,
+"trabajo_dentro": 547,
+"sha256": "96d185155d0d63303645fca7135c5e092cdec6b4994e65cb68dffdd2a13c8348",
+"descargado": "2026-12-17"
+},
+"2024-12-09": {
+"salen": 37363,
+"entran": 37406,
+"dentro": 7178,
+"trabajo_salen": 1692,
+"trabajo_entran": 1710,
+"trabajo_dentro": 594,
+"sha256": "867005c05b47017f3891237cd7e73edc8d6c2704e79fbb607c25a822831c4c80",
+"descargado": "2026-12-17"
+},
+"2024-12-10": {
+"salen": 49816,
+"entran": 49068,
+"dentro": 8432,
+"trabajo_salen": 3210,
+"trabajo_entran": 3041,
+"trabajo_dentro": 714,
+"sha256": "4fd028d18eadc35df53c176e1af8b1853bfad9f0d9783da07142deab67137cdd",
+"descargado": "2026-12-17"
+},
+"2024-12-11": {
+"salen": 49131,
+"entran": 49061,
+"dentro": 7868,
+"trabajo_salen": 3325,
+"trabajo_entran": 3012,
+"trabajo_dentro": 656,
+"sha256": "4da8fff8ba8703e4fbc9020d876b614f1a2d210664093211a883f68aeadb66a6",
+"descargado": "2026-12-17"
+},
+"2024-12-12": {
+"salen": 46872,
+"entran": 47115,
+"dentro": 7781,
+"trabajo_salen": 3145,
+"trabajo_entran": 3254,
+"trabajo_dentro": 565,
+"sha256": "9264c28b19d9df4c5c8726239df40b89905659372db648acd13886a81959ce5a",
+"descargado": "2026-12-17"
+},
+"2024-12-13": {
+"salen": 53588,
+"entran": 54006,
+"dentro": 8226,
+"trabajo_salen": 3074,
+"trabajo_entran": 2707,
+"trabajo_dentro": 622,
+"sha256": "ca66ad18f508b73774e6df941d36ae864fd1735c160ac0579cf2d546b3c4b8c3",
+"descargado": "2026-12-17"
+},
+"2024-12-14": {
+"salen": 52145,
+"entran": 52489,
+"dentro": 9451,
+"trabajo_salen": 1807,
+"trabajo_entran": 1812,
+"trabajo_dentro": 618,
+"sha256": "5f7e574923051f42fc81a1be75e77d3f50b9a9b8c1fafbeb7f964fb8a45d2bb4",
+"descargado": "2026-12-17"
+},
+"2024-12-15": {
+"salen": 43270,
+"entran": 42692,
+"dentro": 8184,
+"trabajo_salen": 1533,
+"trabajo_entran": 1415,
+"trabajo_dentro": 521,
+"sha256": "93b09f3d2b9b37649770f47d926dbf85e813c44c7db1cdf17831ac781df0c885",
+"descargado": "2026-12-17"
+},
+"2024-12-16": {
+"salen": 46537,
+"entran": 46157,
+"dentro": 8525,
+"trabajo_salen": 3013,
+"trabajo_entran": 2689,
+"trabajo_dentro": 768,
+"sha256": "7e120cfc74a59733a543321b9a8027d2bee3070bf73a1aeb06ce78520102e15d",
+"descargado": "2026-12-17"
+},
+"2024-12-17": {
+"salen": 48218,
+"entran": 47959,
+"dentro": 7847,
+"trabajo_salen": 3073,
+"trabajo_entran": 2923,
+"trabajo_dentro": 757,
+"sha256": "ee88fa30a6b4d1f1eca0282e3ae39ce2fee658cda0b20b3c7179d8e6ecb27024",
+"descargado": "2026-12-17"
+},
+"2024-12-18": {
+"salen": 48634,
+"entran": 48654,
+"dentro": 8486,
+"trabajo_salen": 3232,
+"trabajo_entran": 2938,
+"trabajo_dentro": 747,
+"sha256": "17f2161b2770b95406f0e519c8ec02f65a6d8c6fdd240ce23d71fe1d6007a99a",
+"descargado": "2026-12-17"
+},
+"2024-12-19": {
+"salen": 48983,
+"entran": 48422,
+"dentro": 8062,
+"trabajo_salen": 3297,
+"trabajo_entran": 3114,
+"trabajo_dentro": 725,
+"sha256": "c092546e8b6fb239d2b40d33e02ea204ad100733486ac65edb7e256b35431c21",
+"descargado": "2026-12-17"
+},
+"2024-12-20": {
+"salen": 50104,
+"entran": 49729,
+"dentro": 8032,
+"trabajo_salen": 3131,
+"trabajo_entran": 2631,
+"trabajo_dentro": 624,
+"sha256": "fed145fbf44b0a679d252ddf9322ad7f4dc5b5f8874c35187c152ed2dda9230f",
+"descargado": "2026-12-17"
+},
+"2024-12-21": {
+"salen": 43308,
+"entran": 43054,
+"dentro": 7507,
+"trabajo_salen": 1899,
+"trabajo_entran": 1772,
+"trabajo_dentro": 550,
+"sha256": "028624ab14f5ade6a7bc9a704681f30d55291780466b832c48155553f16e8044",
+"descargado": "2026-12-17"
+},
+"2024-12-22": {
+"salen": 38442,
+"entran": 38170,
+"dentro": 7277,
+"trabajo_salen": 1633,
+"trabajo_entran": 1580,
+"trabajo_dentro": 634,
+"sha256": "78713001d214de3800c70562d1cb5f796eba91dc3d3bb25c703ce5a3c2c7ae20",
+"descargado": "2026-12-17"
+},
+"2024-12-23": {
+"salen": 49240,
+"entran": 48517,
+"dentro": 8800,
+"trabajo_salen": 2611,
+"trabajo_entran": 2559,
+"trabajo_dentro": 762,
+"sha256": "c5d9eff3263f5ac5799a33421ab222fe46a58e7d286c791fff55d5b5b45feee4",
+"descargado": "2026-12-17"
+},
+"2024-12-24": {
+"salen": 40072,
+"entran": 39649,
+"dentro": 7741,
+"trabajo_salen": 2080,
+"trabajo_entran": 2143,
+"trabajo_dentro": 675,
+"sha256": "14a4204dae3ab24d2f5d8a984682c163c518e153a3007e21c1def1e7fe10699d",
+"descargado": "2026-12-17"
+},
+"2024-12-25": {
+"salen": 33947,
+"entran": 34034,
+"dentro": 7247,
+"trabajo_salen": 1362,
+"trabajo_entran": 1447,
+"trabajo_dentro": 443,
+"sha256": "d8d3d5683bfbab636a66fefc395917330efb40c8c81584b9f36e5dd26eff3afa",
+"descargado": "2026-12-17"
+},
+"2024-12-26": {
+"salen": 45681,
+"entran": 45349,
+"dentro": 7623,
+"trabajo_salen": 2601,
+"trabajo_entran": 2465,
+"trabajo_dentro": 558,
+"sha256": "b0e0200388c1e5999e0cdf575a7536701e2b397a7426e05ac455c589abce3a22",
+"descargado": "2026-12-17"
+},
+"2024-12-27": {
+"salen": 45438,
+"entran": 45225,
+"dentro": 8056,
+"trabajo_salen": 2387,
+"trabajo_entran": 2247,
+"trabajo_dentro": 754,
+"sha256": "85d0396d8d92e2a082b089887359e8a223fe072c3bd784dd13d64ebbc80d5b9f",
+"descargado": "2026-12-17"
+},
+"2024-12-28": {
+"salen": 41584,
+"entran": 41194,
+"dentro": 7676,
+"trabajo_salen": 1864,
+"trabajo_entran": 1803,
+"trabajo_dentro": 689,
+"sha256": "783f93293f88359483f8058c0630fdbcf652033f7b29ab4032d74df26c7f2fed",
+"descargado": "2026-12-17"
+},
+"2024-12-29": {
+"salen": 36047,
+"entran": 36573,
+"dentro": 7166,
+"trabajo_salen": 1549,
+"trabajo_entran": 1383,
+"trabajo_dentro": 668,
+"sha256": "c32bb6b77a5837516c140dde43862763bd4c676660175bd50c5fa039e1b6d209",
+"descargado": "2026-12-17"
+},
+"2024-12-30": {
+"salen": 46839,
+"entran": 46303,
+"dentro": 8294,
+"trabajo_salen": 2626,
+"trabajo_entran": 2357,
+"trabajo_dentro": 651,
+"sha256": "6d8ebedd2a891a5df8ab445f169d6d749c64cbbb7ca33c02cb9e8e4c3473226b",
+"descargado": "2026-12-17"
+},
+"2024-12-31": {
+"salen": 37396,
+"entran": 38092,
+"dentro": 7966,
+"trabajo_salen": 2197,
+"trabajo_entran": 2074,
+"trabajo_dentro": 736,
+"sha256": "4bd536d4228c24f2d11d422f16c9a8da9841052b035e2a05907b73464770dd9b",
+"descargado": "2026-12-17"
+},
+"2025-01-01": {
+"salen": 30729,
+"entran": 30102,
+"dentro": 7421,
+"trabajo_salen": 1421,
+"trabajo_entran": 1132,
+"trabajo_dentro": 862,
+"sha256": "e5e40e79bedc5a3d1c1f1c41c28b8511e1be72f3ee5bcf7ff8dab0acc4112719",
+"descargado": "2026-12-17"
+},
+"2025-01-02": {
+"salen": 46347,
+"entran": 46473,
+"dentro": 9745,
+"trabajo_salen": 2616,
+"trabajo_entran": 2427,
+"trabajo_dentro": 1074,
+"sha256": "15e3ce13ed60e858257b43b35e314163f275cb35533acebd89c2a93784ef7043",
+"descargado": "2026-12-17"
+},
+"2025-01-03": {
+"salen": 46843,
+"entran": 46454,
+"dentro": 9468,
+"trabajo_salen": 2600,
+"trabajo_entran": 2389,
+"trabajo_dentro": 1040,
+"sha256": "be5a2c0c34880cc30cbdb7afa7630d9a2665752a5463b3ecfefcaa348ea9898a",
+"descargado": "2026-12-17"
+},
+"2025-01-04": {
+"salen": 41479,
+"entran": 42648,
+"dentro": 9768,
+"trabajo_salen": 1874,
+"trabajo_entran": 2009,
+"trabajo_dentro": 988,
+"sha256": "94c4d2a1bf0c6ca65b1b090519a42be248f657f25505083ac0d8939b32854261",
+"descargado": "2026-12-17"
+},
+"2025-01-05": {
+"salen": 34127,
+"entran": 33580,
+"dentro": 8493,
+"trabajo_salen": 1450,
+"trabajo_entran": 1518,
+"trabajo_dentro": 825,
+"sha256": "eae6f1427fe8b63e1546135f60e6c93013669725c01c2e79508193f0e015f65c",
+"descargado": "2026-12-17"
+},
+"2025-01-06": {
+"salen": 37478,
+"entran": 37559,
+"dentro": 8500,
+"trabajo_salen": 1397,
+"trabajo_entran": 1558,
+"trabajo_dentro": 891,
+"sha256": "28455b746d0eadb4867043c441c08b6c958036b8cbd502bb9c02150f6291cf27",
+"descargado": "2026-12-17"
+},
+"2025-01-07": {
+"salen": 46391,
+"entran": 45633,
+"dentro": 9285,
+"trabajo_salen": 3191,
+"trabajo_entran": 2827,
+"trabajo_dentro": 1032,
+"sha256": "0c10b22e4d4d864b5be3816e9b8322f832ad102c2d00bdfb86dd7230b58ecb1e",
+"descargado": "2026-12-17"
+},
+"2025-01-08": {
+"salen": 46528,
+"entran": 46320,
+"dentro": 9457,
+"trabajo_salen": 3566,
+"trabajo_entran": 2843,
+"trabajo_dentro": 1238,
+"sha256": "00793d7e316454ad93078a414b0181a30eca5ef632d1de3d535ea113af0afb55",
+"descargado": "2026-12-17"
+},
+"2025-01-09": {
+"salen": 45739,
+"entran": 45443,
+"dentro": 9302,
+"trabajo_salen": 3729,
+"trabajo_entran": 3023,
+"trabajo_dentro": 1020,
+"sha256": "d2037bd214bd065039b51d4060721ce5398403d47981eccf66fcae908e22b6ca",
+"descargado": "2026-12-17"
+},
+"2025-01-10": {
+"salen": 47148,
+"entran": 47242,
+"dentro": 9262,
+"trabajo_salen": 3511,
+"trabajo_entran": 2975,
+"trabajo_dentro": 1088,
+"sha256": "ae21bde4337844a377fa5e55f110e3585e7a513b22932d3d6716f866c034b89b",
+"descargado": "2026-12-17"
+},
+"2025-01-11": {
+"salen": 41136,
+"entran": 41344,
+"dentro": 9032,
+"trabajo_salen": 1644,
+"trabajo_entran": 1695,
+"trabajo_dentro": 949,
+"sha256": "7004e3e829b616f1c7c1d7c55225e7577933e3f822edbaccaffafd0d6b3492e0",
+"descargado": "2026-12-17"
+},
+"2025-01-12": {
+"salen": 34595,
+"entran": 35378,
+"dentro": 8495,
+"trabajo_salen": 1528,
+"trabajo_entran": 1523,
+"trabajo_dentro": 940,
+"sha256": "3c644f2875097e1777717e2ac92ef5f355bebdf1766309187e0c43dc5e0a5338",
+"descargado": "2026-12-17"
+},
+"2025-01-13": {
+"salen": 46775,
+"entran": 46599,
+"dentro": 9591,
+"trabajo_salen": 3826,
+"trabajo_entran": 3050,
+"trabajo_dentro": 961,
+"sha256": "1521356900e8319c4f5b3519195f3ab1857a6fd83b2b48fcdae8a04a710aca01",
+"descargado": "2026-12-17"
+},
+"2025-01-14": {
+"salen": 46074,
+"entran": 45543,
+"dentro": 9669,
+"trabajo_salen": 3707,
+"trabajo_entran": 2915,
+"trabajo_dentro": 1175,
+"sha256": "30af30a8074cba05d84fd278ca6f8e61e4fe49c4c32b156d2def6b5fd0e31ac8",
+"descargado": "2026-12-17"
+},
+"2025-01-15": {
+"salen": 45992,
+"entran": 45855,
+"dentro": 9695,
+"trabajo_salen": 3634,
+"trabajo_entran": 2772,
+"trabajo_dentro": 1154,
+"sha256": "f3811a3cd543e2a71895a334a4d65c1bc0ddcfb309915709011c1ad7767d88f3",
+"descargado": "2026-12-17"
+},
+"2025-01-16": {
+"salen": 46384,
+"entran": 45604,
+"dentro": 9414,
+"trabajo_salen": 3759,
+"trabajo_entran": 2989,
+"trabajo_dentro": 1151,
+"sha256": "2f23b14be0e35193f697bca693f2ee7a14d1fb7788f820f548507f060d68d56a",
+"descargado": "2026-12-17"
+},
+"2025-01-17": {
+"salen": 47259,
+"entran": 47307,
+"dentro": 8994,
+"trabajo_salen": 3577,
+"trabajo_entran": 2773,
+"trabajo_dentro": 949,
+"sha256": "00f4a649d6200989bcacdf79bdd5f428fd25fae8cd5116b11d656fcf2c40fd5d",
+"descargado": "2026-12-17"
+},
+"2025-01-18": {
+"salen": 41938,
+"entran": 41939,
+"dentro": 8889,
+"trabajo_salen": 1670,
+"trabajo_entran": 1703,
+"trabajo_dentro": 1012,
+"sha256": "b12179666e5d58cee95a93e6ab2b36cf16d87950a461827f543057cdccd6b2da",
+"descargado": "2026-12-17"
+},
+"2025-01-19": {
+"salen": 32435,
+"entran": 32681,
+"dentro": 7503,
+"trabajo_salen": 1392,
+"trabajo_entran": 1318,
+"trabajo_dentro": 719,
+"sha256": "879f5c03f7b2dfe5d65b20d6b6c65b048056f57c9bd81c950fc5f682d7d30ab7",
+"descargado": "2026-12-17"
+},
+"2025-01-20": {
+"salen": 43170,
+"entran": 41820,
+"dentro": 8633,
+"trabajo_salen": 3356,
+"trabajo_entran": 2625,
+"trabajo_dentro": 1055,
+"sha256": "18e55f894a4e3d47117e7877c5da6267c884b7cb940426e2bc795d8c54cd0bf1",
+"descargado": "2026-12-17"
+},
+"2025-01-21": {
+"salen": 43109,
+"entran": 43150,
+"dentro": 9434,
+"trabajo_salen": 3556,
+"trabajo_entran": 3078,
+"trabajo_dentro": 1120,
+"sha256": "2cdcfbe7c5c7398aeaf01ebee85df0eba3fba7d44b389ff197621f37c7e60c60",
+"descargado": "2026-12-17"
+},
+"2025-01-22": {
+"salen": 42297,
+"entran": 42397,
+"dentro": 8864,
+"trabajo_salen": 3465,
+"trabajo_entran": 2883,
+"trabajo_dentro": 882,
+"sha256": "732f387055c5a8bb38245977f484751844c6ca2ac20282ca590d124faf2d453a",
+"descargado": "2026-12-17"
+},
+"2025-01-23": {
+"salen": 44844,
+"entran": 44677,
+"dentro": 8969,
+"trabajo_salen": 3503,
+"trabajo_entran": 2980,
+"trabajo_dentro": 1038,
+"sha256": "0875dbf0481e465359be13d49f6ff0bd0981c922b493126bfcf48ff6adc4b451",
+"descargado": "2026-12-17"
+},
+"2025-01-24": {
+"salen": 47256,
+"entran": 46561,
+"dentro": 9849,
+"trabajo_salen": 3199,
+"trabajo_entran": 2749,
+"trabajo_dentro": 1137,
+"sha256": "a580dabbde698fafba5e26c022472c9959cfc1c928fa7e971a1fb5380a17da36",
+"descargado": "2026-12-17"
+},
+"2025-01-25": {
+"salen": 40811,
+"entran": 41571,
+"dentro": 7976,
+"trabajo_salen": 1708,
+"trabajo_entran": 1578,
+"trabajo_dentro": 737,
+"sha256": "ff4dbc2ffbf0224016311255434aec13001f1585da7d39741c84a46bf42e04d6",
+"descargado": "2026-12-17"
+},
+"2025-01-26": {
+"salen": 31574,
+"entran": 33037,
+"dentro": 7986,
+"trabajo_salen": 1340,
+"trabajo_entran": 1327,
+"trabajo_dentro": 793,
+"sha256": "4a04b4966115614d93502752850c445ce2f648636cf76e66fba4d0d529b5dcc2",
+"descargado": "2026-12-17"
+},
+"2025-01-27": {
+"salen": 44682,
+"entran": 44741,
+"dentro": 8528,
+"trabajo_salen": 3399,
+"trabajo_entran": 2819,
+"trabajo_dentro": 942,
+"sha256": "12632bce9320587ecaea42cfc2bd6549aacc5c742a9ad599661a7f48b4c9e2ef",
+"descargado": "2026-12-17"
+},
+"2025-01-28": {
+"salen": 45600,
+"entran": 45342,
+"dentro": 8917,
+"trabajo_salen": 3633,
+"trabajo_entran": 2858,
+"trabajo_dentro": 1002,
+"sha256": "d0302b2d401d3f1b5d1ee6b6589ac1d78675524bfe37692abd45f38c6c49e39b",
+"descargado": "2026-12-17"
+},
+"2025-01-29": {
+"salen": 45233,
+"entran": 44652,
+"dentro": 9033,
+"trabajo_salen": 3515,
+"trabajo_entran": 2780,
+"trabajo_dentro": 1085,
+"sha256": "144e1460b5689eeede9dc7c6cbb4129ded9ab3ad983f7f6b72374b438bebc9cf",
+"descargado": "2026-12-17"
+},
+"2025-01-30": {
+"salen": 47083,
+"entran": 46426,
+"dentro": 9127,
+"trabajo_salen": 3666,
+"trabajo_entran": 2863,
+"trabajo_dentro": 1078,
+"sha256": "4f6895b4f03a192e2ec59beaab4de092b1d5bd72a4154236ce9c44d58d80ff71",
+"descargado": "2026-12-17"
+},
+"2025-01-31": {
+"salen": 48538,
+"entran": 47608,
+"dentro": 9426,
+"trabajo_salen": 3528,
+"trabajo_entran": 2753,
+"trabajo_dentro": 1111,
+"sha256": "8e6fee2a5887161af0deda125972f670250130b62eb9ed67f617e24a240bb521",
+"descargado": "2026-12-17"
+},
+"2025-02-01": {
+"salen": 43831,
+"entran": 43847,
+"dentro": 8348,
+"trabajo_salen": 1605,
+"trabajo_entran": 1771,
+"trabajo_dentro": 808,
+"sha256": "70da0ae1fb169734ff898585b2184bead74163a9a17960f551b9fa7adec5d0f9",
+"descargado": "2026-12-17"
+},
+"2025-02-02": {
+"salen": 33960,
+"entran": 34583,
+"dentro": 7981,
+"trabajo_salen": 1273,
+"trabajo_entran": 1334,
+"trabajo_dentro": 712,
+"sha256": "4b99d45fef9468f880b40780a5fdba6dba1ffad62f0141c8c09e911aa745ee04",
+"descargado": "2026-12-17"
+},
+"2025-02-03": {
+"salen": 47610,
+"entran": 47129,
+"dentro": 9586,
+"trabajo_salen": 3640,
+"trabajo_entran": 2729,
+"trabajo_dentro": 1130,
+"sha256": "b2e661f163154208cd1ec30da36dfbbb0825c49dc2769e54133009664771964d",
+"descargado": "2026-12-17"
+},
+"2025-02-04": {
+"salen": 47060,
+"entran": 46983,
+"dentro": 8916,
+"trabajo_salen": 3709,
+"trabajo_entran": 2891,
+"trabajo_dentro": 997,
+"sha256": "fafccc5983fe201a98d564f80573e2ec73da347b0d695b98a420c6d1d132bc62",
+"descargado": "2026-12-17"
+},
+"2025-02-05": {
+"salen": 48034,
+"entran": 47993,
+"dentro": 9068,
+"trabajo_salen": 3494,
+"trabajo_entran": 3068,
+"trabajo_dentro": 1079,
+"sha256": "f1c58307decaf2c2fb7c057d84ae25c180a420f76d693632a37449d77c96cec7",
+"descargado": "2026-12-17"
+},
+"2025-02-06": {
+"salen": 48428,
+"entran": 47847,
+"dentro": 9542,
+"trabajo_salen": 3631,
+"trabajo_entran": 3001,
+"trabajo_dentro": 1171,
+"sha256": "d59c100e1bd5000e2bf653b9eed12378ebfc3452f51130f8db07becd329c430c",
+"descargado": "2026-12-17"
+},
+"2025-02-07": {
+"salen": 48098,
+"entran": 48072,
+"dentro": 9020,
+"trabajo_salen": 3448,
+"trabajo_entran": 2833,
+"trabajo_dentro": 1002,
+"sha256": "59359ca1c7a57d4f3ea49687e4d1a3efbcde64faa8c35f3d01d40aa4bcc61ebe",
+"descargado": "2026-12-17"
+},
+"2025-02-08": {
+"salen": 42618,
+"entran": 42981,
+"dentro": 9110,
+"trabajo_salen": 1582,
+"trabajo_entran": 1527,
+"trabajo_dentro": 889,
+"sha256": "0fec37796699ad6cef6cc61f135d886f142ad4d54d9dd37ce72682fdc8b6ab36",
+"descargado": "2026-12-17"
+},
+"2025-02-09": {
+"salen": 35509,
+"entran": 34913,
+"dentro": 8367,
+"trabajo_salen": 1342,
+"trabajo_entran": 1441,
+"trabajo_dentro": 830,
+"sha256": "994a8cfedf5fe69363e85dd29f5ff001b18ddb25000d04796b26187fbbf59578",
+"descargado": "2026-12-17"
+},
+"2025-02-10": {
+"salen": 47340,
+"entran": 46931,
+"dentro": 9783,
+"trabajo_salen": 3537,
+"trabajo_entran": 2739,
+"trabajo_dentro": 1112,
+"sha256": "59af66f4b11e3ebad7d99ad1e4e3607d87b5bc6fcc6e14264763f2ec13b28e9c",
+"descargado": "2026-12-17"
+},
+"2025-02-11": {
+"salen": 45896,
+"entran": 45587,
+"dentro": 9079,
+"trabajo_salen": 3592,
+"trabajo_entran": 2837,
+"trabajo_dentro": 1070,
+"sha256": "fc555f8e7f011725ef6481025fae64899ee7bd14d96a41484e5887d53aad1f23",
+"descargado": "2026-12-17"
+},
+"2025-02-12": {
+"salen": 48150,
+"entran": 48091,
+"dentro": 9118,
+"trabajo_salen": 3645,
+"trabajo_entran": 2968,
+"trabajo_dentro": 1067,
+"sha256": "2db8c55bf3a92a2850f2af8a11fd958267bcf991f2be74240a5d83eb2faaf711",
+"descargado": "2026-12-17"
+},
+"2025-02-13": {
+"salen": 48327,
+"entran": 48427,
+"dentro": 9708,
+"trabajo_salen": 3465,
+"trabajo_entran": 2923,
+"trabajo_dentro": 1121,
+"sha256": "1a809fffad9d941396a16a51df2319261f385c7e5e3e2c793f4a8146ce6f639a",
+"descargado": "2026-12-17"
+},
+"2025-02-14": {
+"salen": 50031,
+"entran": 50137,
+"dentro": 9044,
+"trabajo_salen": 3410,
+"trabajo_entran": 2809,
+"trabajo_dentro": 1140,
+"sha256": "e3585d7a87c6cff70b2b2137a6422c803397378833b62cf8060877a4da0da6d5",
+"descargado": "2026-12-17"
+},
+"2025-02-15": {
+"salen": 43467,
+"entran": 43521,
+"dentro": 8022,
+"trabajo_salen": 1700,
+"trabajo_entran": 1685,
+"trabajo_dentro": 786,
+"sha256": "0b4d0cb26fceae1f27e891bfb43b702295c4812970719b7936e3549c40b3d607",
+"descargado": "2026-12-17"
+},
+"2025-02-16": {
+"salen": 35680,
+"entran": 36379,
+"dentro": 7547,
+"trabajo_salen": 1441,
+"trabajo_entran": 1344,
+"trabajo_dentro": 667,
+"sha256": "30ac2ba717116a03560b5ab7a01808183cefe70a86dc3782d82c95e9da40bb73",
+"descargado": "2026-12-17"
+},
+"2025-02-17": {
+"salen": 47057,
+"entran": 46543,
+"dentro": 9680,
+"trabajo_salen": 3505,
+"trabajo_entran": 2913,
+"trabajo_dentro": 1064,
+"sha256": "bcad9495d09f27405911a95616d8d6b12e433e4e7d64c6a27f8649a149d19d14",
+"descargado": "2026-12-17"
+},
+"2025-02-18": {
+"salen": 46642,
+"entran": 45876,
+"dentro": 9273,
+"trabajo_salen": 3673,
+"trabajo_entran": 2830,
+"trabajo_dentro": 957,
+"sha256": "afca8ae089c5276a7dbcfac95e3e3e442547a2d7f7cc4a8298a1f6f07c01117e",
+"descargado": "2026-12-17"
+},
+"2025-02-19": {
+"salen": 48237,
+"entran": 47974,
+"dentro": 9618,
+"trabajo_salen": 3604,
+"trabajo_entran": 2770,
+"trabajo_dentro": 1198,
+"sha256": "a1aab972d67a262610dce076a1fcd97566fe0a27ea06fcbf32d7b4f4f95d76ef",
+"descargado": "2026-12-17"
+},
+"2025-02-20": {
+"salen": 47731,
+"entran": 47309,
+"dentro": 9355,
+"trabajo_salen": 3486,
+"trabajo_entran": 2910,
+"trabajo_dentro": 1079,
+"sha256": "f01470b28fdb2af39ae1596e6512d04946de178a23bfb79cbde9bfcc58bfa4c1",
+"descargado": "2026-12-17"
+},
+"2025-02-21": {
+"salen": 48292,
+"entran": 48453,
+"dentro": 9985,
+"trabajo_salen": 3415,
+"trabajo_entran": 2825,
+"trabajo_dentro": 1097,
+"sha256": "1c9715b47f6a096b73d46265ba4743f29e1ca452f2aa4859c117440fa818305c",
+"descargado": "2026-12-17"
+},
+"2025-02-22": {
+"salen": 43710,
+"entran": 43633,
+"dentro": 8930,
+"trabajo_salen": 1741,
+"trabajo_entran": 1692,
+"trabajo_dentro": 936,
+"sha256": "d821e5b0d86cfdce978a026e483417e155db409535b048b79628e0763f0a21ed",
+"descargado": "2026-12-17"
+},
+"2025-02-23": {
+"salen": 36364,
+"entran": 35989,
+"dentro": 9586,
+"trabajo_salen": 1567,
+"trabajo_entran": 1342,
+"trabajo_dentro": 1030,
+"sha256": "ad54d458a3fa04b7ffa887f79fe66b36bafc7db59dc04167a264e0e139afe865",
+"descargado": "2026-12-17"
+},
+"2025-02-24": {
+"salen": 48638,
+"entran": 48606,
+"dentro": 9730,
+"trabajo_salen": 3364,
+"trabajo_entran": 3027,
+"trabajo_dentro": 1063,
+"sha256": "ef1312a6dd7862f929b6584320addad6056fb540dc2e105b29f0889b072c923b",
+"descargado": "2026-12-17"
+},
+"2025-02-25": {
+"salen": 48943,
+"entran": 48076,
+"dentro": 9934,
+"trabajo_salen": 3724,
+"trabajo_entran": 3075,
+"trabajo_dentro": 1107,
+"sha256": "17438d4b6d4f47e568c04fe569332c66b8d3d8b88dcfda31ff86b32dfcb6bd83",
+"descargado": "2026-12-17"
+},
+"2025-02-26": {
+"salen": 49478,
+"entran": 48820,
+"dentro": 9695,
+"trabajo_salen": 3580,
+"trabajo_entran": 3149,
+"trabajo_dentro": 1252,
+"sha256": "d4f4be9261370729398aa7d8be4963c310bf208a2efc5c99f7c82332b439eecd",
+"descargado": "2026-12-17"
+},
+"2025-02-27": {
+"salen": 47880,
+"entran": 47370,
+"dentro": 9805,
+"trabajo_salen": 3097,
+"trabajo_entran": 2749,
+"trabajo_dentro": 1175,
+"sha256": "9f9ca0a9ffd9b15aeeafa6bd2b3a2734978e24417fe1b76c184e7be7229c8227",
+"descargado": "2026-12-17"
+},
+"2025-02-28": {
+"salen": 32611,
+"entran": 32925,
+"dentro": 7499,
+"trabajo_salen": 1421,
+"trabajo_entran": 1578,
+"trabajo_dentro": 807,
+"sha256": "9c572e3f4aee9326628ac17c368e87c308063f8b6f87b4d3da5e8f813497558e",
+"descargado": "2026-12-17"
+},
+"2025-03-01": {
+"salen": 43317,
+"entran": 48793,
+"dentro": 9046,
+"trabajo_salen": 1758,
+"trabajo_entran": 1684,
+"trabajo_dentro": 762,
+"sha256": "d859f77e5d1264c20941f18a8b3f5faa0ee400ccb0d86ab3e028210ac34f72e8",
+"descargado": "2026-12-17"
+},
+"2025-03-02": {
+"salen": 37537,
+"entran": 33423,
+"dentro": 7968,
+"trabajo_salen": 1440,
+"trabajo_entran": 1422,
+"trabajo_dentro": 824,
+"sha256": "7d993fd21c771720e09964312f6c48334d9f03265ab2cd5e864100c87c359d25",
+"descargado": "2026-12-17"
+},
+"2025-03-03": {
+"salen": 46942,
+"entran": 46648,
+"dentro": 9797,
+"trabajo_salen": 3378,
+"trabajo_entran": 2971,
+"trabajo_dentro": 1097,
+"sha256": "e70516b8bcba8bcf60f44a5bc919c1136f7f25457eb94df929faa5c580abae5e",
+"descargado": "2026-12-17"
+},
+"2025-03-04": {
+"salen": 46186,
+"entran": 45867,
+"dentro": 9943,
+"trabajo_salen": 3602,
+"trabajo_entran": 3133,
+"trabajo_dentro": 1191,
+"sha256": "d1c1f36bc2ae241507ab322642156a32dd042a8dae535163413cfa820f5c59af",
+"descargado": "2026-12-17"
+},
+"2025-03-05": {
+"salen": 46751,
+"entran": 46665,
+"dentro": 8949,
+"trabajo_salen": 3462,
+"trabajo_entran": 2955,
+"trabajo_dentro": 1008,
+"sha256": "ad474c74182cedb494369a0caeffd51bf70aa8bd25b378c0849bcf8202ec81fc",
+"descargado": "2026-12-17"
+},
+"2025-03-06": {
+"salen": 48233,
+"entran": 48079,
+"dentro": 9464,
+"trabajo_salen": 3744,
+"trabajo_entran": 3008,
+"trabajo_dentro": 1112,
+"sha256": "22bab81c840a82ca2fdd11e9226f6f9ad3596cd48266d2575b36bbeac8c523d2",
+"descargado": "2026-12-17"
+},
+"2025-03-07": {
+"salen": 47207,
+"entran": 46940,
+"dentro": 9218,
+"trabajo_salen": 3450,
+"trabajo_entran": 2606,
+"trabajo_dentro": 1022,
+"sha256": "434c0eecb78cc38f7d9b042de15aeec8e329213db9fab340fd56f8336ad28f81",
+"descargado": "2026-12-17"
+},
+"2025-03-08": {
+"salen": 40589,
+"entran": 41137,
+"dentro": 8763,
+"trabajo_salen": 1609,
+"trabajo_entran": 1689,
+"trabajo_dentro": 843,
+"sha256": "a24d1143d92be2e3f668eada013bfb3ddb521c5509f046a8f8c0b4016f871a94",
+"descargado": "2026-12-17"
+},
+"2025-03-09": {
+"salen": 32332,
+"entran": 32315,
+"dentro": 7271,
+"trabajo_salen": 1352,
+"trabajo_entran": 1553,
+"trabajo_dentro": 768,
+"sha256": "02b574d95f70e94d806f509654f4408173fb03deaa3f41df27cb50aa86ae54b3",
+"descargado": "2026-12-17"
+},
+"2025-03-10": {
+"salen": 47101,
+"entran": 46138,
+"dentro": 9386,
+"trabajo_salen": 3533,
+"trabajo_entran": 2667,
+"trabajo_dentro": 1249,
+"sha256": "28f0462c160983d451641a77a8509dd92c054746ee7458522b754dafb09fe19c",
+"descargado": "2026-12-17"
+},
+"2025-03-11": {
+"salen": 47067,
+"entran": 46704,
+"dentro": 9319,
+"trabajo_salen": 3522,
+"trabajo_entran": 2858,
+"trabajo_dentro": 1094,
+"sha256": "85339dd669620334626567ec04a8f4667366eb7be85ff5b577e936e2c70f76ec",
+"descargado": "2026-12-17"
+},
+"2025-03-12": {
+"salen": 46503,
+"entran": 46401,
+"dentro": 8824,
+"trabajo_salen": 3421,
+"trabajo_entran": 2828,
+"trabajo_dentro": 1134,
+"sha256": "1e573fe33ad77ac43a2c4700b2a679f500914a68d4fb50f1dd9f017922ffce34",
+"descargado": "2026-12-17"
+},
+"2025-03-13": {
+"salen": 45332,
+"entran": 45066,
+"dentro": 9272,
+"trabajo_salen": 3781,
+"trabajo_entran": 2869,
+"trabajo_dentro": 1104,
+"sha256": "43380fa8884479e5ad35661f38f795062c582dde70d02449ffb3e7f6e1e6c8ef",
+"descargado": "2026-12-17"
+},
+"2025-03-14": {
+"salen": 48566,
+"entran": 48159,
+"dentro": 9243,
+"trabajo_salen": 3293,
+"trabajo_entran": 2624,
+"trabajo_dentro": 1024,
+"sha256": "83741ec7688d8d1e8ef8fdeef26eae8a6ff6e10495f65013df234eb7a5762980",
+"descargado": "2026-12-17"
+},
+"2025-03-15": {
+"salen": 45153,
+"entran": 45194,
+"dentro": 8567,
+"trabajo_salen": 1783,
+"trabajo_entran": 1640,
+"trabajo_dentro": 934,
+"sha256": "ea2c07e8843719ff58658511a9d77b50ba0f639cf3fc3c56e7d16ccce297f899",
+"descargado": "2026-12-17"
+},
+"2025-03-16": {
+"salen": 34510,
+"entran": 34561,
+"dentro": 7722,
+"trabajo_salen": 1432,
+"trabajo_entran": 1434,
+"trabajo_dentro": 856,
+"sha256": "1bfd8697556174e12eea3486dd7f17e706b44b516564f27f47e1d31cbb235ada",
+"descargado": "2026-12-17"
+},
+"2025-03-17": {
+"salen": 45606,
+"entran": 45463,
+"dentro": 8651,
+"trabajo_salen": 3477,
+"trabajo_entran": 3273,
+"trabajo_dentro": 1048,
+"sha256": "a85af86ded1fe5447cc1ab6d3cbb1ab292f8f542d418a5919f19c6ffbc2c039b",
+"descargado": "2026-12-17"
+},
+"2025-03-18": {
+"salen": 47456,
+"entran": 46797,
+"dentro": 9788,
+"trabajo_salen": 3992,
+"trabajo_entran": 2868,
+"trabajo_dentro": 1192,
+"sha256": "4a31ffb61f3ca11b70a8a22d4f2a9a6010ce2c7e27361df5d03be1631fc6630e",
+"descargado": "2026-12-17"
+},
+"2025-03-19": {
+"salen": 48733,
+"entran": 48223,
+"dentro": 9218,
+"trabajo_salen": 3743,
+"trabajo_entran": 2997,
+"trabajo_dentro": 1056,
+"sha256": "04328e321703ba97cfe77a97e6a090bb5c49c0a59dccc4674e8d0134cbce80d4",
+"descargado": "2026-12-17"
+},
+"2025-03-20": {
+"salen": 46115,
+"entran": 45294,
+"dentro": 9351,
+"trabajo_salen": 3640,
+"trabajo_entran": 2767,
+"trabajo_dentro": 1130,
+"sha256": "d0d184fc5753a83dc1a421ce5a77c9b5492baff06d402ba07f8f5346cc8fba0f",
+"descargado": "2026-12-17"
+},
+"2025-03-21": {
+"salen": 47878,
+"entran": 47580,
+"dentro": 9538,
+"trabajo_salen": 3425,
+"trabajo_entran": 2706,
+"trabajo_dentro": 1088,
+"sha256": "4f40e7c5cb6b9ebe78334f08980c3022b13d500102630202bdabf56065b8c8cf",
+"descargado": "2026-12-17"
+},
+"2025-03-22": {
+"salen": 45054,
+"entran": 44933,
+"dentro": 8839,
+"trabajo_salen": 2029,
+"trabajo_entran": 1790,
+"trabajo_dentro": 1004,
+"sha256": "3672a3ed03d5961de92fafa1ebe1da254ec54629da1844ac6968baf5634028aa",
+"descargado": "2026-12-17"
+},
+"2025-03-23": {
+"salen": 36048,
+"entran": 35418,
+"dentro": 8983,
+"trabajo_salen": 1721,
+"trabajo_entran": 1597,
+"trabajo_dentro": 1032,
+"sha256": "fdda52a72bb7ec32d1eecdc588982e4e077ffb33dea67c5bcd8c13e7de2ee2d1",
+"descargado": "2026-12-17"
+},
+"2025-03-24": {
+"salen": 48571,
+"entran": 48188,
+"dentro": 9502,
+"trabajo_salen": 3687,
+"trabajo_entran": 3068,
+"trabajo_dentro": 1054,
+"sha256": "1000b6e4bfab4bfb2e244d123a0565fa6501a1fc342766701b2fff6b103266eb",
+"descargado": "2026-12-17"
+},
+"2025-03-25": {
+"salen": 48755,
+"entran": 48537,
+"dentro": 9175,
+"trabajo_salen": 3446,
+"trabajo_entran": 2975,
+"trabajo_dentro": 1108,
+"sha256": "5e6ed85cffd28b394af76b69d9606170516eb8699ddfa6f48c34101a0031dee3",
+"descargado": "2026-12-17"
+},
+"2025-03-26": {
+"salen": 49390,
+"entran": 48753,
+"dentro": 9488,
+"trabajo_salen": 3662,
+"trabajo_entran": 2870,
+"trabajo_dentro": 1030,
+"sha256": "8cec75a364bb5ada22e441f71e7f7cce76ee1f3ca4120a3ea43a434e78bdef4a",
+"descargado": "2026-12-17"
+},
+"2025-03-27": {
+"salen": 48147,
+"entran": 48088,
+"dentro": 9757,
+"trabajo_salen": 3436,
+"trabajo_entran": 2798,
+"trabajo_dentro": 1106,
+"sha256": "29df82e05a7de78a60d46749dfd881f61526c7107d088081aa931765b7cffe90",
+"descargado": "2026-12-17"
+},
+"2025-03-28": {
+"salen": 49865,
+"entran": 49166,
+"dentro": 9416,
+"trabajo_salen": 3267,
+"trabajo_entran": 2730,
+"trabajo_dentro": 1079,
+"sha256": "b9041204a07d08fc8c70e8a909e1b5a496683dbe4ba60c396c4b0b03300e85cc",
+"descargado": "2026-12-17"
+},
+"2025-03-29": {
+"salen": 45100,
+"entran": 45005,
+"dentro": 8590,
+"trabajo_salen": 1847,
+"trabajo_entran": 1822,
+"trabajo_dentro": 913,
+"sha256": "ffcb969be0e01e34c444903ac4637e7b7d36e0e9d1035fada8403bcd1a6e68e3",
+"descargado": "2026-12-17"
+},
+"2025-03-30": {
+"salen": 36905,
+"entran": 36035,
+"dentro": 8984,
+"trabajo_salen": 1470,
+"trabajo_entran": 1554,
+"trabajo_dentro": 1051,
+"sha256": "4e57432ea3ab43fdd737016fc375b67b2ae9e73bc36893fae6bbcf776698f2bc",
+"descargado": "2026-12-17"
+},
+"2025-03-31": {
+"salen": 49359,
+"entran": 48781,
+"dentro": 10028,
+"trabajo_salen": 3575,
+"trabajo_entran": 2787,
+"trabajo_dentro": 1178,
+"sha256": "30532003cf49e1d210c9c08cba8876da883ca32fbe5e87cb660043fdc7d85c79",
+"descargado": "2026-12-17"
+},
+"2025-04-01": {
+"salen": 48465,
+"entran": 48029,
+"dentro": 9712,
+"trabajo_salen": 3684,
+"trabajo_entran": 3340,
+"trabajo_dentro": 1096,
+"sha256": "1f8bb3e8d865d86d8a75f00a71512186c09a9e462bab797408c58c360b1c0dc4",
+"descargado": "2026-12-17"
+},
+"2025-04-02": {
+"salen": 47893,
+"entran": 47572,
+"dentro": 9245,
+"trabajo_salen": 3569,
+"trabajo_entran": 3454,
+"trabajo_dentro": 1079,
+"sha256": "f3ad7368df2296154b23c7d3eb9b16a6f81036837466931635ac5f22eeb9815b",
+"descargado": "2026-12-17"
+},
+"2025-04-03": {
+"salen": 48021,
+"entran": 47852,
+"dentro": 9462,
+"trabajo_salen": 3483,
+"trabajo_entran": 3310,
+"trabajo_dentro": 1283,
+"sha256": "a6a09a721f90a6d8cf52aa407c13111eee45bab363774a5b35aff28f1b4ba924",
+"descargado": "2026-12-17"
+},
+"2025-04-04": {
+"salen": 48825,
+"entran": 49121,
+"dentro": 9336,
+"trabajo_salen": 3677,
+"trabajo_entran": 3064,
+"trabajo_dentro": 1259,
+"sha256": "9b42947cb7388ab34f1655545493a20c5d13b68700956a234ec353ff093a9a47",
+"descargado": "2026-12-17"
+},
+"2025-04-05": {
+"salen": 45681,
+"entran": 45202,
+"dentro": 8324,
+"trabajo_salen": 1987,
+"trabajo_entran": 2129,
+"trabajo_dentro": 962,
+"sha256": "b62a5a108c45493f543f0215ef7525720ad5b1179764776330284c31b9480a9e",
+"descargado": "2026-12-17"
+},
+"2025-04-06": {
+"salen": 36777,
+"entran": 37773,
+"dentro": 7584,
+"trabajo_salen": 1782,
+"trabajo_entran": 1862,
+"trabajo_dentro": 848,
+"sha256": "26707d2368e57b72bdd6e35ba8191503b83fd0c399821dffd8bbaa069db371d3",
+"descargado": "2026-12-17"
+},
+"2025-04-07": {
+"salen": 50574,
+"entran": 50075,
+"dentro": 9669,
+"trabajo_salen": 3762,
+"trabajo_entran": 3461,
+"trabajo_dentro": 1107,
+"sha256": "b44c096783517ec5ab940845ce821156eecaaee32fba87fe2bd9dcb580e0eb08",
+"descargado": "2026-12-17"
+},
+"2025-04-08": {
+"salen": 49547,
+"entran": 49317,
+"dentro": 9307,
+"trabajo_salen": 3714,
+"trabajo_entran": 3327,
+"trabajo_dentro": 1096,
+"sha256": "62d17bfac3ec3176dd240705933ab86c6f6da9fb96508f54b920d0c5041c030c",
+"descargado": "2026-12-17"
+},
+"2025-04-09": {
+"salen": 49567,
+"entran": 49739,
+"dentro": 9230,
+"trabajo_salen": 3441,
+"trabajo_entran": 3462,
+"trabajo_dentro": 1207,
+"sha256": "47790364c905da50b4b1152b8f0bcae641cac2f3c600cac86a90c2916b165acb",
+"descargado": "2026-12-17"
+},
+"2025-04-10": {
+"salen": 49365,
+"entran": 49355,
+"dentro": 8787,
+"trabajo_salen": 3627,
+"trabajo_entran": 3045,
+"trabajo_dentro": 1091,
+"sha256": "53f2a64f98d73f012abb3edf053290f47c29952cac388064104d8a4a14c7d8d0",
+"descargado": "2026-12-17"
+},
+"2025-04-11": {
+"salen": 49700,
+"entran": 48862,
+"dentro": 8830,
+"trabajo_salen": 3520,
+"trabajo_entran": 3024,
+"trabajo_dentro": 1144,
+"sha256": "05bb811fd55fca6746bf484b158f2da7840c254e1b710386e5152df103bd7a56",
+"descargado": "2026-12-17"
+},
+"2025-04-12": {
+"salen": 44702,
+"entran": 45113,
+"dentro": 8374,
+"trabajo_salen": 1887,
+"trabajo_entran": 2385,
+"trabajo_dentro": 955,
+"sha256": "cbd9f94f45024819d2031159f06d150cc0ab7d9be0450f995f9bea16bc482cfb",
+"descargado": "2026-12-17"
+},
+"2025-04-13": {
+"salen": 34788,
+"entran": 35104,
+"dentro": 7456,
+"trabajo_salen": 1350,
+"trabajo_entran": 1729,
+"trabajo_dentro": 934,
+"sha256": "2ebd7c209d59fec921d4b41d5a91784dcb95570033dc7bf669912b255345c501",
+"descargado": "2026-12-17"
+},
+"2025-04-14": {
+"salen": 47724,
+"entran": 48235,
+"dentro": 7926,
+"trabajo_salen": 3137,
+"trabajo_entran": 2923,
+"trabajo_dentro": 912,
+"sha256": "b348d0fc5bf1312073fd6430f1fe93c19c6e6743e0233880a6593963ca62811a",
+"descargado": "2026-12-17"
+},
+"2025-04-15": {
+"salen": 44872,
+"entran": 44242,
+"dentro": 8794,
+"trabajo_salen": 2956,
+"trabajo_entran": 2847,
+"trabajo_dentro": 1084,
+"sha256": "000a37233df5aedeaf91cd9d6124a57cc30a3d92dfc976ebf61c951ed29a78e1",
+"descargado": "2026-12-17"
+},
+"2025-04-16": {
+"salen": 46591,
+"entran": 45408,
+"dentro": 7650,
+"trabajo_salen": 2516,
+"trabajo_entran": 2800,
+"trabajo_dentro": 981,
+"sha256": "db01f8338ed9f4ff95113e636e623474288f8e4bd72dbcf0efa69fd2d9543349",
+"descargado": "2026-12-17"
+},
+"2025-04-17": {
+"salen": 36067,
+"entran": 34909,
+"dentro": 6728,
+"trabajo_salen": 1621,
+"trabajo_entran": 2027,
+"trabajo_dentro": 839,
+"sha256": "297e2aa3d7ba81eae58cc616990cbc8178c7c67a45e837ef75548ae8397163c1",
+"descargado": "2026-12-17"
+},
+"2025-04-18": {
+"salen": 32517,
+"entran": 33676,
+"dentro": 6878,
+"trabajo_salen": 1540,
+"trabajo_entran": 1522,
+"trabajo_dentro": 720,
+"sha256": "4d3365f032bccc7c5bb36d5e7309228705f54bfd3b3285f25ce9a7494183ceb1",
+"descargado": "2026-12-17"
+},
+"2025-04-19": {
+"salen": 39019,
+"entran": 40013,
+"dentro": 7893,
+"trabajo_salen": 1524,
+"trabajo_entran": 1884,
+"trabajo_dentro": 744,
+"sha256": "467e3a3c56eb01c6ac4140ed989b45a659e5e84a947105ba4bb0450c47559ada",
+"descargado": "2026-12-17"
+},
+"2025-04-20": {
+"salen": 33889,
+"entran": 34581,
+"dentro": 7620,
+"trabajo_salen": 1422,
+"trabajo_entran": 1971,
+"trabajo_dentro": 952,
+"sha256": "2930a4f39f51bbb6ba7b69820def9216b865f53173d024caf3ac90d5c7674506",
+"descargado": "2026-12-17"
+},
+"2025-04-21": {
+"salen": 49849,
+"entran": 49483,
+"dentro": 8744,
+"trabajo_salen": 3442,
+"trabajo_entran": 3168,
+"trabajo_dentro": 1166,
+"sha256": "3e9e31a11f612a1a84312b6ee2dbb9b4320c261d756af3049faba330ba6bbcc0",
+"descargado": "2026-12-17"
+},
+"2025-04-22": {
+"salen": 49334,
+"entran": 48871,
+"dentro": 9305,
+"trabajo_salen": 3514,
+"trabajo_entran": 3199,
+"trabajo_dentro": 1183,
+"sha256": "a8568bf897824d234ce5488fde7fc96347f02dce0f984cb1cede999f376726f0",
+"descargado": "2026-12-17"
+},
+"2025-04-23": {
+"salen": 49989,
+"entran": 49804,
+"dentro": 9539,
+"trabajo_salen": 3506,
+"trabajo_entran": 3382,
+"trabajo_dentro": 1130,
+"sha256": "d0d92854d53e2aeeff838703f70b7d715cc5325952bd4092ba7f4218c5344ccc",
+"descargado": "2026-12-17"
+},
+"2025-04-24": {
+"salen": 52760,
+"entran": 53212,
+"dentro": 9318,
+"trabajo_salen": 3535,
+"trabajo_entran": 3300,
+"trabajo_dentro": 1090,
+"sha256": "9d4f4cc1be0576a676c1b1c6f6ac67174d19bedfbfe2c209adea0442f4fbc498",
+"descargado": "2026-12-17"
+},
+"2025-04-25": {
+"salen": 49966,
+"entran": 49707,
+"dentro": 9221,
+"trabajo_salen": 3273,
+"trabajo_entran": 3361,
+"trabajo_dentro": 1127,
+"sha256": "5e60028d537790d6aaede2eaf49717bf60a958e1854fb7e96bdfc52ca938fbc3",
+"descargado": "2026-12-17"
+},
+"2025-04-26": {
+"salen": 42979,
+"entran": 42693,
+"dentro": 7927,
+"trabajo_salen": 1583,
+"trabajo_entran": 2350,
+"trabajo_dentro": 944,
+"sha256": "4702e40a13d0ae429c410125663e6fbbdd72f366291a72aadcecf8106c877628",
+"descargado": "2026-12-17"
+},
+"2025-04-27": {
+"salen": 36882,
+"entran": 36364,
+"dentro": 8556,
+"trabajo_salen": 1511,
+"trabajo_entran": 2024,
+"trabajo_dentro": 986,
+"sha256": "eb5cc588c9e22d2c1d95621a272a2dd2f8235aa0f138570b629524ab289825da",
+"descargado": "2026-12-17"
+},
+"2025-04-30": {
+"salen": 36838,
+"entran": 36888,
+"dentro": 5770,
+"trabajo_salen": 2449,
+"trabajo_entran": 2746,
+"trabajo_dentro": 752,
+"sha256": "90a50241c6fb89bd3b8b5a9b366c45873995b16521628952fee763bb1102c531",
+"descargado": "2026-12-17"
+},
+"2025-05-01": {
+"salen": 37190,
+"entran": 37738,
+"dentro": 7674,
+"trabajo_salen": 1743,
+"trabajo_entran": 2084,
+"trabajo_dentro": 878,
+"sha256": "3806ce45476f5a0047d783471ec57747bf09279ab471dcf778649a520119e6b2",
+"descargado": "2026-12-17"
+},
+"2025-05-02": {
+"salen": 49572,
+"entran": 49676,
+"dentro": 9098,
+"trabajo_salen": 2874,
+"trabajo_entran": 2794,
+"trabajo_dentro": 1092,
+"sha256": "c6054e377679904f00cce9d4c0c64d51e645dcca437045f02ba5b430af591209",
+"descargado": "2026-12-17"
+},
+"2025-05-03": {
+"salen": 43661,
+"entran": 43894,
+"dentro": 8264,
+"trabajo_salen": 1612,
+"trabajo_entran": 2150,
+"trabajo_dentro": 959,
+"sha256": "337c04a9457ecfaef4fcd534574df797e1ee007a1e16f249616e9712d8e41be2",
+"descargado": "2026-12-17"
+},
+"2025-05-04": {
+"salen": 37374,
+"entran": 37088,
+"dentro": 7757,
+"trabajo_salen": 1665,
+"trabajo_entran": 1837,
+"trabajo_dentro": 1020,
+"sha256": "09f0f139e3027bf405a662954d3411ac7b93f23832453ddf1e4f6c9365d256da",
+"descargado": "2026-12-17"
+},
+"2025-05-05": {
+"salen": 48941,
+"entran": 47335,
+"dentro": 8983,
+"trabajo_salen": 3242,
+"trabajo_entran": 3169,
+"trabajo_dentro": 1097,
+"sha256": "273175e531baf2cc549cd768e4bdd004c93e1ba0bd24867a8bffd8a11114dbaf",
+"descargado": "2026-12-17"
+},
+"2025-05-06": {
+"salen": 44938,
+"entran": 43875,
+"dentro": 8302,
+"trabajo_salen": 2832,
+"trabajo_entran": 2872,
+"trabajo_dentro": 1118,
+"sha256": "599b22da3d6b3aad031e2ba4047fb60bf2603d4b7f76113cbba46f2533f13a11",
+"descargado": "2026-12-17"
+},
+"2025-05-07": {
+"salen": 43470,
+"entran": 43391,
+"dentro": 8675,
+"trabajo_salen": 2374,
+"trabajo_entran": 2638,
+"trabajo_dentro": 1058,
+"sha256": "a47571ee3cafce5fc3c0c6f1585d323bfeac93466e50889a131ed2914f98ef82",
+"descargado": "2026-12-17"
+},
+"2025-05-08": {
+"salen": 43482,
+"entran": 43377,
+"dentro": 7989,
+"trabajo_salen": 2611,
+"trabajo_entran": 2928,
+"trabajo_dentro": 1083,
+"sha256": "095de9da1048b6abb7835c7670c02afaa4bdb48a644cba9350b841ffd8550941",
+"descargado": "2026-12-17"
+},
+"2025-05-09": {
+"salen": 42766,
+"entran": 43183,
+"dentro": 7912,
+"trabajo_salen": 2513,
+"trabajo_entran": 2587,
+"trabajo_dentro": 947,
+"sha256": "88c7bfffc641bd03f98292e67ef7d7071bb662e21b885920ae9850d9c1712570",
+"descargado": "2026-12-17"
+},
+"2025-05-10": {
+"salen": 38688,
+"entran": 39623,
+"dentro": 7407,
+"trabajo_salen": 1522,
+"trabajo_entran": 1875,
+"trabajo_dentro": 824,
+"sha256": "ad7ff569d69e34c7318349064435eddebacf0a46123254831bc32a9b190ebda8",
+"descargado": "2026-12-17"
+},
+"2025-05-11": {
+"salen": 34064,
+"entran": 34661,
+"dentro": 8111,
+"trabajo_salen": 1567,
+"trabajo_entran": 2085,
+"trabajo_dentro": 1127,
+"sha256": "866f3ee0e71b5dfd9f98b776097d4b2d36c70116ad6ec848bf77571dda3abc1d",
+"descargado": "2026-12-17"
+},
+"2025-05-12": {
+"salen": 48540,
+"entran": 48376,
+"dentro": 8609,
+"trabajo_salen": 3306,
+"trabajo_entran": 3083,
+"trabajo_dentro": 1052,
+"sha256": "d938fb2593e466c20f97be3460b43f82697499e0054b0594997256045df85f66",
+"descargado": "2026-12-17"
+},
+"2025-05-13": {
+"salen": 47661,
+"entran": 47443,
+"dentro": 9537,
+"trabajo_salen": 3403,
+"trabajo_entran": 3255,
+"trabajo_dentro": 1060,
+"sha256": "47fd6a185e38d1c99a4e6219356e6004947233368bd7d0caab01dd33f3c94092",
+"descargado": "2026-12-17"
+},
+"2025-05-14": {
+"salen": 48924,
+"entran": 48547,
+"dentro": 8717,
+"trabajo_salen": 3448,
+"trabajo_entran": 2913,
+"trabajo_dentro": 1040,
+"sha256": "87ea6f5de6ae5d7a7a13c94062bb6bb0750da6566021fc720dc3426ed2591e42",
+"descargado": "2026-12-17"
+},
+"2025-05-15": {
+"salen": 48376,
+"entran": 48571,
+"dentro": 9275,
+"trabajo_salen": 3221,
+"trabajo_entran": 2989,
+"trabajo_dentro": 963,
+"sha256": "9966130f7391bfc7ef56210f4abdb6f74395fd8ac6656e79e57ce2a12c6eb082",
+"descargado": "2026-12-17"
+},
+"2025-05-16": {
+"salen": 49632,
+"entran": 49574,
+"dentro": 9255,
+"trabajo_salen": 3395,
+"trabajo_entran": 3249,
+"trabajo_dentro": 1117,
+"sha256": "054c36dd65c45baf770fb086b76f2f951de8d2226907d1e07d09018447505b9e",
+"descargado": "2026-12-17"
+},
+"2025-05-17": {
+"salen": 41810,
+"entran": 41480,
+"dentro": 8303,
+"trabajo_salen": 1780,
+"trabajo_entran": 2089,
+"trabajo_dentro": 979,
+"sha256": "0e5608068abf2c482a48990f32ae2539332f53ac9543ab0fff1798139c236745",
+"descargado": "2026-12-17"
+},
+"2025-05-18": {
+"salen": 34682,
+"entran": 35832,
+"dentro": 7234,
+"trabajo_salen": 1403,
+"trabajo_entran": 1832,
+"trabajo_dentro": 764,
+"sha256": "ea7bd21600e5ec083aa4bca7db25994a066d0d7ff57acc20789ff2cc0ac01cfa",
+"descargado": "2026-12-17"
+},
+"2025-05-19": {
+"salen": 48390,
+"entran": 48012,
+"dentro": 8935,
+"trabajo_salen": 3405,
+"trabajo_entran": 3306,
+"trabajo_dentro": 976,
+"sha256": "5abfc07a93dbb5b20789ae7ed42d0d531cb0d7793ad8b716753a7a8366260bd0",
+"descargado": "2026-12-17"
+},
+"2025-05-20": {
+"salen": 47641,
+"entran": 47504,
+"dentro": 9284,
+"trabajo_salen": 3705,
+"trabajo_entran": 3212,
+"trabajo_dentro": 1001,
+"sha256": "696fad8034a7f9acd86b52f1939e172e2e8133cfbe824a21595419ab5522df2c",
+"descargado": "2026-12-17"
+},
+"2025-05-21": {
+"salen": 48457,
+"entran": 48300,
+"dentro": 9110,
+"trabajo_salen": 3462,
+"trabajo_entran": 3135,
+"trabajo_dentro": 1024,
+"sha256": "e1d3ee26b22c94e9357034a06499c892930a255d837a0aaef91781c7b62a4392",
+"descargado": "2026-12-17"
+},
+"2025-05-22": {
+"salen": 47643,
+"entran": 47833,
+"dentro": 9064,
+"trabajo_salen": 3533,
+"trabajo_entran": 3098,
+"trabajo_dentro": 1186,
+"sha256": "02c20375378c899ad4a84388dcdaf309f6a6cad588f9a7cab69ab6f6d32e8c66",
+"descargado": "2026-12-17"
+},
+"2025-05-23": {
+"salen": 49584,
+"entran": 49568,
+"dentro": 8751,
+"trabajo_salen": 3260,
+"trabajo_entran": 3011,
+"trabajo_dentro": 1065,
+"sha256": "96c6f6c0acbd30dcab1482e608d85e4be4f7ed35b925c88dee128db45e5bcb7b",
+"descargado": "2026-12-17"
+},
+"2025-05-24": {
+"salen": 42117,
+"entran": 42009,
+"dentro": 8208,
+"trabajo_salen": 1589,
+"trabajo_entran": 1938,
+"trabajo_dentro": 900,
+"sha256": "aaac120ceb9c79eb9471a935db191c16a302f89f84919fb1cc24ac5a3fb4dd4c",
+"descargado": "2026-12-17"
+},
+"2025-05-25": {
+"salen": 36508,
+"entran": 35458,
+"dentro": 8832,
+"trabajo_salen": 1661,
+"trabajo_entran": 1576,
+"trabajo_dentro": 1027,
+"sha256": "abded52b5afd6defd9e3a5b30574d7dcf5a04f932d82f623c351778ec5228c00",
+"descargado": "2026-12-17"
+},
+"2025-05-26": {
+"salen": 49270,
+"entran": 48620,
+"dentro": 9338,
+"trabajo_salen": 3305,
+"trabajo_entran": 3007,
+"trabajo_dentro": 1228,
+"sha256": "270f8c42372f31d613f2fd6cdf9910be9147fb1cc58b5537c339932bd55cf554",
+"descargado": "2026-12-17"
+},
+"2025-05-27": {
+"salen": 49375,
+"entran": 48842,
+"dentro": 9510,
+"trabajo_salen": 3162,
+"trabajo_entran": 3491,
+"trabajo_dentro": 1085,
+"sha256": "8ce347993e9500fccbc63bb2eddb7d805abf5af054ab16903863e13af15d08aa",
+"descargado": "2026-12-17"
+},
+"2025-05-28": {
+"salen": 47697,
+"entran": 47474,
+"dentro": 8936,
+"trabajo_salen": 3256,
+"trabajo_entran": 2963,
+"trabajo_dentro": 969,
+"sha256": "352616172f9bc69a91aa0d43d370bc859ac698cd69077d3519b97de39bf5195d",
+"descargado": "2026-12-17"
+},
+"2025-05-29": {
+"salen": 48074,
+"entran": 47744,
+"dentro": 9586,
+"trabajo_salen": 3216,
+"trabajo_entran": 3275,
+"trabajo_dentro": 1193,
+"sha256": "6151100e5a55489fe97be920eff02ec8cedf3c89eefb2afc6032c6ffa81ef979",
+"descargado": "2026-12-17"
+},
+"2025-05-30": {
+"salen": 49202,
+"entran": 48985,
+"dentro": 9124,
+"trabajo_salen": 3348,
+"trabajo_entran": 3144,
+"trabajo_dentro": 1048,
+"sha256": "4d04bd63e23d878fb25e3bfff042dd65e9409e16094d4f56ae6844381eebc4d7",
+"descargado": "2026-12-17"
+},
+"2025-05-31": {
+"salen": 41602,
+"entran": 41957,
+"dentro": 7490,
+"trabajo_salen": 1521,
+"trabajo_entran": 2016,
+"trabajo_dentro": 760,
+"sha256": "fd75fb4089c02ac597df4fdb53db110d01c204e153a07cb577be2c4b4692eeef",
+"descargado": "2026-12-17"
+},
+"2025-06-01": {
+"salen": 36216,
+"entran": 35299,
+"dentro": 8502,
+"trabajo_salen": 1571,
+"trabajo_entran": 1965,
+"trabajo_dentro": 878,
+"sha256": "0683a1dfdf4052dfd22f2ef5e659886a0b415ae4eacc3b3c743ab3388bdd96f4",
+"descargado": "2026-12-17"
+},
+"2025-06-02": {
+"salen": 49395,
+"entran": 49055,
+"dentro": 10151,
+"trabajo_salen": 3577,
+"trabajo_entran": 3040,
+"trabajo_dentro": 1190,
+"sha256": "cca09e5be1351da8507d104e5d655b6852048159d511d8557c77c780f2b95576",
+"descargado": "2026-12-17"
+},
+"2025-06-03": {
+"salen": 48009,
+"entran": 48170,
+"dentro": 9669,
+"trabajo_salen": 3324,
+"trabajo_entran": 3367,
+"trabajo_dentro": 1232,
+"sha256": "74d84dc6565a53021889e9e10aa86ad329a483371daea8f8ee3c72ee905830ee",
+"descargado": "2026-12-17"
+},
+"2025-06-04": {
+"salen": 42870,
+"entran": 42337,
+"dentro": 8993,
+"trabajo_salen": 2847,
+"trabajo_entran": 2434,
+"trabajo_dentro": 1050,
+"sha256": "eaa2b92e2e851f540f5b3bdab2aca513771614fed1c3bb9ee45951d291e9dd65",
+"descargado": "2026-12-17"
+},
+"2025-06-05": {
+"salen": 48365,
+"entran": 47983,
+"dentro": 8659,
+"trabajo_salen": 3243,
+"trabajo_entran": 3080,
+"trabajo_dentro": 1039,
+"sha256": "d00ed379e23438989ebe07fff00444135d17f24fa0277dab313b740e5a41fb58",
+"descargado": "2026-12-17"
+},
+"2025-06-06": {
+"salen": 46809,
+"entran": 46403,
+"dentro": 8512,
+"trabajo_salen": 2881,
+"trabajo_entran": 2683,
+"trabajo_dentro": 1057,
+"sha256": "a0001a605f8b71a8e6179d6e29d55a3fb8115798cd917e7935c42747bd53ae3c",
+"descargado": "2026-12-17"
+},
+"2025-06-07": {
+"salen": 39483,
+"entran": 39889,
+"dentro": 7143,
+"trabajo_salen": 1540,
+"trabajo_entran": 2055,
+"trabajo_dentro": 798,
+"sha256": "8c2335aa7a8f980cfb42128c6d8dae375979beda9aa83702d1172fbb68f8ac72",
+"descargado": "2026-12-17"
+},
+"2025-06-08": {
+"salen": 31202,
+"entran": 31918,
+"dentro": 6882,
+"trabajo_salen": 1518,
+"trabajo_entran": 1524,
+"trabajo_dentro": 696,
+"sha256": "f25849a91f04c9447d6f42a827885b6c383f79b7d48018d4e1052d991b84a0cc",
+"descargado": "2026-12-17"
+},
+"2025-06-09": {
+"salen": 46216,
+"entran": 45048,
+"dentro": 8046,
+"trabajo_salen": 3148,
+"trabajo_entran": 2892,
+"trabajo_dentro": 989,
+"sha256": "2099a6f058c6f253344f11c820e58a70942986293712805867e1f937374a9fe3",
+"descargado": "2026-12-17"
+},
+"2025-06-10": {
+"salen": 45167,
+"entran": 44402,
+"dentro": 6734,
+"trabajo_salen": 3355,
+"trabajo_entran": 2912,
+"trabajo_dentro": 976,
+"sha256": "7bf05f0498a9f28d37607d1bafcfee5f11ee9adae29527131c48e288a40418aa",
+"descargado": "2026-12-17"
+},
+"2025-06-11": {
+"salen": 45457,
+"entran": 45465,
+"dentro": 6913,
+"trabajo_salen": 3056,
+"trabajo_entran": 2950,
+"trabajo_dentro": 797,
+"sha256": "928692a6e3d09e99783b2c9032ca6324483e36dd82433d50a197fe1d4322f99f",
+"descargado": "2026-12-17"
+},
+"2025-06-12": {
+"salen": 45601,
+"entran": 44377,
+"dentro": 6821,
+"trabajo_salen": 3117,
+"trabajo_entran": 2731,
+"trabajo_dentro": 911,
+"sha256": "ff45eb35b7a85686d03cfaf7cde388c6e307b0b41e71fc22d6429eb5968f55da",
+"descargado": "2026-12-17"
+},
+"2025-06-13": {
+"salen": 46385,
+"entran": 47768,
+"dentro": 8110,
+"trabajo_salen": 3015,
+"trabajo_entran": 3071,
+"trabajo_dentro": 1145,
+"sha256": "5d2055df4e65b975677cc7e8a49f7665d67c1ef0e45028fedfbb09f4234e5c45",
+"descargado": "2026-12-17"
+},
+"2025-06-14": {
+"salen": 41527,
+"entran": 41885,
+"dentro": 8249,
+"trabajo_salen": 1596,
+"trabajo_entran": 2033,
+"trabajo_dentro": 746,
+"sha256": "9d92f84bb9b946d61a9e48da0a416675f88c1659f13872171f13261175429019",
+"descargado": "2026-12-17"
+},
+"2025-06-15": {
+"salen": 34391,
+"entran": 35882,
+"dentro": 8058,
+"trabajo_salen": 1542,
+"trabajo_entran": 1833,
+"trabajo_dentro": 902,
+"sha256": "9187de8acaf1cda712a1cc47f15c4ee814841f27a8756365fce91b7a923e612d",
+"descargado": "2026-12-17"
+},
+"2025-06-16": {
+"salen": 49251,
+"entran": 48764,
+"dentro": 9672,
+"trabajo_salen": 3431,
+"trabajo_entran": 3091,
+"trabajo_dentro": 1057,
+"sha256": "4bafcff37c7d347cb31e94bd7f6f44f4432cef554af41989bc7a57e2480dd10c",
+"descargado": "2026-12-17"
+},
+"2025-06-17": {
+"salen": 47966,
+"entran": 47454,
+"dentro": 9339,
+"trabajo_salen": 3434,
+"trabajo_entran": 3303,
+"trabajo_dentro": 1026,
+"sha256": "f1bd28f1d464d6e17a47dda1bad2fe60e4c4984e6b58007c213b836f261d4318",
+"descargado": "2026-12-17"
+},
+"2025-06-18": {
+"salen": 48066,
+"entran": 48044,
+"dentro": 9555,
+"trabajo_salen": 3325,
+"trabajo_entran": 3240,
+"trabajo_dentro": 1307,
+"sha256": "cb4d73d07ce8f9c24e101959e74b7e19f9e5af75736835d730bd215b4250b43e",
+"descargado": "2026-12-17"
+},
+"2025-06-19": {
+"salen": 39722,
+"entran": 39390,
+"dentro": 7911,
+"trabajo_salen": 1976,
+"trabajo_entran": 2144,
+"trabajo_dentro": 946,
+"sha256": "d803d4c418b73c47772af6e9ff1e87f32ae8d7c8fe83c94c01c30b01b168224b",
+"descargado": "2026-12-17"
+},
+"2025-06-20": {
+"salen": 45060,
+"entran": 44941,
+"dentro": 8706,
+"trabajo_salen": 2826,
+"trabajo_entran": 2756,
+"trabajo_dentro": 892,
+"sha256": "3f0eb9053ca458e947d7fae0ffbf30535a4a0170ed794d6e635b015a1bcbdddf",
+"descargado": "2026-12-17"
+},
+"2025-06-21": {
+"salen": 37558,
+"entran": 37775,
+"dentro": 7734,
+"trabajo_salen": 1410,
+"trabajo_entran": 1737,
+"trabajo_dentro": 728,
+"sha256": "8ed45811971d3cea9918d1aac5d88512bfee738bbfde988246d49955e4c4f5cd",
+"descargado": "2026-12-17"
+},
+"2025-06-22": {
+"salen": 33606,
+"entran": 33057,
+"dentro": 8081,
+"trabajo_salen": 1425,
+"trabajo_entran": 1805,
+"trabajo_dentro": 975,
+"sha256": "a9f108603d37548f262b65ff3033870640768ef8d2c2e831f1ced05abb3c7a03",
+"descargado": "2026-12-17"
+},
+"2025-06-23": {
+"salen": 47963,
+"entran": 47382,
+"dentro": 9831,
+"trabajo_salen": 3156,
+"trabajo_entran": 3058,
+"trabajo_dentro": 1173,
+"sha256": "4dde706c9146a8866b3a3ef7bcdcd892c19bbd249ae1b7fc3a43fec4583caaa5",
+"descargado": "2026-12-17"
+},
+"2025-06-24": {
+"salen": 48577,
+"entran": 48879,
+"dentro": 9269,
+"trabajo_salen": 2957,
+"trabajo_entran": 2859,
+"trabajo_dentro": 984,
+"sha256": "52f93f81a279dce2abcdc3b58271c52a89b7f9083da239bd031c410ab908c6e6",
+"descargado": "2026-12-17"
+},
+"2025-06-25": {
+"salen": 48785,
+"entran": 48350,
+"dentro": 9978,
+"trabajo_salen": 3165,
+"trabajo_entran": 2854,
+"trabajo_dentro": 1029,
+"sha256": "d9a2c3f80b78d8b2a99b2405816c6b806c2d10f3a6fc7009e390c39e928349b1",
+"descargado": "2026-12-17"
+},
+"2025-06-26": {
+"salen": 47873,
+"entran": 47326,
+"dentro": 9672,
+"trabajo_salen": 3191,
+"trabajo_entran": 2691,
+"trabajo_dentro": 1158,
+"sha256": "80b11de64aefcc1df97f653fca1e9f4d7566a7e0a1d3c2367c65598166448084",
+"descargado": "2026-12-17"
+},
+"2025-06-27": {
+"salen": 47147,
+"entran": 47367,
+"dentro": 9136,
+"trabajo_salen": 2641,
+"trabajo_entran": 2600,
+"trabajo_dentro": 1083,
+"sha256": "ef84af7646ec7424fcbfd622c21f2caaf35d9fb49d8b03c368c1c408368c0a40",
+"descargado": "2026-12-17"
+},
+"2025-06-28": {
+"salen": 41023,
+"entran": 40978,
+"dentro": 8541,
+"trabajo_salen": 1586,
+"trabajo_entran": 2191,
+"trabajo_dentro": 833,
+"sha256": "b09646c48b451399fbda23127810a2f8a9e765790d4b9e0fd0cafd2dee8ac106",
+"descargado": "2026-12-17"
+},
+"2025-06-29": {
+"salen": 35135,
+"entran": 34609,
+"dentro": 9275,
+"trabajo_salen": 1286,
+"trabajo_entran": 1677,
+"trabajo_dentro": 991,
+"sha256": "2149ef2c148045c56bad8930443d294c87bd813396e392ea7e53b204f08f9822",
+"descargado": "2026-12-17"
+},
+"2025-06-30": {
+"salen": 47772,
+"entran": 47968,
+"dentro": 9466,
+"trabajo_salen": 2924,
+"trabajo_entran": 2706,
+"trabajo_dentro": 844,
+"sha256": "02f4c64d5e7a08b8d4c638a10cdd0c39558085021a07843c48821c7946bef4e9",
+"descargado": "2026-12-17"
+}
+}
+}

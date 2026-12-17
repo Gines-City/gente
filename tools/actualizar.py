@@ -4,7 +4,8 @@
     python3 -I tools/actualizar.py gines --informe f.md   and write the report (Markdown) to f.md too
 
 Runs, in order, the download tools that apply to the town (descargar.py for the INE, barrios.py for
-OpenStreetMap, movilidad.py and movilidad_anual.py for the Ministerio de Transportes, nombres.py for the IECA,
+OpenStreetMap, movilidad.py and movilidad_anual.py for the Ministerio de Transportes (not on GitHub: its
+server refuses GitHub's machines), nombres.py for the IECA,
 only for an Andalusian town that already has fuentes/nombres.json), then construir.py. A source that fails
 keeps its previous copy and the rest go on; the report says which failed and the exit code is 1.
 
@@ -114,9 +115,13 @@ def main():
     datos_antes = json.loads(datos_f.read_text()) if datos_f.exists() else {}
     antes = foto(carpeta)
 
-    pasos = ["descargar.py", "barrios.py", "movilidad.py"]
-    if (RAIZ / "tools" / "movilidad_anual.py").exists() and (carpeta / "fuentes" / "movilidad-anual.json").exists():
-        pasos.append("movilidad_anual.py")
+    # The ministry's server answers 403 to GitHub's machines: there, mobility is left for a run by hand.
+    en_github = bool(os.environ.get("GITHUB_ACTIONS"))
+    pasos = ["descargar.py", "barrios.py"]
+    if not en_github:
+        pasos.append("movilidad.py")
+        if (carpeta / "fuentes" / "movilidad-anual.json").exists():
+            pasos.append("movilidad_anual.py")
     if (carpeta / "fuentes" / "nombres.json").exists():
         pasos.append("nombres.py")
     fallos = [p for p in pasos if not correr(p, slug)]
@@ -140,6 +145,9 @@ def main():
     lineas = [f"# Actualización de {instancia['nombre']}", ""]
     if fallos:
         lineas += ["Fallaron (se queda la copia anterior): " + ", ".join(f"`{f}`" for f in fallos), ""]
+    if en_github and (carpeta / "fuentes" / "movilidad.json").exists():
+        lineas += ["La movilidad no se descarga desde GitHub (el Ministerio de Transportes no lo deja): "
+                   "`tools/movilidad.py` a mano cuando publique semanas nuevas.", ""]
     nuevo = seccionado_nuevo()
     if nuevo:
         lineas += [f"El INE ya tiene el seccionado de {nuevo}: hay que revisar `tools/secciones.py` a mano.", ""]

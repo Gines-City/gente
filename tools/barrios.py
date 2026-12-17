@@ -18,7 +18,12 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 UA = "gente/0.1 (+https://gentede.gines.city)"
-SERVIDORES = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
+SERVIDORES = [  # the same mirrors as the Callejero: from GitHub's machines some of them are unreachable
+    "https://overpass-api.de/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
 CONSULTA = """[out:json][timeout:90];
 area["ine:municipio"="{ine}"]->.a;
 (

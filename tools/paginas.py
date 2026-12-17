@@ -31,6 +31,7 @@ ICONOS = {
     "menu": "M4 6.5h16M4 12h16M4 17.5h16",
     "cerrar": "M6 6l12 12M18 6 6 18",
     "nombres": "M3.5 6.5h11l6 5.5-6 5.5h-11zM7.5 12h4",
+    "casas": "M3.5 11 12 4l8.5 7M6 9v11h12V9M10 20v-5h4v5",
 }
 
 TEMAS = [  # (key, path, menu label)
@@ -40,6 +41,7 @@ TEMAS = [  # (key, path, menu label)
     ("edad", "/edad", "Edad y hogares"),
     ("origen", "/origen", "Origen"),
 ]
+CASAS_TEMA = ("casas", "/casas", "Casas y calles")  # only where the instance has a Callejero
 NOMBRES_TEMA = ("nombres", "/nombres", "Nombres y apellidos")  # only where the town has them (Andalucía, IECA)
 
 BOTON_TEMA = ('<button class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>'
@@ -76,6 +78,10 @@ def fmt(v, u):
         return f"{decimal(v)} años"
     if u == "num":
         return miles(round(v))
+    if u == "m2":
+        return f"{miles(round(v))} m²"
+    if u == "c":
+        return f"{decimal(v)} °C"
     return decimal(v)
 
 
@@ -257,7 +263,10 @@ def marco(ruta, titulo, descripcion, cuerpo, version, seccion=None):
 # ----- pieces of a page -----
 
 def nota_fuente(D, d):
-    """'Atlas de renta 2024 · INE, tabla 31205' with the link."""
+    """'Atlas de renta 2024 · INE, tabla 31205' with the link; for the Callejero's figures, their own source."""
+    if d.get("fuente"):
+        f = d["fuente"]
+        return f'{escape(f["t"][0].upper() + f["t"][1:])} · <a href="{escape(f["url"])}">{escape(f["nombre"])}</a>'
     nombre = "Atlas de renta" if str(d["tabla"]).startswith(("31", "37")) else "Censo anual"
     return f'{nombre} {d["ano"]} · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t={d["tabla"]}">INE, tabla {d["tabla"]}</a>'
 
@@ -275,6 +284,8 @@ def tarjeta(D, tipo, clave, ancha=False, titulo=None, solo=None, extra=""):
     nota = d.get("nota", "")
     if tipo == "barras":
         nota = (nota + " " if nota else "") + f"La raya marca {D.M} entero."
+        if d.get("base"):
+            nota += f" Las barras empiezan en {fmt(d['base'], d['u'])}."
     attrs = f'data-grafico="{tipo}" data-clave="{clave}"' + (f' data-solo="{solo}"' if solo else "")
     leyenda = '<ul class="leyenda"></ul>' if tipo in ("pilas", "piramide") else ""
     return f"""<figure class="caja tarjeta{' ancha' if ancha else ''}"{extra}>
@@ -386,6 +397,8 @@ def inicio(D):
     temas.append(("estudios", "/estudios", "Estudios", D.rango_corto("superior"), "con estudios superiores, según la sección"))
     temas.append(("edad", "/edad", "Edad y hogares", D.rango_corto("edad_media"), "de edad media, según la sección"))
     temas.append(("origen", "/origen", "Origen", D.f("nacidos_aqui", G), f"de los vecinos nació en {D.M}"))
+    if "casas_pct" in D.d["ind"]:
+        temas.append(("casas", "/casas", "Casas y calles", D.rango_corto("casas_pct"), "de las viviendas son casas, según la sección"))
     if D.d.get("nombres"):
         N = D.d["nombres"]
         temas.append(("nombres", "/nombres", "Nombres y apellidos", f"{N['nombres']['h'][0]['t']} y {N['nombres']['m'][0]['t']}",
@@ -664,6 +677,7 @@ GRUPOS_FICHA = [
     ("estudios", "Estudios", ["superior", "primaria"]),
     ("edad", "Edad y hogares", ["poblacion", "edad_media", "menores", "mayores", "tam_hogar", "solos"]),
     ("origen", "Origen", ["nacidos_aqui", "nacidos_fuera", "extranjeros"]),
+    ("casas", "Casas y calles", ["viviendas", "casas_pct", "antes1980", "m2_vivienda", "piscinas_casas", "sombra", "arboles", "ruido", "calor"]),
 ]
 
 
@@ -693,11 +707,14 @@ def seccion(D, n):
     s = D.secc[n]
     filas = []
     for tema, nombre, claves in GRUPOS_FICHA:
+        claves = [k for k in claves if k in D.d["ind"]]
+        if not claves:
+            continue
         href = next(h for k, h, _ in TEMAS if k == tema)
         filas.append(f'<tr class="grupo"><th colspan="4" scope="colgroup">{nombre}<a href="{href}">Ver el tema →</a></th></tr>')
         for k in claves:
             d = D.i(k)
-            filas.append(f'<tr><th scope="row">{escape(d["t"])} <span class="difer">({d["ano"]})</span></th>'
+            filas.append(f'<tr><th scope="row">{escape(d["t"])}' + (f' <span class="difer">({d["ano"]})</span>' if d["ano"] else "") + '</th>'
                          f'<td class="n"><b>{escape(D.f(k, n))}</b>{cuantos(D, k, n)}</td><td class="n">{escape(D.f(k, G))}{cuantos(D, k, G)}</td>'
                          f'<td class="difer">{escape(diferencia(D, k, n))}</td></tr>')
     calles = "".join(f"<li>{escape(c)}</li>" for c in s["calles"])
@@ -739,7 +756,7 @@ def seccion(D, n):
     <thead><tr><th scope="col">Cifra</th><th scope="col" class="n">Sección {n}</th><th scope="col" class="n">{escape(D.M)}</th><th scope="col">Diferencia</th></tr></thead>
     <tbody>{"".join(filas)}</tbody>
   </table></div>
-</section>{fuentes_nombres(D)}
+</section>{fuentes_casas(D)}{fuentes_nombres(D)}
 <section>
   <h2>Cómo es por dentro</h2>
   <div class="tarjetas">{graficos}</div>
@@ -801,12 +818,61 @@ def nota_ine(N):
             f'<a href="{escape(N["ine"]["pagina"])}">INE</a>')
 
 
+def casas(D):
+    k = "casas_pct"
+    a, b = D.extremos(k)
+    h1 = f"Las casas van {D.rango(k)}"
+    lead = (f"Cómo son las viviendas y las calles de cada sección: casas o pisos, de cuándo son, cuánto miden, cuántas piscinas hay, y cuánta "
+            f"sombra, árboles, ruido y calor tienen sus calles. Todo sale del <a href=\"https://callejero.gines.city\">Callejero de {escape(D.M)}</a>, "
+            "que lo saca del Catastro, del LiDAR del IGN, de los mapas de ruido y de los satélites Landsat.")
+    c = cifras([
+        (D.f("viviendas", G), f"viviendas en {D.M}"),
+        (D.f(k, G), "son casas; el resto, pisos"),
+        (D.rango_corto("piscinas_casas"), "piscinas por cada 100 casas, según la sección"),
+        (D.rango_corto("sombra"), "de las aceras a la sombra en las tardes de julio"),
+    ])
+    graficos = "".join([
+        tarjeta(D, "barras", "casas_pct"), tarjeta(D, "barras", "viviendas"),
+        tarjeta(D, "pilas", "epocas", ancha=True),
+        tarjeta(D, "barras", "antes1980"), tarjeta(D, "barras", "m2_vivienda"),
+        tarjeta(D, "barras", "piscinas_casas"), tarjeta(D, "barras", "sombra"),
+        tarjeta(D, "barras", "arboles"), tarjeta(D, "barras", "calor"),
+        tarjeta(D, "barras", "ruido"),
+    ])
+    met = metodo([
+        "<strong>Viviendas, casas y piscinas.</strong> Del Catastro, edificio a edificio, como las publica el Callejero. Cada edificio y cada piscina "
+        "cuenta en la sección donde cae su centro. Una casa es un edificio con una sola vivienda; el resto son pisos. El año es el de construcción "
+        "del edificio según el Catastro; una reforma grande puede cambiarlo.",
+        "<strong>Superficie.</strong> Los metros construidos de los edificios de viviendas entre su número de viviendas: incluye muros, escaleras, "
+        "garajes y zonas comunes, así que es más que la superficie útil de cada casa.",
+        "<strong>Calles.</strong> La sombra, los árboles, el ruido y el calor se miden calle a calle en el Callejero. Cada sección tiene la media de "
+        "sus calles, pesada por lo largas que son: una avenida cuenta más que un callejón. Cada calle está en la sección por la que pasa la mayor "
+        "parte de su recorrido.",
+        "<strong>Sombra y árboles.</strong> Del LiDAR del Instituto Geográfico Nacional (2024): la sombra de edificios y árboles sobre las aceras el 15 de "
+        "julio, de 15:00 a 20:00, y la parte de las aceras bajo una copa de más de dos metros.",
+        "<strong>Ruido y calor.</strong> El ruido, de los mapas estratégicos de las carreteras (la A-49 y las de la Junta): solo el del tráfico de esas "
+        "carreteras, no el de cada calle. El calor, de la temperatura del suelo que miden los satélites Landsat a mediodía en julio, de 2021 a 2026: "
+        "el suelo se calienta mucho más que el aire.",
+    ])
+    return cabecera('<a href="/#temas">Temas</a> · Casas y calles', h1, lead) + c + f"""
+<section>
+  {tu_seccion(D)}
+  {mapa(D, ["casas_pct", "piscinas_casas", "antes1980", "m2_vivienda", "sombra", "arboles", "calor", "ruido"])}
+</section>
+<section>
+  <h2>Sección a sección</h2>
+  <p class="intro">Cada cifra de las {len(D.ns)} secciones, con la de {escape(D.M)} entero.</p>
+  <div class="tarjetas">{graficos}</div>
+</section>
+{met}"""
+
+
 def ranking_bebes(items, cuantos, antes):
     """Babies' names: share of the year's births and the place each had in the earlier years ('nuevo' outside the 100)."""
     items = items[:cuantos]
     tope = max(x["pct"] for x in items)
     def donde(x):
-        return " · ".join(f"{a}: {str(x['antes'][a]) + '.º' if x['antes'][a] else 'fuera de los 100'}" for a in antes)
+        return " · ".join(f"{a}: {str(x['antes'][a]) + '.º' if x['antes'][a] else '—'}" for a in antes)
     filas = "".join(
         f'<li><span class="r-i">{i}</span><span class="r-t">{escape(x["t"])}</span>'
         f'<span class="r-b" aria-hidden="true"><i style="width:{100 * x["pct"] / tope:.1f}%"></i></span>'
@@ -866,7 +932,7 @@ def nombres(D):
         nota_b = f'IECA, Estadística de nombres de los recién nacidos andaluces, {B["ano"]} · <a href="{escape(B["pagina"])}">Junta de Andalucía</a>'
         seccion_bebes = f"""<section id="bebes">
   <h2>Los nombres de los bebés</h2>
-  <p class="intro">Los más puestos a los niños nacidos en la provincia de {escape(P)} en {B["ano"]}, sobre los nacidos de cada sexo, y el puesto que tenían en {ant}.</p>
+  <p class="intro">Los más puestos a los niños nacidos en la provincia de {escape(P)} en {B["ano"]}, sobre los nacidos de cada sexo, y el puesto que tenían en {ant} («—»: no estaba entre los 100 primeros).</p>
   <div class="tarjetas">
     <figure class="caja tarjeta"><h3>Niñas</h3><p class="nota">{nota_b}</p>{ranking_bebes(B["provincia"]["m"], 15, B["antes"])}</figure>
     <figure class="caja tarjeta"><h3>Niños</h3><p class="nota">{nota_b}</p>{ranking_bebes(B["provincia"]["h"], 15, B["antes"])}</figure>
@@ -928,6 +994,23 @@ def nombres(D):
 {met}"""
 
 
+def fuentes_casas(D):
+    if "casas_pct" not in D.d["ind"]:
+        return ""
+    url = D.i("casas_pct")["fuente"]["url"].rsplit("/", 1)[0]
+    return f"""
+<section>
+  <h2>Casas y calles</h2>
+  <div class="caja texto">
+    <p>Del <a href="{escape(url)}">Callejero de {escape(D.M)}</a>, que publica cada edificio y cada piscina del Catastro
+    (<a href="{escape(url)}/capas/edificios.geojson">edificios.geojson</a>, <a href="{escape(url)}/capas/piscinas.geojson">piscinas.geojson</a>) y,
+    calle a calle, la sombra y los árboles (LiDAR del IGN, 2024), el ruido de las carreteras y el calor del suelo (Landsat)
+    en <a href="{escape(url)}/calles.json">calles.json</a>. Se leen cada vez que se construye esta web; las fuentes de cada cifra están en
+    <a href="{escape(url)}/cifras">/cifras</a> y <a href="{escape(url)}/entorno">/entorno</a> del Callejero.</p>
+  </div>
+</section>"""
+
+
 def fuentes_nombres(D):
     N = D.d.get("nombres")
     if not N:
@@ -973,7 +1056,7 @@ def fuentes(D):
     <thead><tr><th>Tabla</th><th>Año usado<br><span class="difer">años con estas secciones</span></th><th>Descargada</th><th>SHA-256</th></tr></thead>
     <tbody>{"".join(filas)}</tbody>
   </table></div>
-</section>{fuentes_nombres(D)}
+</section>{fuentes_casas(D)}{fuentes_nombres(D)}
 <section>
   <h2>Cómo se hace</h2>
   <div class="caja texto">
@@ -1010,6 +1093,8 @@ def escribir(publico, datos, version):
     """Write every page under public/; returns the paths written."""
     global SECCIONES, NOMBRES, TEMAS
     D = Datos(datos)
+    if "casas_pct" in datos["ind"] and CASAS_TEMA not in TEMAS:
+        TEMAS = TEMAS + [CASAS_TEMA]
     if datos.get("nombres") and NOMBRES_TEMA not in TEMAS:
         TEMAS = TEMAS + [NOMBRES_TEMA]
     SECCIONES = D.ns
@@ -1022,6 +1107,8 @@ def escribir(publico, datos, version):
         ("/estudios", "estudios.html", "Estudios", f"Hasta dónde llegó en los estudios la gente de cada sección censal de {M}.", estudios(D), None),
         ("/edad", "edad.html", "Edad y hogares", f"Habitantes, edad, pirámide de población y hogares en cada sección censal de {M}.", edad(D), None),
         ("/origen", "origen.html", "Origen", f"Dónde nació y qué nacionalidad tiene la gente de cada sección censal de {M}.", origen(D), None),
+        *([("/casas", "casas.html", "Casas y calles", f"Viviendas, casas y pisos, piscinas, sombra, árboles, ruido y calor en cada sección censal de {M}, con los datos del Callejero.", casas(D), None)]
+          if "casas_pct" in datos["ind"] else []),
         *([("/nombres", "nombres.html", "Nombres y apellidos", f"Los nombres y apellidos más comunes de {M}, y un juego: dinos cuándo naciste y te decimos cómo te llamas y dónde vives.", nombres(D), None)]
           if datos.get("nombres") else []),
         ("/fuentes", "fuentes.html", "Fuentes y método", "Las tablas del INE que usa Gente de Gines, sus años y cómo se calcula cada cifra.", fuentes(D), None),

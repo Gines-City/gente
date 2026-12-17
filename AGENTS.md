@@ -31,6 +31,13 @@ sections 500 m apart is often the surprise.
   the INE added an 8th (split mostly from section 2). The site keeps the 2025 map and reads each table
   at its latest year with exactly the map's sections (`construir.py` picks it), and says so on /fuentes.
   Move to the new map when the Atlas and the whole census have the 8 sections.
+- Homes and streets (`/casas`, only where `instancia.json` names a `callejero`): from the Callejero de
+  Gines, read at build time. Every building and pool of the Catastro (`/capas/edificios.geojson`,
+  `/capas/piscinas.geojson`) goes to the section its centre falls in; shade, trees, noise and heat come
+  per street from `/calles.json` and are averaged per section weighted by street length. These figures
+  carry `fuente` instead of an INE `tabla`.
+- Newborns' names: IECA, Estadística de nombres de los recién nacidos andaluces. The province's top 100
+  per year; for the town only its top name, and only when 5 or more babies got it (Gines: 5 of 16 years).
 - Names and surnames (only Andalusian towns): IECA, Estadística de nombres y apellidos de los andaluces
   (from the municipal padrones, yearly at 1 January): the town's 50 commonest names per sex and 50
   commonest surnames, and per name or surname how many carry it in the town and the province. A JSF web

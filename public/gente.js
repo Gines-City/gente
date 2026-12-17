@@ -17,8 +17,13 @@ const anchoEtq = (w, px = 13) => Math.ceil(Math.max(...NS.map(n => anchoTexto(et
 // ---------- numbers ----------
 const num = (v, d = 0) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmt = (v, u) => v == null ? '—' : u === 'eur' ? num(Math.round(v)) + ' €' : u === 'pct' ? num(v, 1) + ' %'
-  : u === 'anos' ? num(v, 1) + ' años' : u === 'num' ? num(Math.round(v)) : num(v, 1);
-const corto = (v, u) => v == null ? '—' : u === 'eur' ? num(Math.round(v)) + ' €' : u === 'pct' ? num(v, 1) + ' %' : u === 'num' ? num(Math.round(v)) : num(v, 1);
+  : u === 'anos' ? num(v, 1) + ' años' : u === 'num' ? num(Math.round(v)) : u === 'm2' ? num(Math.round(v)) + ' m²' : u === 'c' ? num(v, 1) + ' °C' : num(v, 1);
+const corto = (v, u) => v == null ? '—' : u === 'eur' ? num(Math.round(v)) + ' €' : u === 'pct' ? num(v, 1) + ' %' : u === 'num' ? num(Math.round(v))
+  : u === 'm2' ? num(Math.round(v)) + ' m²' : u === 'c' ? num(v, 1) + ' °C' : num(v, 1);
+// Where a figure comes from: an INE table, or the Callejero (which says its own source).
+const notaFuente = d => d.fuente ? `${esc(d.fuente.t.charAt(0).toUpperCase() + d.fuente.t.slice(1))} · <a href="${esc(d.fuente.url)}">${esc(d.fuente.nombre)}</a>`
+  : `${String(d.tabla).startsWith('31') || String(d.tabla).startsWith('37') ? 'Atlas de renta' : 'Censo anual'} ${d.ano} · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=${d.tabla}">INE, tabla ${d.tabla}</a>`;
+const oculto = d => d.fuente ? 'sin datos' : 'oculto por el INE';
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const minus = t => t.charAt(0).toLocaleLowerCase('es') + t.slice(1);
 
@@ -164,7 +169,7 @@ function mapa(el) {
     if (d) {
       const paso = (hi - lo) / 5;
       leyenda.innerHTML = [0, 1, 2, 3, 4].map(i => `<li><span class="llave" style="background:var(--r${i})"></span>${esc(corto(lo + paso * i, d.u))} – ${esc(corto(i === 4 ? hi : lo + paso * (i + 1), d.u))}</li>`).join('')
-        + (vals.length < NS.length ? '<li><span class="llave" style="background:var(--surface-soft)"></span>oculto por el INE</li>' : '');
+        + (vals.length < NS.length ? `<li><span class="llave" style="background:var(--surface-soft)"></span>${oculto(d)}</li>` : '');
     } else leyenda.innerHTML = '';
     leyenda.hidden = !d;
   }
@@ -175,14 +180,15 @@ function barras(el) {
   const conN = d.n && ancho(el) >= 480;  // how many people, when the table counts them
   const w = ancho(el), fila = 30, arriba = 22, izq = anchoEtq(w), der = conN ? 178 : 86, E = etiquetas(w);
   const vals = NS.map(n => d.v[n]), g = d.v[G];
+  const base = d.base ?? 0;  // an axis that starts above zero (temperatures), said in the note
   const tope = Math.max(...vals.filter(v => v != null), g ?? 0) * 1.04 || 1;
-  const Xv = v => izq + v / tope * (w - izq - der);
+  const Xv = v => izq + (v - base) / (tope - base) * (w - izq - der);
   let c = '';
   NS.forEach((n, i) => {
     const y = arriba + i * fila, v = d.v[n], on = n === sel ? ' on' : '';
     c += `<g data-n="${n}"><rect class="fondo" x="${izq}" y="${y + 5}" width="${w - izq - der}" height="${fila - 10}" rx="5"/>`;
     c += `<text class="etq${on}" x="0" y="${y + fila / 2 + 4}">${esc(E[n])}</text>`;
-    if (v == null) c += `<text class="oculto-ine" x="${izq + 8}" y="${y + fila / 2 + 4}">oculto por el INE</text>`;
+    if (v == null) c += `<text class="oculto-ine" x="${izq + 8}" y="${y + fila / 2 + 4}">${oculto(d)}</text>`;
     else c += `<rect class="barra${on}" x="${izq}" y="${y + 5}" width="${Math.max(2, Xv(v) - izq).toFixed(1)}" height="${fila - 10}" rx="5"/>`
       + `<text class="valor${on}" x="${w - der + 8}" y="${y + fila / 2 + 4}">${esc(fmt(v, d.u))}`
       + (conN && d.n[n] != null ? `<tspan class="cuenta" dx="8">${num(d.n[n])} ${esc(d.quien)}</tspan>` : '') + `</text>`;
@@ -251,15 +257,15 @@ function pilas(el) {
     let x = izq;
     const etq = u === G ? D.municipio : E[u];
     c += `<g${u === G ? '' : ` data-n="${u}"`}><text class="etq${on}" x="0" y="${y + fila / 2 + (conN ? -2 : 4)}" ${u === G ? 'style="fill:var(--ink)"' : ''}>${esc(etq)}</text>`;
-    if (conN && c0.total[u] != null) c += `<text x="0" y="${y + fila / 2 + 13}" style="font-size:12px">${num(c0.total[u])} personas</text>`;
+    if (conN && c0.total[u] != null) c += `<text x="0" y="${y + fila / 2 + 13}" style="font-size:12px">${num(c0.total[u])} ${c0.quien || 'personas'}</text>`;
     const total = c0.partes.reduce((a, p) => a + (v[p.k] || 0), 0);
-    if (!total) c += `<text class="oculto-ine" x="${izq + 8}" y="${y + fila / 2 + 4}">oculto por el INE</text>`;
+    if (!total) c += `<text class="oculto-ine" x="${izq + 8}" y="${y + fila / 2 + 4}">${oculto(c0)}</text>`;
     c0.partes.forEach((p, j) => {
       const val = v[p.k];
       if (!val) return;
       const ww = val / Math.max(100, total) * (w - izq);
       const gente = conN && c0.n[u][p.k] != null ? c0.n[u][p.k] : null;
-      c += `<rect x="${x.toFixed(1)}" y="${y + 4}" width="${Math.max(0, ww - 1).toFixed(1)}" height="${fila - 8}" fill="${PALETA[j]}"><title>${esc(etq)} · ${esc(p.t)}: ${gente != null ? num(gente) + ' personas, ' : ''}${num(val, 1)} %</title></rect>`;
+      c += `<rect x="${x.toFixed(1)}" y="${y + 4}" width="${Math.max(0, ww - 1).toFixed(1)}" height="${fila - 8}" fill="${PALETA[j]}"><title>${esc(etq)} · ${esc(p.t)}: ${gente != null ? num(gente) + ' ' + (c0.quien || 'personas') + ', ' : ''}${num(val, 1)} %</title></rect>`;
       const texto = num(val, 0) + ' %', estilo = `fill:${TEXTO_SOBRE[j]};font-size:12px`;
       const cx = (x + ww / 2).toFixed(1);
       if (gente != null && ww > anchoTexto(num(gente), 14) + 10) {
@@ -274,7 +280,7 @@ function pilas(el) {
   const h = filas.length * fila + 8;
   el.innerHTML = svgTag(w, h, `${c0.t}: reparto en cada sección`, c);
   el.parentElement.querySelector('ul.leyenda').innerHTML = c0.partes.map((p, j) => `<li><span class="llave" style="background:${PALETA[j]}"></span>${esc(p.t)}</li>`).join('')
-    + (conN ? '<li>En cada tramo, cuántas personas y qué parte son.</li>' : '');
+    + (conN ? `<li>En cada tramo, cuántas ${c0.quien || 'personas'} y qué parte son.</li>` : '');
 }
 
 function piramide(el) {
@@ -465,8 +471,7 @@ document.querySelectorAll('.cambiar').forEach(grupo => grupo.addEventListener('c
   el.dataset.actual = b.dataset.ind;
   grupo.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   fig.querySelector('h3').textContent = 'Mapa: ' + minus(d.corto);
-  const nombre = String(d.tabla).startsWith('31') || String(d.tabla).startsWith('37') ? 'Atlas de renta' : 'Censo anual';
-  fig.querySelector('p.nota').innerHTML = `${nombre} ${d.ano} · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=${d.tabla}">INE, tabla ${d.tabla}</a>`;
+  fig.querySelector('p.nota').innerHTML = notaFuente(d);
   mapa(el);
 }));
 

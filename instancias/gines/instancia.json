@@ -5,6 +5,7 @@
  "municipio_ine": "41047",
  "web": "https://gentede.gines.city",
  "lugares": "https://callejero.gines.city/lugares.geojson",
+ "callejero": "https://callejero.gines.city",
  "tablas_ine": {
   "Indicadores de renta media y mediana": 31205,
   "Distribución por fuente de ingresos": 31206,

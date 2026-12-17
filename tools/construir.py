@@ -13,6 +13,7 @@ that is) would not match it.
 """
 
 import csv
+from datetime import datetime, timezone
 import hashlib
 import json
 import sys
@@ -175,6 +176,123 @@ def legible(nombre):
     if nombre in PARTICULAS:
         return PARTICULAS[nombre]
     return " ".join(ACENTOS.get(p, p[:1] + p[1:].lower()) for p in nombre.split(" "))
+
+
+def leer_url(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.load(r)
+
+
+def centro_de(geometria):
+    ps = puntos(geometria["coordinates"])
+    return [sum(p[0] for p in ps) / len(ps), sum(p[1] for p in ps) / len(ps)]
+
+
+EPOCAS = [("antes de 1960", None, 1959), ("de 1960 a 1979", 1960, 1979), ("de 1980 a 1999", 1980, 1999), ("de 2000 en adelante", 2000, None)]
+
+
+def casas_y_calles(base, rasgos, lugares, numeros):
+    """Homes, pools and streets per section, from the Callejero (base URL): every building and pool goes to the section
+    its centre falls in; the street figures (shade, trees, noise, heat) are averaged over the section's streets,
+    weighted by their length. Returns (indicators, compositions) in the shape of the INE ones, with their source."""
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    edificios = leer_url(base + "/capas/edificios.geojson")
+    piscinas = leer_url(base + "/capas/piscinas.geojson")
+    calles = leer_url(base + "/calles.json")
+    U = numeros + [G]
+
+    def seccion_de(geometria):
+        c = centro_de(geometria)
+        return next((n for n, g in rasgos if en_seccion(c, g)), None)
+
+    viv = {u: {"viviendas": 0, "casas": 0, "m2": 0, "m2_viv": 0, "antes1980": 0, "con_anio": 0, "epocas": [0] * len(EPOCAS),
+               "piscinas_casa": 0, "piscinas": 0} for u in U}
+    for f in edificios["features"]:
+        pr = f["properties"]
+        n = seccion_de(f["geometry"])
+        if n is None or not pr.get("viviendas"):
+            continue
+        for u in (n, G):
+            v = viv[u]
+            v["viviendas"] += pr["viviendas"]
+            if pr["viviendas"] == 1:
+                v["casas"] += 1
+            if pr.get("m2") and pr.get("uso") == "residencial":
+                v["m2"] += pr["m2"]
+                v["m2_viv"] += pr["viviendas"]
+            if pr.get("anio"):
+                v["con_anio"] += pr["viviendas"]
+                v["antes1980"] += pr["viviendas"] if pr["anio"] < 1980 else 0
+                for i, (_, desde, hasta) in enumerate(EPOCAS):
+                    if (desde is None or pr["anio"] >= desde) and (hasta is None or pr["anio"] <= hasta):
+                        v["epocas"][i] += pr["viviendas"]
+    for f in piscinas["features"]:
+        n = seccion_de(f["geometry"])
+        if n is None:
+            continue
+        for u in (n, G):
+            viv[u]["piscinas"] += 1
+            viv[u]["piscinas_casa"] += f["properties"].get("tipo") == "casa"
+
+    seccion_calle = {p["id"]: n for n, props in lugares.items() for p in props if p.get("id")}
+    medias = {}
+    for campo in ("sombra_tarde_pct", "arboles_aceras_pct", "ruido_55db_pct", "calor_suelo_c"):
+        suma, peso = {u: 0.0 for u in U}, {u: 0.0 for u in U}
+        for c in calles["calles"]:
+            n, v, l = seccion_calle.get(c["id"]), c.get(campo), c.get("longitud_m")
+            if n is None or v is None or not l:
+                continue
+            for u in (n, G):
+                suma[u] += v * l
+                peso[u] += l
+        medias[campo] = {str(u): (round(suma[u] / peso[u], 1) if peso[u] else None) for u in U}
+
+    catastro = {"t": f"Catastro, consultado el {hoy}", "url": base + "/cifras", "nombre": "Callejero de Gines"}
+    lidar = {"t": "LiDAR del IGN, 2024", "url": base + "/cifras", "nombre": "Callejero de Gines"}
+    pct = lambda a, b: round(100 * a / b, 1) if b else None
+    ind = {}
+
+    def poner(k, t, corto, u, v, fuente, nota="", n=None, de=None, quien=None, base_eje=None):
+        d = {"tema": "casas", "t": t, "corto": corto, "u": u, "ano": "", "tabla": None, "fuente": fuente, "nota": nota,
+             "v": {str(x): v(x) for x in U}}
+        if n:
+            d.update({"n": {str(x): n(x) for x in U}, "de": {str(x): de(x) for x in U}, "quien": quien})
+        if base_eje is not None:
+            d["base"] = base_eje
+        ind[k] = d
+
+    poner("viviendas", "Viviendas", "Viviendas", "num", lambda u: viv[u]["viviendas"], catastro,
+          nota="Viviendas de cada edificio según el Catastro.")
+    poner("casas_pct", "Viviendas que son casas", "Casas", "pct", lambda u: pct(viv[u]["casas"], viv[u]["viviendas"]), catastro,
+          nota="Edificios de una sola vivienda, entre todas las viviendas; el resto son pisos.",
+          n=lambda u: viv[u]["casas"], de=lambda u: viv[u]["viviendas"], quien="casas")
+    poner("antes1980", "Viviendas de antes de 1980", "Antes de 1980", "pct", lambda u: pct(viv[u]["antes1980"], viv[u]["con_anio"]), catastro,
+          nota="Por el año de construcción de su edificio.", n=lambda u: viv[u]["antes1980"], de=lambda u: viv[u]["con_anio"], quien="viviendas")
+    poner("m2_vivienda", "Superficie construida por vivienda", "m² por vivienda", "m2",
+          lambda u: round(viv[u]["m2"] / viv[u]["m2_viv"]) if viv[u]["m2_viv"] else None, catastro,
+          nota="Metros cuadrados construidos de los edificios de viviendas, entre sus viviendas: incluye muros, escaleras y zonas comunes.")
+    poner("piscinas_casas", "Piscinas por cada 100 casas", "Piscinas por 100 casas", "dec",
+          lambda u: round(100 * viv[u]["piscinas_casa"] / viv[u]["casas"], 1) if viv[u]["casas"] else None, catastro,
+          nota="Piscinas de casas particulares, entre las casas; las de comunidad no cuentan.")
+    poner("sombra", "Aceras a la sombra en las tardes de julio", "Sombra en julio", "pct", lambda u: medias["sombra_tarde_pct"][str(u)], lidar,
+          nota="Media de sus calles, según lo largas que son: parte de las aceras a la sombra el 15 de julio de 15:00 a 20:00.")
+    poner("arboles", "Aceras bajo los árboles", "Bajo árboles", "pct", lambda u: medias["arboles_aceras_pct"][str(u)], lidar,
+          nota="Media de sus calles, según lo largas que son: parte de las aceras bajo la copa de un árbol.")
+    poner("ruido", "Calle con más de 55 dB de tráfico", "Ruido de tráfico", "pct", lambda u: medias["ruido_55db_pct"][str(u)],
+          {"t": "mapas de ruido de carreteras", "url": base + "/entorno", "nombre": "Callejero de Gines"},
+          nota="Parte del largo de sus calles con más de 55 dB de media de día, tarde y noche, según los mapas estratégicos de ruido de la A-49 y de las carreteras de la Junta.")
+    poner("calor", "Temperatura del suelo en julio", "Calor del suelo", "c", lambda u: medias["calor_suelo_c"][str(u)],
+          {"t": "Landsat 8 y 9, julios de 2021 a 2026", "url": base + "/entorno", "nombre": "Callejero de Gines"},
+          nota="Media de sus calles: temperatura de la superficie a mediodía en julio, medida desde satélite. No es la del aire.", base_eje=40)
+
+    comp = {"epocas": {"tema": "casas", "t": "Cuándo se hicieron sus viviendas", "ano": "", "tabla": None, "fuente": catastro, "quien": "viviendas",
+                       "nota": "Por el año de construcción de su edificio.",
+                       "partes": [{"k": t, "t": t[0].upper() + t[1:]} for t, _, _ in EPOCAS],
+                       "v": {str(u): {t: pct(viv[u]["epocas"][i], viv[u]["con_anio"]) for i, (t, _, _) in enumerate(EPOCAS)} for u in U},
+                       "n": {str(u): {t: viv[u]["epocas"][i] for i, (t, _, _) in enumerate(EPOCAS)} for u in U},
+                       "total": {str(u): viv[u]["con_anio"] for u in U}}}
+    return ind, comp
 
 
 def nombres_de(carpeta, pir):
@@ -422,6 +540,12 @@ def main():
             "geom": [[round(a, 5), round(b, 5)] for a, b in anillo],
             "lugares": [p["nombre"] for p in aqui[:5]], "num_lugares": len(aqui),
             "calles": sorted({p["nombre"] for p in aqui}, key=lambda s: s.lower())})
+
+    # Homes and streets, from the Callejero (only where the instance names one)
+    if instancia.get("callejero"):
+        ind_c, comp_c = casas_y_calles(instancia["callejero"], rasgos, lugares, numeros)
+        ind.update(ind_c)
+        comp.update(comp_c)
 
     # A part that is zero or missing everywhere (such as "No consta" in some tables) says nothing.
     for c in comp.values():

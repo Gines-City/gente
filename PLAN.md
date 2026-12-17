@@ -16,6 +16,9 @@
 - `/nombres` (2026-12-17): the commonest names and surnames of Gines (IECA), the town's own surnames
   against the province, names by decade of birth (INE), and "Si eres de Gines…": sex and decade of
   birth give the likeliest name, surnames and section.
+- Newborns' names on `/nombres` (province of Sevilla, 2025 against 2005 and 2015) and `/casas`
+  (homes, houses or flats, age, size, pools, shade, trees, noise, heat per section, from the Callejero,
+  which now serves `/calles.json`).
 
 ## What the data says (Atlas 2024, census 2024/2025)
 

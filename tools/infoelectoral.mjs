@@ -32,7 +32,7 @@ for (let i = 0; i < 60 && !ws; i++) {
   await sleep(250);
 }
 if (!ws) { console.error('Chrome no arranca'); fin(1); }
-await new Promise(r => ws.onopen = r);
+if (ws.readyState !== WebSocket.OPEN) await new Promise(r => ws.onopen = r);  // it may have opened while waiting above
 let id = 0;
 const pend = {};
 ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } };

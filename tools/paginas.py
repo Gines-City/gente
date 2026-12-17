@@ -45,6 +45,7 @@ TEMAS = [  # (key, path, menu label)
 MOVILIDAD_TEMA = ("movilidad", "/movilidad", "Idas y venidas")  # only with the ministry's mobility data
 CASAS_TEMA = ("casas", "/casas", "Casas y calles")  # only where the instance has a Callejero
 NOMBRES_TEMA = ("nombres", "/nombres", "Nombres y apellidos")  # only where the town has them (Andalucía, IECA)
+COLORES = {"renta", "trabajo", "estudios", "edad", "origen", "casas", "movilidad", "nombres"}  # [data-tema] in gente.css
 
 BOTON_TEMA = ('<button class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>'
               '<svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>')
@@ -210,6 +211,8 @@ def marco(ruta, titulo, descripcion, cuerpo, version, seccion=None):
     titulo_completo = SITIO if titulo == SITIO else f"{titulo} · {SITIO}"
     url = ORIGEN + ("" if ruta == "/" else ruta)
     fija = f' data-seccion="{seccion}"' if seccion else ""
+    if ruta.strip("/") in COLORES:  # every topic has its own colour (gente.css)
+        fija += f' data-tema="{ruta.strip("/")}"'
     return f"""<!doctype html>
 <html lang="es" class="v2" data-v="{version}">
 <head>
@@ -410,7 +413,7 @@ def inicio(D):
         temas.append(("nombres", "/nombres", "Nombres y apellidos", f"{N['nombres']['h'][0]['t']} y {N['nombres']['m'][0]['t']}",
                       f"los nombres más comunes de {D.M}, y los apellidos que son de aquí"))
     tarjetas_temas = "".join(
-        f'<a class="caja tema" href="{href}"><span class="tema-t">{icono(k, 22)}{t}</span><b>{escape(b_)}</b><span>{escape(s)}</span><span class="ir">Ver {t.lower()} →</span></a>'
+        f'<a class="caja tema" href="{href}" data-tema="{k}"><span class="tema-t">{icono(k, 22)}{t}</span><b>{escape(b_)}</b><span>{escape(s)}</span><span class="ir">Ver {t.lower()} →</span></a>'
         for k, href, t, b_, s in temas)
     secciones = "".join(
         f'<a class="caja tema" href="/seccion/{n}"><span class="tema-t">{icono("seccion", 22)}{escape(D.secc[n].get("nombre") or f"Sección {n}")}</span>'
@@ -911,6 +914,9 @@ def seccion_ano(D):
     M = D.M
     nota = f'Ministerio de Transportes, estudio de movilidad con big data · <a href="{escape(A["pagina"])}">datos abiertos</a>'
     periodo = f"de {fecha_iso(A['desde'])} de {A['desde'][:4]} a {fecha_iso(A['hasta'])} de {A['hasta'][:4]}"
+    sp = A.get("sin_publicar") or []
+    sin = (f'<p class="nota">Los cuadros vacíos son días que el ministerio no publicó: '
+           f'{escape(", ".join(fecha_iso(d) + " de " + d[:4] for d in sp))}.</p>') if sp else ""
     return f"""
 <section id="ano">
   <h2>Un año, día a día</h2>
@@ -926,7 +932,7 @@ def seccion_ano(D):
     <figure class="caja tarjeta"><h3>Entre semana, mes a mes</h3><p class="nota">Viajes que salen de {escape(M)} un martes, miércoles o jueves, de media, sin contar festivos. {nota}</p>{meses_lista(A)}</figure>
     <figure class="caja tarjeta"><h3>Los días más tranquilos</h3><p class="nota">Los días con menos viajes frente a un día normal de la misma semana. {nota}</p>{dias_raros(A)}</figure>
   </div>
-  <p class="nota">Estos días son del método anterior del ministerio y no se pueden comparar con las cifras de arriba, que son del actual.</p>
+  {sin}<p class="nota">Estos días son del método anterior del ministerio y no se pueden comparar con las cifras de arriba, que son del actual.</p>
 </section>"""
 
 

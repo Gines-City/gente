@@ -8,6 +8,36 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --sobre-r: #0d1638; --r0: #1b2550; --r1: #283a85; --r2: #3c56c0; --r3: #6683ff; --r4: #a9baff; }
 }
+/* Each topic has its own colour: its maps, bars and buttons on its page, and its card on the home page.
+   Section pages and the rest keep the blue of :root. */
+[data-tema="renta"] { --r0: #ddf3e4; --r1: #a9dcb9; --r2: #62b97f; --r3: #2a8a4d; --r4: #155e32; --accent: #23794a; --accent-strong: #155e32; --accent-soft: #e2f4e8; }
+[data-tema="trabajo"] { --r0: #dfe6ff; --r1: #b3c3fb; --r2: #7d98f3; --r3: #4769e0; --r4: #1a34a3; --accent: #2547d0; --accent-strong: #1a34a3; --accent-soft: #e7ecff; }
+[data-tema="estudios"] { --r0: #ebe5fb; --r1: #cbbcf3; --r2: #a08ae6; --r3: #7154cc; --r4: #462f9c; --accent: #6247c4; --accent-strong: #462f9c; --accent-soft: #efeafc; }
+[data-tema="edad"] { --r0: #f9e2ef; --r1: #eeb6d5; --r2: #da7fb2; --r3: #b2468a; --r4: #7a1f5c; --accent: #a63c7f; --accent-strong: #7a1f5c; --accent-soft: #fbe8f2; }
+[data-tema="origen"] { --r0: #fcefd2; --r1: #f6d58c; --r2: #e8b13f; --r3: #b8800d; --r4: #7a5306; --accent: #9a6a08; --accent-strong: #7a5306; --accent-soft: #fdf3dc; }
+[data-tema="casas"] { --r0: #ecf2d8; --r1: #d0e0a0; --r2: #a5c25e; --r3: #6f8f28; --r4: #465c12; --accent: #5f7d1f; --accent-strong: #465c12; --accent-soft: #f0f5e0; }
+[data-tema="movilidad"] { --r0: #d9f2ef; --r1: #a2ddd5; --r2: #58bcae; --r3: #15897a; --r4: #0a5a50; --accent: #0f7c6e; --accent-strong: #0a5a50; --accent-soft: #e0f5f2; }
+[data-tema="nombres"] { --r0: #fde3e6; --r1: #f6b3bc; --r2: #ea7b8b; --r3: #c64459; --r4: #8a1e33; --accent: #b83a50; --accent-strong: #8a1e33; --accent-soft: #fde9ec; }
+:root[data-theme="dark"] [data-tema="renta"] { --r0: #12301f; --r1: #1d4f31; --r2: #2f7a4c; --r3: #5fc184; --r4: #a6e4bb; --accent: #6fd193; --accent-strong: #a6e4bb; --accent-soft: #132e1f; }
+:root[data-theme="dark"] [data-tema="trabajo"] { --r0: #1b2550; --r1: #283a85; --r2: #3c56c0; --r3: #6683ff; --r4: #a9baff; --accent: #7f98ff; --accent-strong: #a9baff; --accent-soft: #1b2554; }
+:root[data-theme="dark"] [data-tema="estudios"] { --r0: #241a47; --r1: #3a2a78; --r2: #5a43b3; --r3: #9b85f2; --r4: #cdbffa; --accent: #ab97f5; --accent-strong: #cdbffa; --accent-soft: #221944; }
+:root[data-theme="dark"] [data-tema="edad"] { --r0: #3a1630; --r1: #62224f; --r2: #933779; --r3: #e07bbd; --r4: #f4bddf; --accent: #e88cc6; --accent-strong: #f4bddf; --accent-soft: #35142c; }
+:root[data-theme="dark"] [data-tema="origen"] { --r0: #33260b; --r1: #5a4210; --r2: #8c6614; --r3: #e8b13f; --r4: #f7d98f; --accent: #eeba4c; --accent-strong: #f7d98f; --accent-soft: #30240b; }
+:root[data-theme="dark"] [data-tema="casas"] { --r0: #232d0f; --r1: #3a4b16; --r2: #5c7623; --r3: #a8c862; --r4: #d3e5a4; --accent: #b3d16f; --accent-strong: #d3e5a4; --accent-soft: #212a0e; }
+:root[data-theme="dark"] [data-tema="movilidad"] { --r0: #0e2e2a; --r1: #164b45; --r2: #1f7569; --r3: #4fc9b8; --r4: #a0e6dc; --accent: #5fd3c2; --accent-strong: #a0e6dc; --accent-soft: #0e2b28; }
+:root[data-theme="dark"] [data-tema="nombres"] { --r0: #3a1419; --r1: #64212b; --r2: #963244; --r3: #ee7e91; --r4: #f8bcc6; --accent: #f28d9f; --accent-strong: #f8bcc6; --accent-soft: #36131a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-tema="renta"] { --r0: #12301f; --r1: #1d4f31; --r2: #2f7a4c; --r3: #5fc184; --r4: #a6e4bb; --accent: #6fd193; --accent-strong: #a6e4bb; --accent-soft: #132e1f; }
+  :root:not([data-theme="light"]) [data-tema="trabajo"] { --r0: #1b2550; --r1: #283a85; --r2: #3c56c0; --r3: #6683ff; --r4: #a9baff; --accent: #7f98ff; --accent-strong: #a9baff; --accent-soft: #1b2554; }
+  :root:not([data-theme="light"]) [data-tema="estudios"] { --r0: #241a47; --r1: #3a2a78; --r2: #5a43b3; --r3: #9b85f2; --r4: #cdbffa; --accent: #ab97f5; --accent-strong: #cdbffa; --accent-soft: #221944; }
+  :root:not([data-theme="light"]) [data-tema="edad"] { --r0: #3a1630; --r1: #62224f; --r2: #933779; --r3: #e07bbd; --r4: #f4bddf; --accent: #e88cc6; --accent-strong: #f4bddf; --accent-soft: #35142c; }
+  :root:not([data-theme="light"]) [data-tema="origen"] { --r0: #33260b; --r1: #5a4210; --r2: #8c6614; --r3: #e8b13f; --r4: #f7d98f; --accent: #eeba4c; --accent-strong: #f7d98f; --accent-soft: #30240b; }
+  :root:not([data-theme="light"]) [data-tema="casas"] { --r0: #232d0f; --r1: #3a4b16; --r2: #5c7623; --r3: #a8c862; --r4: #d3e5a4; --accent: #b3d16f; --accent-strong: #d3e5a4; --accent-soft: #212a0e; }
+  :root:not([data-theme="light"]) [data-tema="movilidad"] { --r0: #0e2e2a; --r1: #164b45; --r2: #1f7569; --r3: #4fc9b8; --r4: #a0e6dc; --accent: #5fd3c2; --accent-strong: #a0e6dc; --accent-soft: #0e2b28; }
+  :root:not([data-theme="light"]) [data-tema="nombres"] { --r0: #3a1419; --r1: #64212b; --r2: #963244; --r3: #ee7e91; --r4: #f8bcc6; --accent: #f28d9f; --accent-strong: #f8bcc6; --accent-soft: #36131a; }
+}
+a.tema[data-tema] { border-top: 4px solid var(--r3); }
+a.tema[data-tema] .tema-t .v2-icon { color: var(--r3); }
 * { min-width: 0; }
 html { scroll-padding-top: 84px; }
 

@@ -22,7 +22,7 @@ from pathlib import Path
 import hashlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from movilidad import BASE, DIARIOS, PAGINA, abrir  # noqa: E402
+from movilidad import BASE, DIARIOS, PAGINA, abrir, listar  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 DESDE, HASTA = date(2024, 7, 1), date(2025, 6, 30)
@@ -93,13 +93,18 @@ def main():
 
     todos = [DESDE + timedelta(i) for i in range((HASTA - DESDE).days + 1)]
     faltan = [d for d in todos if d.isoformat() not in dias]
+    sin_publicar = previo.get("sin_publicar", [])
+    if faltan:  # the ministry left a few days out (9, 10 and 26 November 2024…): they are noted, not waited for
+        publicados = {c.rsplit("/", 1)[1][:8] for c in listar(DIARIOS) if c.endswith("_Viajes_municipios.csv.gz")}
+        sin_publicar = [d.isoformat() for d in todos if f"{d:%Y%m%d}" not in publicados]
+        faltan = [d for d in faltan if d.isoformat() not in sin_publicar]
     hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     def guardar():
         datos = {"fuente": "Ministerio de Transportes y Movilidad Sostenible, estudio de movilidad con big data (estudios básicos, por "
                            "municipios), método de enero de 2022 a junio de 2025",
                  "pagina": PAGINA, "url": BASE + DIARIOS, "zona": zona, "desde": DESDE.isoformat(), "hasta": HASTA.isoformat(),
-                 "dias": dict(sorted(dias.items()))}
+                 "sin_publicar": sin_publicar, "dias": dict(sorted(dias.items()))}
         salida.write_text(json.dumps(datos, ensure_ascii=False, indent=0) + "\n")
 
     with ProcessPoolExecutor(3) as pool:

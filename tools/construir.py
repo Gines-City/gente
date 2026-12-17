@@ -409,7 +409,7 @@ def movilidad_anual_de(carpeta):
         return None
     A = json.loads(fichero.read_text())
     dias = sorted(A["dias"].items())
-    if len(dias) < 360:
+    if len(dias) + len(A.get("sin_publicar", [])) < 365:  # not the whole year yet
         return None
     por_dia = {}
     for d, t in dias:
@@ -430,7 +430,7 @@ def movilidad_anual_de(carpeta):
               "trabajo": int(round(sum(t["trabajo_salen"] for t in ts) / len(ts), -1)), "n": len(ts)} for m, ts in sorted(meses.items())]
     return {"fuente": A["fuente"], "pagina": A["pagina"], "desde": A["desde"], "hasta": A["hasta"],
             "normal": {str(k): int(round(v, -1)) for k, v in sorted(normal.items())},
-            "festivos": festivos, "dias": lista, "meses": meses,
+            "festivos": festivos, "dias": lista, "meses": meses, "sin_publicar": A.get("sin_publicar", []),
             "descargado": max(t["descargado"] for _, t in dias)}
 
 

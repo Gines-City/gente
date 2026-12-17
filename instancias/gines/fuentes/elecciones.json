@@ -1,0 +1,3892 @@
+{
+ "fuente": "Ministerio del Interior, resultados electorales por mesa (infoelectoral)",
+ "pagina": "https://infoelectoral.interior.gob.es/es/elecciones-celebradas/area-de-descargas/",
+ "elecciones": [
+  {
+   "codigo": "04201505",
+   "tipo": "municipales",
+   "fecha": "2015-05-24",
+   "candidaturas": {
+    "010255": {
+     "siglas": "IMAGINES",
+     "nombre": "AGRUPACION DE ELECTORES INICIATIVA MUNICIPALISTA Y"
+    },
+    "014100": {
+     "siglas": "PA",
+     "nombre": "PARTIDO ANDALUCISTA"
+    },
+    "014252": {
+     "siglas": "P.P.",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "014330": {
+     "siglas": "PSOE-A",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL DE ANDALUCIA"
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 723,
+     "blanco": 11,
+     "nulos": 13,
+     "a_candidaturas": 409,
+     "votos": {
+      "010255": 47,
+      "014100": 14,
+      "014252": 80,
+      "014330": 268
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 752,
+     "blanco": 8,
+     "nulos": 6,
+     "a_candidaturas": 433,
+     "votos": {
+      "010255": 39,
+      "014100": 13,
+      "014252": 101,
+      "014330": 280
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 488,
+     "blanco": 6,
+     "nulos": 3,
+     "a_candidaturas": 297,
+     "votos": {
+      "010255": 62,
+      "014100": 19,
+      "014252": 88,
+      "014330": 128
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 578,
+     "blanco": 10,
+     "nulos": 7,
+     "a_candidaturas": 342,
+     "votos": {
+      "010255": 60,
+      "014100": 13,
+      "014252": 100,
+      "014330": 169
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 555,
+     "blanco": 6,
+     "nulos": 3,
+     "a_candidaturas": 321,
+     "votos": {
+      "010255": 49,
+      "014100": 25,
+      "014252": 71,
+      "014330": 176
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 546,
+     "blanco": 8,
+     "nulos": 8,
+     "a_candidaturas": 281,
+     "votos": {
+      "010255": 60,
+      "014100": 14,
+      "014252": 55,
+      "014330": 152
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 664,
+     "blanco": 8,
+     "nulos": 9,
+     "a_candidaturas": 339,
+     "votos": {
+      "010255": 35,
+      "014100": 34,
+      "014252": 88,
+      "014330": 182
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 628,
+     "blanco": 12,
+     "nulos": 7,
+     "a_candidaturas": 322,
+     "votos": {
+      "010255": 78,
+      "014100": 29,
+      "014252": 61,
+      "014330": 154
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 685,
+     "blanco": 15,
+     "nulos": 11,
+     "a_candidaturas": 380,
+     "votos": {
+      "010255": 42,
+      "014100": 12,
+      "014252": 85,
+      "014330": 241
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 681,
+     "blanco": 11,
+     "nulos": 12,
+     "a_candidaturas": 411,
+     "votos": {
+      "010255": 45,
+      "014100": 12,
+      "014252": 106,
+      "014330": 248
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 490,
+     "blanco": 11,
+     "nulos": 1,
+     "a_candidaturas": 244,
+     "votos": {
+      "010255": 42,
+      "014100": 8,
+      "014252": 97,
+      "014330": 97
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 628,
+     "blanco": 3,
+     "nulos": 6,
+     "a_candidaturas": 309,
+     "votos": {
+      "010255": 62,
+      "014100": 15,
+      "014252": 113,
+      "014330": 119
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 619,
+     "blanco": 10,
+     "nulos": 3,
+     "a_candidaturas": 345,
+     "votos": {
+      "010255": 79,
+      "014100": 17,
+      "014252": 123,
+      "014330": 126
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 666,
+     "blanco": 9,
+     "nulos": 3,
+     "a_candidaturas": 392,
+     "votos": {
+      "010255": 66,
+      "014100": 21,
+      "014252": 67,
+      "014330": 238
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 661,
+     "blanco": 6,
+     "nulos": 2,
+     "a_candidaturas": 399,
+     "votos": {
+      "010255": 56,
+      "014100": 16,
+      "014252": 89,
+      "014330": 238
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 746,
+     "blanco": 9,
+     "nulos": 6,
+     "a_candidaturas": 394,
+     "votos": {
+      "010255": 63,
+      "014100": 14,
+      "014252": 181,
+      "014330": 136
+     }
+    }
+   ],
+   "escanos": 17,
+   "concejales": {
+    "010255": 2,
+    "014252": 5,
+    "014330": 10
+   },
+   "avisos": [],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/04201505_MESA.zip",
+   "sha256": "07505d2c7411f1776485b321785f76800d5f77d970b6c5ba14423de536b28f3d"
+  },
+  {
+   "codigo": "02201512",
+   "tipo": "generales",
+   "fecha": "2015-12-20",
+   "candidaturas": {
+    "000033": {
+     "siglas": "PSOE",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL"
+    },
+    "000042": {
+     "siglas": "PP",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "000084": {
+     "siglas": "C´s",
+     "nombre": "CIUDADANOS PARTIDO DE LA CIUDADANÍA"
+    },
+    "000163": {
+     "siglas": "PACMA",
+     "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL"
+    },
+    "000225": {
+     "siglas": "PCOE",
+     "nombre": "PARTIDO COMUNISTA OBRERO ESPAÑOL"
+    },
+    "000672": {
+     "siglas": "VOX",
+     "nombre": "VOX"
+    },
+    "000701": {
+     "siglas": "P-LIB",
+     "nombre": "PARTIDO LIBERTARIO"
+    },
+    "000825": {
+     "siglas": "PODEMOS",
+     "nombre": "PODEMOS"
+    },
+    "000900": {
+     "siglas": "UPYD",
+     "nombre": "UNIÓN PROGRESO Y DEMOCRACIA"
+    },
+    "000952": {
+     "siglas": "IULV-CA, UP",
+     "nombre": "UNIDAD POPULAR: IZQUIERDA UNIDA LOS VERDES-CONVOCA"
+    },
+    "001109": {
+     "siglas": "PCPE",
+     "nombre": "PARTIDO COMUNISTA DE LOS PUEBLOS DE ESPAÑA"
+    },
+    "001192": {
+     "siglas": "RECORTES CE",
+     "nombre": "RECORTES CERO-GRUPO VERDE"
+    },
+    "001367": {
+     "siglas": "FE de las J",
+     "nombre": "FALANGE ESPAÑOLA DE LAS JONS"
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 735,
+     "blanco": 14,
+     "nulos": 3,
+     "a_candidaturas": 506,
+     "votos": {
+      "000825": 103,
+      "000042": 156,
+      "000672": 2,
+      "000163": 7,
+      "000033": 165,
+      "000084": 59,
+      "000952": 16
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 759,
+     "blanco": 5,
+     "nulos": 9,
+     "a_candidaturas": 550,
+     "votos": {
+      "000900": 2,
+      "000042": 139,
+      "000084": 75,
+      "000163": 6,
+      "001109": 1,
+      "001192": 4,
+      "000033": 196,
+      "000825": 108,
+      "000672": 1,
+      "000952": 19
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 486,
+     "blanco": 5,
+     "nulos": 2,
+     "a_candidaturas": 376,
+     "votos": {
+      "001192": 2,
+      "000825": 73,
+      "000701": 1,
+      "000163": 4,
+      "000042": 117,
+      "000952": 18,
+      "000900": 1,
+      "000084": 79,
+      "000033": 82
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 581,
+     "blanco": 7,
+     "nulos": 4,
+     "a_candidaturas": 431,
+     "votos": {
+      "000042": 144,
+      "001192": 1,
+      "000033": 110,
+      "000952": 11,
+      "000084": 80,
+      "000900": 4,
+      "000163": 4,
+      "000825": 76,
+      "001367": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 559,
+     "blanco": 4,
+     "nulos": 4,
+     "a_candidaturas": 407,
+     "votos": {
+      "000900": 4,
+      "001192": 2,
+      "000084": 85,
+      "000825": 79,
+      "000042": 105,
+      "000163": 5,
+      "000033": 104,
+      "000952": 19,
+      "000672": 4
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 540,
+     "blanco": 1,
+     "nulos": 6,
+     "a_candidaturas": 415,
+     "votos": {
+      "000225": 1,
+      "000672": 5,
+      "001109": 1,
+      "000163": 10,
+      "000084": 76,
+      "000952": 27,
+      "000900": 2,
+      "000042": 93,
+      "000033": 112,
+      "000825": 90
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 661,
+     "blanco": 5,
+     "nulos": 9,
+     "a_candidaturas": 480,
+     "votos": {
+      "001192": 2,
+      "000042": 136,
+      "000825": 86,
+      "000084": 93,
+      "000033": 134,
+      "000900": 2,
+      "000163": 5,
+      "000952": 23,
+      "000672": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 625,
+     "blanco": 7,
+     "nulos": 2,
+     "a_candidaturas": 449,
+     "votos": {
+      "000084": 90,
+      "000672": 1,
+      "000042": 114,
+      "000825": 110,
+      "000163": 2,
+      "000225": 1,
+      "000952": 26,
+      "000033": 106
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 677,
+     "blanco": 5,
+     "nulos": 11,
+     "a_candidaturas": 520,
+     "votos": {
+      "000825": 98,
+      "000672": 2,
+      "001367": 1,
+      "000701": 1,
+      "000900": 4,
+      "000084": 89,
+      "000952": 20,
+      "000033": 139,
+      "000163": 8,
+      "001192": 1,
+      "000042": 159
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 686,
+     "blanco": 6,
+     "nulos": 12,
+     "a_candidaturas": 506,
+     "votos": {
+      "000900": 2,
+      "000084": 91,
+      "000042": 164,
+      "000672": 2,
+      "000163": 2,
+      "000825": 94,
+      "001367": 1,
+      "000952": 27,
+      "000033": 124
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 470,
+     "blanco": 4,
+     "nulos": 2,
+     "a_candidaturas": 372,
+     "votos": {
+      "000900": 1,
+      "001192": 1,
+      "000672": 2,
+      "000701": 1,
+      "000163": 6,
+      "000825": 55,
+      "000084": 59,
+      "000042": 163,
+      "000033": 69,
+      "000952": 15,
+      "001109": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 622,
+     "blanco": 8,
+     "nulos": 3,
+     "a_candidaturas": 482,
+     "votos": {
+      "000042": 207,
+      "000825": 78,
+      "000900": 3,
+      "000033": 81,
+      "000084": 88,
+      "000163": 1,
+      "000672": 2,
+      "000952": 23,
+      "001192": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 616,
+     "blanco": 3,
+     "nulos": 5,
+     "a_candidaturas": 492,
+     "votos": {
+      "000033": 62,
+      "000163": 5,
+      "000900": 1,
+      "000952": 30,
+      "000084": 98,
+      "000672": 2,
+      "000825": 87,
+      "001192": 1,
+      "001367": 1,
+      "000042": 205
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 663,
+     "blanco": 4,
+     "nulos": 5,
+     "a_candidaturas": 511,
+     "votos": {
+      "000163": 8,
+      "000033": 149,
+      "000042": 125,
+      "000225": 1,
+      "000084": 82,
+      "000952": 32,
+      "000825": 113,
+      "000900": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 670,
+     "blanco": 0,
+     "nulos": 14,
+     "a_candidaturas": 498,
+     "votos": {
+      "000825": 114,
+      "000033": 140,
+      "000042": 123,
+      "000084": 89,
+      "000952": 24,
+      "001192": 1,
+      "000163": 6,
+      "000672": 1,
+      "000900": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 736,
+     "blanco": 2,
+     "nulos": 4,
+     "a_candidaturas": 588,
+     "votos": {
+      "000225": 1,
+      "000900": 8,
+      "000672": 1,
+      "000084": 114,
+      "000952": 27,
+      "000163": 3,
+      "000033": 87,
+      "000042": 249,
+      "000825": 99
+     }
+    }
+   ],
+   "avisos": [
+    "Mesa 005 B: las candidaturas suman 484 votos y el total dice 482",
+    "Mesa 003 B: las candidaturas suman 483 votos y el total dice 480",
+    "Mesa 001 A: las candidaturas suman 508 votos y el total dice 506",
+    "Mesa 003 C: las candidaturas suman 450 votos y el total dice 449",
+    "Mesa 003 A: las candidaturas suman 417 votos y el total dice 415",
+    "Mesa 005 A: las candidaturas suman 373 votos y el total dice 372",
+    "Mesa 006 B: las candidaturas suman 500 votos y el total dice 498",
+    "Mesa 001 B: las candidaturas suman 551 votos y el total dice 550",
+    "Mesa 006 A: las candidaturas suman 512 votos y el total dice 511",
+    "Mesa 004 A: las candidaturas suman 522 votos y el total dice 520",
+    "Mesa 007 U: las candidaturas suman 589 votos y el total dice 588",
+    "Mesa 002 A: las candidaturas suman 377 votos y el total dice 376",
+    "Mesa 004 B: las candidaturas suman 507 votos y el total dice 506"
+   ],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/02201512_MESA.zip",
+   "sha256": "d99e08485e3a96d3dde369978b965e02a2e86d32675d3689e24cda3e50b64896"
+  },
+  {
+   "codigo": "02201606",
+   "tipo": "generales",
+   "fecha": "2016-06-26",
+   "candidaturas": {
+    "000013": {
+     "siglas": "C's",
+     "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA"
+    },
+    "000028": {
+     "siglas": "FE de las J",
+     "nombre": "FALANGE ESPAÑOLA DE LAS JONS"
+    },
+    "000041": {
+     "siglas": "PACMA",
+     "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL"
+    },
+    "000044": {
+     "siglas": "PCOE",
+     "nombre": "PARTIDO COMUNISTA OBRERO ESPAÑOL"
+    },
+    "000049": {
+     "siglas": "PCPE",
+     "nombre": "PARTIDO COMUNISTA DE LOS PUEBLOS DE ESPAÑA"
+    },
+    "000062": {
+     "siglas": "PODEMOS-IU-",
+     "nombre": "UNIDOS PODEMOS POR ANDALUCÍA"
+    },
+    "000068": {
+     "siglas": "PP",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "000077": {
+     "siglas": "PSOE",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL"
+    },
+    "000081": {
+     "siglas": "RECORTES CERO-GRUPO VERDE",
+     "nombre": "RECORTES CERO-GRUPO VERDE"
+    },
+    "000093": {
+     "siglas": "UPyD",
+     "nombre": "UNIÓN PROGRESO Y DEMOCRACIA"
+    },
+    "000094": {
+     "siglas": "VOX",
+     "nombre": "VOX"
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 739,
+     "blanco": 10,
+     "nulos": 6,
+     "a_candidaturas": 500,
+     "votos": {
+      "000068": 178,
+      "000062": 98,
+      "000041": 9,
+      "000077": 165,
+      "000028": 1,
+      "000094": 3,
+      "000013": 45,
+      "000081": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 762,
+     "blanco": 3,
+     "nulos": 6,
+     "a_candidaturas": 528,
+     "votos": {
+      "000062": 98,
+      "000041": 7,
+      "000081": 3,
+      "000093": 2,
+      "000013": 72,
+      "000028": 2,
+      "000068": 161,
+      "000094": 1,
+      "000077": 182
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 498,
+     "blanco": 1,
+     "nulos": 3,
+     "a_candidaturas": 382,
+     "votos": {
+      "000013": 70,
+      "000093": 1,
+      "000041": 8,
+      "000062": 68,
+      "000077": 90,
+      "000068": 144,
+      "000049": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 574,
+     "blanco": 2,
+     "nulos": 6,
+     "a_candidaturas": 411,
+     "votos": {
+      "000041": 4,
+      "000081": 1,
+      "000068": 151,
+      "000062": 72,
+      "000094": 1,
+      "000077": 100,
+      "000013": 82
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 560,
+     "blanco": 1,
+     "nulos": 3,
+     "a_candidaturas": 406,
+     "votos": {
+      "000028": 1,
+      "000068": 123,
+      "000013": 88,
+      "000081": 1,
+      "000094": 2,
+      "000062": 75,
+      "000077": 106,
+      "000041": 10
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 541,
+     "blanco": 6,
+     "nulos": 8,
+     "a_candidaturas": 382,
+     "votos": {
+      "000081": 1,
+      "000068": 108,
+      "000062": 87,
+      "000013": 79,
+      "000041": 9,
+      "000094": 3,
+      "000077": 95
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 664,
+     "blanco": 2,
+     "nulos": 8,
+     "a_candidaturas": 467,
+     "votos": {
+      "000013": 76,
+      "000068": 151,
+      "000049": 2,
+      "000094": 1,
+      "000077": 133,
+      "000081": 1,
+      "000041": 8,
+      "000062": 95
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 624,
+     "blanco": 3,
+     "nulos": 3,
+     "a_candidaturas": 448,
+     "votos": {
+      "000013": 97,
+      "000077": 110,
+      "000062": 102,
+      "000041": 11,
+      "000044": 1,
+      "000068": 123,
+      "000093": 3,
+      "000081": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 665,
+     "blanco": 8,
+     "nulos": 7,
+     "a_candidaturas": 495,
+     "votos": {
+      "000093": 2,
+      "000068": 173,
+      "000094": 2,
+      "000041": 6,
+      "000077": 137,
+      "000013": 79,
+      "000062": 96
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 689,
+     "blanco": 6,
+     "nulos": 14,
+     "a_candidaturas": 485,
+     "votos": {
+      "000041": 4,
+      "000049": 1,
+      "000081": 1,
+      "000044": 1,
+      "000068": 179,
+      "000062": 96,
+      "000013": 83,
+      "000077": 120
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 474,
+     "blanco": 5,
+     "nulos": 3,
+     "a_candidaturas": 371,
+     "votos": {
+      "000094": 1,
+      "000013": 58,
+      "000077": 62,
+      "000093": 1,
+      "000041": 7,
+      "000068": 178,
+      "000062": 63,
+      "000081": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 633,
+     "blanco": 5,
+     "nulos": 1,
+     "a_candidaturas": 461,
+     "votos": {
+      "000093": 3,
+      "000041": 4,
+      "000077": 80,
+      "000081": 2,
+      "000094": 1,
+      "000013": 77,
+      "000062": 75,
+      "000068": 219
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 617,
+     "blanco": 3,
+     "nulos": 3,
+     "a_candidaturas": 487,
+     "votos": {
+      "000013": 87,
+      "000081": 4,
+      "000077": 69,
+      "000094": 1,
+      "000062": 94,
+      "000028": 1,
+      "000068": 220,
+      "000041": 11
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 668,
+     "blanco": 11,
+     "nulos": 17,
+     "a_candidaturas": 478,
+     "votos": {
+      "000081": 1,
+      "000041": 6,
+      "000013": 68,
+      "000068": 149,
+      "000077": 138,
+      "000028": 1,
+      "000062": 114,
+      "000093": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 670,
+     "blanco": 6,
+     "nulos": 5,
+     "a_candidaturas": 482,
+     "votos": {
+      "000068": 140,
+      "000062": 100,
+      "000093": 3,
+      "000028": 1,
+      "000013": 85,
+      "000041": 12,
+      "000081": 1,
+      "000049": 1,
+      "000077": 139
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 739,
+     "blanco": 2,
+     "nulos": 0,
+     "a_candidaturas": 565,
+     "votos": {
+      "000068": 257,
+      "000013": 111,
+      "000044": 1,
+      "000081": 3,
+      "000041": 5,
+      "000062": 98,
+      "000093": 2,
+      "000077": 87,
+      "000094": 1
+     }
+    }
+   ],
+   "avisos": [],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/02201606_MESA.zip",
+   "sha256": "d41c21244a5810fe596bac18352fd9820ab197662ee744de87b7db08e507a5ce"
+  },
+  {
+   "codigo": "02201904",
+   "tipo": "generales",
+   "fecha": "2019-04-28",
+   "candidaturas": {
+    "000011": {
+     "siglas": "AxSI",
+     "nombre": "ANDALUCÍA POR SÍ"
+    },
+    "000022": {
+     "siglas": "Cs",
+     "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA"
+    },
+    "000054": {
+     "siglas": "PACMA",
+     "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL"
+    },
+    "000056": {
+     "siglas": "PACT",
+     "nombre": "ACTÚA"
+    },
+    "000057": {
+     "siglas": "PCOE",
+     "nombre": "PARTIDO COMUNISTA OBRERO ESPAÑOL"
+    },
+    "000058": {
+     "siglas": "PCPA",
+     "nombre": "PARTIDO COMUNISTA DEL PUEBLO ANDALUZ"
+    },
+    "000066": {
+     "siglas": "PCTE",
+     "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA"
+    },
+    "000081": {
+     "siglas": "PODEMOS-IU",
+     "nombre": "UNIDAS PODEMOS"
+    },
+    "000083": {
+     "siglas": "PP",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "000096": {
+     "siglas": "PSOE",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL"
+    },
+    "000100": {
+     "siglas": "PUM+J",
+     "nombre": "POR UN MUNDO MÁS JUSTO"
+    },
+    "000104": {
+     "siglas": "RECORTES CE",
+     "nombre": "RECORTES CERO-GRUPO VERDE"
+    },
+    "000117": {
+     "siglas": "VOX",
+     "nombre": "VOX"
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 530,
+     "blanco": 10,
+     "nulos": 5,
+     "a_candidaturas": 397,
+     "votos": {
+      "000058": 1,
+      "000117": 45,
+      "000022": 61,
+      "000096": 156,
+      "000054": 4,
+      "000081": 57,
+      "000057": 1,
+      "000011": 1,
+      "000083": 70,
+      "000104": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 649,
+     "blanco": 9,
+     "nulos": 16,
+     "a_candidaturas": 470,
+     "votos": {
+      "000096": 174,
+      "000100": 3,
+      "000081": 65,
+      "000083": 89,
+      "000054": 4,
+      "000117": 58,
+      "000022": 76,
+      "000056": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "C",
+     "censo": 578,
+     "blanco": 2,
+     "nulos": 3,
+     "a_candidaturas": 436,
+     "votos": {
+      "000117": 51,
+      "000104": 1,
+      "000011": 1,
+      "000022": 74,
+      "000096": 164,
+      "000083": 76,
+      "000054": 5,
+      "000081": 64
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 542,
+     "blanco": 2,
+     "nulos": 3,
+     "a_candidaturas": 430,
+     "votos": {
+      "000011": 1,
+      "000081": 73,
+      "000022": 88,
+      "000054": 5,
+      "000083": 79,
+      "000056": 1,
+      "000096": 110,
+      "000117": 73
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 607,
+     "blanco": 2,
+     "nulos": 5,
+     "a_candidaturas": 467,
+     "votos": {
+      "000083": 72,
+      "000022": 107,
+      "000096": 131,
+      "000100": 1,
+      "000081": 77,
+      "000056": 4,
+      "000117": 70,
+      "000011": 1,
+      "000054": 4
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 586,
+     "blanco": 4,
+     "nulos": 4,
+     "a_candidaturas": 453,
+     "votos": {
+      "000056": 1,
+      "000083": 70,
+      "000057": 2,
+      "000081": 70,
+      "000022": 103,
+      "000054": 2,
+      "000096": 148,
+      "000117": 57
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 492,
+     "blanco": 5,
+     "nulos": 8,
+     "a_candidaturas": 386,
+     "votos": {
+      "000083": 35,
+      "000096": 146,
+      "000022": 93,
+      "000054": 8,
+      "000117": 32,
+      "000056": 3,
+      "000081": 69
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 560,
+     "blanco": 4,
+     "nulos": 6,
+     "a_candidaturas": 459,
+     "votos": {
+      "000104": 1,
+      "000117": 60,
+      "000096": 155,
+      "000083": 62,
+      "000022": 100,
+      "000056": 1,
+      "000081": 78,
+      "000054": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 559,
+     "blanco": 4,
+     "nulos": 3,
+     "a_candidaturas": 432,
+     "votos": {
+      "000083": 64,
+      "000117": 52,
+      "000066": 1,
+      "000011": 1,
+      "000022": 93,
+      "000054": 7,
+      "000081": 88,
+      "000056": 2,
+      "000096": 124
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 647,
+     "blanco": 4,
+     "nulos": 5,
+     "a_candidaturas": 512,
+     "votos": {
+      "000011": 1,
+      "000083": 81,
+      "000057": 1,
+      "000066": 1,
+      "000054": 7,
+      "000022": 120,
+      "000056": 2,
+      "000096": 165,
+      "000081": 70,
+      "000104": 2,
+      "000117": 62
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 704,
+     "blanco": 5,
+     "nulos": 11,
+     "a_candidaturas": 552,
+     "votos": {
+      "000022": 103,
+      "000054": 5,
+      "000083": 92,
+      "000011": 2,
+      "000096": 179,
+      "000117": 62,
+      "000081": 105,
+      "000058": 1,
+      "000056": 3
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 500,
+     "blanco": 2,
+     "nulos": 1,
+     "a_candidaturas": 426,
+     "votos": {
+      "000117": 68,
+      "000104": 1,
+      "000081": 57,
+      "000022": 94,
+      "000057": 1,
+      "000083": 94,
+      "000054": 3,
+      "000100": 1,
+      "000096": 105,
+      "000056": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 653,
+     "blanco": 2,
+     "nulos": 2,
+     "a_candidaturas": 544,
+     "votos": {
+      "000056": 2,
+      "000117": 104,
+      "000081": 75,
+      "000022": 104,
+      "000083": 111,
+      "000054": 6,
+      "000096": 140,
+      "000104": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 634,
+     "blanco": 6,
+     "nulos": 6,
+     "a_candidaturas": 532,
+     "votos": {
+      "000056": 1,
+      "000096": 100,
+      "000011": 1,
+      "000117": 101,
+      "000104": 3,
+      "000022": 126,
+      "000083": 115,
+      "000054": 2,
+      "000081": 83
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 680,
+     "blanco": 7,
+     "nulos": 12,
+     "a_candidaturas": 522,
+     "votos": {
+      "000056": 5,
+      "000104": 1,
+      "000083": 65,
+      "000117": 80,
+      "000096": 175,
+      "000054": 6,
+      "000022": 104,
+      "000081": 86
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 718,
+     "blanco": 11,
+     "nulos": 10,
+     "a_candidaturas": 541,
+     "votos": {
+      "000117": 67,
+      "000022": 110,
+      "000096": 195,
+      "000083": 72,
+      "000011": 2,
+      "000056": 2,
+      "000081": 86,
+      "000054": 5,
+      "000104": 1,
+      "000100": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 772,
+     "blanco": 5,
+     "nulos": 6,
+     "a_candidaturas": 599,
+     "votos": {
+      "000096": 134,
+      "000083": 147,
+      "000057": 1,
+      "000117": 89,
+      "000054": 5,
+      "000011": 2,
+      "000056": 2,
+      "000081": 85,
+      "000104": 3,
+      "000022": 131
+     }
+    }
+   ],
+   "avisos": [],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/02201904_MESA.zip",
+   "sha256": "92f2ff6c1c9a6504d6d3647fa365c64a3502d36e15440364aa94f478e7d40764"
+  },
+  {
+   "codigo": "04201905",
+   "tipo": "municipales",
+   "fecha": "2019-05-26",
+   "candidaturas": {
+    "004506": {
+     "siglas": "PSOE-A",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL DE ANDALUCIA"
+    },
+    "004533": {
+     "siglas": "PP",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "006513": {
+     "siglas": "Cs",
+     "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANIA"
+    },
+    "006520": {
+     "siglas": "ADELANTE",
+     "nombre": "ADELANTE GINES:PODEMOS-IZQUIERDA UNIDA ANDALUCÍA"
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 533,
+     "blanco": 6,
+     "nulos": 11,
+     "a_candidaturas": 350,
+     "votos": {
+      "004506": 257,
+      "004533": 50,
+      "006513": 21,
+      "006520": 22
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 646,
+     "blanco": 8,
+     "nulos": 4,
+     "a_candidaturas": 434,
+     "votos": {
+      "004506": 324,
+      "004533": 68,
+      "006513": 16,
+      "006520": 26
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "C",
+     "censo": 576,
+     "blanco": 5,
+     "nulos": 3,
+     "a_candidaturas": 372,
+     "votos": {
+      "004506": 290,
+      "004533": 44,
+      "006513": 15,
+      "006520": 23
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 542,
+     "blanco": 5,
+     "nulos": 3,
+     "a_candidaturas": 363,
+     "votos": {
+      "004506": 223,
+      "004533": 72,
+      "006513": 30,
+      "006520": 38
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 610,
+     "blanco": 9,
+     "nulos": 0,
+     "a_candidaturas": 389,
+     "votos": {
+      "004506": 274,
+      "004533": 59,
+      "006513": 24,
+      "006520": 32
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 583,
+     "blanco": 4,
+     "nulos": 1,
+     "a_candidaturas": 397,
+     "votos": {
+      "004506": 289,
+      "004533": 43,
+      "006513": 24,
+      "006520": 41
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 496,
+     "blanco": 5,
+     "nulos": 3,
+     "a_candidaturas": 348,
+     "votos": {
+      "004506": 263,
+      "004533": 28,
+      "006513": 24,
+      "006520": 33
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 559,
+     "blanco": 3,
+     "nulos": 2,
+     "a_candidaturas": 374,
+     "votos": {
+      "004506": 256,
+      "004533": 55,
+      "006513": 27,
+      "006520": 36
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 572,
+     "blanco": 4,
+     "nulos": 6,
+     "a_candidaturas": 350,
+     "votos": {
+      "004506": 243,
+      "004533": 44,
+      "006513": 24,
+      "006520": 39
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 645,
+     "blanco": 8,
+     "nulos": 2,
+     "a_candidaturas": 455,
+     "votos": {
+      "004506": 325,
+      "004533": 62,
+      "006513": 35,
+      "006520": 33
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 704,
+     "blanco": 7,
+     "nulos": 4,
+     "a_candidaturas": 488,
+     "votos": {
+      "004506": 364,
+      "004533": 58,
+      "006513": 27,
+      "006520": 39
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 508,
+     "blanco": 4,
+     "nulos": 2,
+     "a_candidaturas": 325,
+     "votos": {
+      "004506": 169,
+      "004533": 80,
+      "006513": 47,
+      "006520": 29
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 661,
+     "blanco": 8,
+     "nulos": 0,
+     "a_candidaturas": 406,
+     "votos": {
+      "004506": 224,
+      "004533": 106,
+      "006513": 40,
+      "006520": 36
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 638,
+     "blanco": 4,
+     "nulos": 2,
+     "a_candidaturas": 435,
+     "votos": {
+      "004506": 218,
+      "004533": 107,
+      "006513": 50,
+      "006520": 60
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 679,
+     "blanco": 4,
+     "nulos": 5,
+     "a_candidaturas": 462,
+     "votos": {
+      "004506": 369,
+      "004533": 43,
+      "006513": 16,
+      "006520": 34
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 718,
+     "blanco": 7,
+     "nulos": 1,
+     "a_candidaturas": 473,
+     "votos": {
+      "004506": 380,
+      "004533": 36,
+      "006513": 24,
+      "006520": 33
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 777,
+     "blanco": 6,
+     "nulos": 2,
+     "a_candidaturas": 502,
+     "votos": {
+      "004506": 268,
+      "004533": 148,
+      "006513": 47,
+      "006520": 39
+     }
+    }
+   ],
+   "escanos": 17,
+   "concejales": {
+    "004506": 12,
+    "004533": 3,
+    "006513": 1,
+    "006520": 1
+   },
+   "avisos": [],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/04201905_MESA.zip",
+   "sha256": "b8b1c649e3841ba735383152fd3a38259a336698d1eb79f7a653cae54c02e204"
+  },
+  {
+   "codigo": "07201905",
+   "tipo": "europeas",
+   "fecha": "2019-05-26",
+   "candidaturas": {
+    "000001": {
+     "siglas": "I.Fem",
+     "nombre": "INICIATIVA FEMINISTA"
+    },
+    "000002": {
+     "siglas": "CEUS",
+     "nombre": "COALICIÓN POR UNA EUROPA SOLIDARIA"
+    },
+    "000003": {
+     "siglas": "PSOE",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL"
+    },
+    "000004": {
+     "siglas": "ALTER",
+     "nombre": "ALTERNATIVA REPUBLICANA"
+    },
+    "000006": {
+     "siglas": "AHORA REPÚB",
+     "nombre": "AHORA REPÚBLICAS"
+    },
+    "000008": {
+     "siglas": "ADÑ",
+     "nombre": "FE DE LAS JONS, ALTERNATIVA ESPAÑOLA,LA FALANGE, D"
+    },
+    "000009": {
+     "siglas": "PACMA",
+     "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL"
+    },
+    "000011": {
+     "siglas": "PCTE",
+     "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA"
+    },
+    "000013": {
+     "siglas": "PH",
+     "nombre": "PARTIDO HUMANISTA"
+    },
+    "000014": {
+     "siglas": "AxSÍ",
+     "nombre": "ANDALUCÍA POR SÍ"
+    },
+    "000015": {
+     "siglas": "PACT",
+     "nombre": "ACTÚA"
+    },
+    "000017": {
+     "siglas": "MIEL",
+     "nombre": "MOVIMIENTO INDEPENDIENTE EURO LATINO"
+    },
+    "000018": {
+     "siglas": "IZQP",
+     "nombre": "IZQUIERDA EN POSITIVO"
+    },
+    "000021": {
+     "siglas": "PUM+J",
+     "nombre": "POR UN MUNDO MÁS JUSTO"
+    },
+    "000022": {
+     "siglas": "MCR",
+     "nombre": "MOVIMIENTO CORRIENTE ROJA"
+    },
+    "000023": {
+     "siglas": "Cs",
+     "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA"
+    },
+    "000024": {
+     "siglas": "JUNTS",
+     "nombre": "LLIURES PER EUROPA"
+    },
+    "000025": {
+     "siglas": "VOX",
+     "nombre": "VOX"
+    },
+    "000026": {
+     "siglas": "IGRE",
+     "nombre": "IGUALDAD REAL"
+    },
+    "000028": {
+     "siglas": "VOLT",
+     "nombre": "VOLT EUROPA"
+    },
+    "000029": {
+     "siglas": "CV-EC",
+     "nombre": "COALICIÓN VERDE-EUROPA CIUDADANA"
+    },
+    "000030": {
+     "siglas": "PP",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "000031": {
+     "siglas": "RECORTES CERO-LV-GVE",
+     "nombre": "RECORTES CERO-LOS VERDES-GRUPO VERDE EUROPEO"
+    },
+    "000032": {
+     "siglas": "CEX-CREX-PR",
+     "nombre": "EXTREMEÑOS PREX CREX"
+    },
+    "000059": {
+     "siglas": "CPE",
+     "nombre": "INICIATIVA DEL PUEBLO ANDALUZ -PARTIDO DE LA IZQUIERDA ANDALUCISTA: COMPROMISO POR EUROPA"
+    },
+    "000062": {
+     "siglas": "PCPE-PCPC-PCPA",
+     "nombre": "PCPA-PARTIDO COMUNISTA DEL PUEBLO ANDALUZ"
+    },
+    "000072": {
+     "siglas": "Podemos-IU",
+     "nombre": "UNIDAS PODEMOS CAMBIAR EUROPA"
+    },
+    "000079": {
+     "siglas": "pirates.cat/ep",
+     "nombre": "PIRATAS - EUROPEAN PIRATES"
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 533,
+     "blanco": 7,
+     "nulos": 5,
+     "a_candidaturas": 352,
+     "votos": {
+      "000009": 5,
+      "000025": 23,
+      "000029": 3,
+      "000003": 177,
+      "000015": 1,
+      "000011": 1,
+      "000001": 1,
+      "000014": 1,
+      "000062": 2,
+      "000072": 40,
+      "000021": 1,
+      "000030": 62,
+      "000023": 35
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 646,
+     "blanco": 6,
+     "nulos": 9,
+     "a_candidaturas": 422,
+     "votos": {
+      "000072": 40,
+      "000029": 1,
+      "000003": 221,
+      "000009": 10,
+      "000023": 40,
+      "000025": 25,
+      "000011": 1,
+      "000028": 1,
+      "000021": 1,
+      "000062": 1,
+      "000030": 81
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "C",
+     "censo": 576,
+     "blanco": 6,
+     "nulos": 3,
+     "a_candidaturas": 368,
+     "votos": {
+      "000003": 189,
+      "000014": 2,
+      "000023": 47,
+      "000029": 2,
+      "000072": 30,
+      "000025": 23,
+      "000026": 1,
+      "000030": 66,
+      "000021": 1,
+      "000031": 2,
+      "000009": 4,
+      "000028": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 539,
+     "blanco": 2,
+     "nulos": 2,
+     "a_candidaturas": 359,
+     "votos": {
+      "000009": 6,
+      "000025": 32,
+      "000031": 1,
+      "000062": 1,
+      "000003": 144,
+      "000015": 1,
+      "000011": 1,
+      "000028": 1,
+      "000072": 41,
+      "000029": 3,
+      "000030": 75,
+      "000023": 53
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 610,
+     "blanco": 2,
+     "nulos": 0,
+     "a_candidaturas": 395,
+     "votos": {
+      "000059": 1,
+      "000018": 1,
+      "000021": 1,
+      "000009": 7,
+      "000023": 68,
+      "000028": 2,
+      "000030": 62,
+      "000014": 2,
+      "000015": 1,
+      "000003": 174,
+      "000001": 1,
+      "000072": 41,
+      "000025": 33,
+      "000029": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 585,
+     "blanco": 6,
+     "nulos": 3,
+     "a_candidaturas": 388,
+     "votos": {
+      "000003": 173,
+      "000017": 1,
+      "000030": 51,
+      "000079": 1,
+      "000014": 1,
+      "000025": 25,
+      "000009": 4,
+      "000028": 2,
+      "000013": 1,
+      "000006": 1,
+      "000015": 1,
+      "000029": 3,
+      "000072": 56,
+      "000023": 68
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 495,
+     "blanco": 2,
+     "nulos": 1,
+     "a_candidaturas": 349,
+     "votos": {
+      "000025": 22,
+      "000072": 38,
+      "000032": 1,
+      "000030": 36,
+      "000003": 174,
+      "000021": 3,
+      "000023": 57,
+      "000026": 1,
+      "000009": 11,
+      "000031": 1,
+      "000029": 3,
+      "000014": 1,
+      "000015": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 560,
+     "blanco": 4,
+     "nulos": 3,
+     "a_candidaturas": 371,
+     "votos": {
+      "000072": 43,
+      "000029": 5,
+      "000003": 172,
+      "000021": 1,
+      "000014": 4,
+      "000031": 1,
+      "000001": 1,
+      "000023": 45,
+      "000030": 60,
+      "000025": 30,
+      "000032": 1,
+      "000009": 7,
+      "000011": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 571,
+     "blanco": 3,
+     "nulos": 4,
+     "a_candidaturas": 350,
+     "votos": {
+      "000003": 156,
+      "000021": 1,
+      "000031": 1,
+      "000072": 47,
+      "000009": 7,
+      "000026": 1,
+      "000029": 1,
+      "000030": 47,
+      "000025": 24,
+      "000013": 1,
+      "000015": 1,
+      "000014": 2,
+      "000022": 2,
+      "000023": 59
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 645,
+     "blanco": 5,
+     "nulos": 6,
+     "a_candidaturas": 451,
+     "votos": {
+      "000029": 2,
+      "000009": 4,
+      "000015": 2,
+      "000025": 30,
+      "000006": 1,
+      "000024": 1,
+      "000072": 39,
+      "000003": 214,
+      "000023": 67,
+      "000031": 1,
+      "000014": 3,
+      "000028": 2,
+      "000030": 84,
+      "000002": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 704,
+     "blanco": 9,
+     "nulos": 7,
+     "a_candidaturas": 475,
+     "votos": {
+      "000031": 1,
+      "000072": 60,
+      "000015": 1,
+      "000030": 91,
+      "000003": 225,
+      "000021": 1,
+      "000006": 1,
+      "000009": 4,
+      "000014": 1,
+      "000023": 58,
+      "000025": 32
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 507,
+     "blanco": 5,
+     "nulos": 1,
+     "a_candidaturas": 319,
+     "votos": {
+      "000003": 98,
+      "000015": 1,
+      "000021": 3,
+      "000072": 33,
+      "000028": 3,
+      "000030": 76,
+      "000009": 3,
+      "000002": 1,
+      "000025": 37,
+      "000031": 1,
+      "000013": 1,
+      "000023": 61,
+      "000014": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 661,
+     "blanco": 1,
+     "nulos": 1,
+     "a_candidaturas": 410,
+     "votos": {
+      "000022": 1,
+      "000023": 58,
+      "000009": 3,
+      "000072": 46,
+      "000008": 1,
+      "000003": 141,
+      "000031": 2,
+      "000001": 3,
+      "000030": 94,
+      "000021": 1,
+      "000025": 59,
+      "000004": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 636,
+     "blanco": 3,
+     "nulos": 4,
+     "a_candidaturas": 422,
+     "votos": {
+      "000025": 42,
+      "000013": 1,
+      "000003": 119,
+      "000024": 1,
+      "000072": 56,
+      "000009": 6,
+      "000023": 84,
+      "000030": 108,
+      "000015": 1,
+      "000021": 2,
+      "000001": 1,
+      "000014": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 679,
+     "blanco": 12,
+     "nulos": 3,
+     "a_candidaturas": 446,
+     "votos": {
+      "000003": 220,
+      "000014": 1,
+      "000015": 1,
+      "000023": 74,
+      "000072": 53,
+      "000025": 32,
+      "000009": 8,
+      "000031": 1,
+      "000030": 56
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 718,
+     "blanco": 11,
+     "nulos": 1,
+     "a_candidaturas": 458,
+     "votos": {
+      "000011": 1,
+      "000013": 1,
+      "000017": 1,
+      "000023": 66,
+      "000030": 59,
+      "000025": 30,
+      "000028": 1,
+      "000009": 17,
+      "000014": 1,
+      "000003": 234,
+      "000015": 1,
+      "000072": 45,
+      "000006": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 777,
+     "blanco": 4,
+     "nulos": 2,
+     "a_candidaturas": 501,
+     "votos": {
+      "000025": 36,
+      "000013": 1,
+      "000014": 4,
+      "000059": 3,
+      "000028": 3,
+      "000003": 135,
+      "000023": 95,
+      "000002": 1,
+      "000030": 146,
+      "000009": 11,
+      "000029": 1,
+      "000072": 65
+     }
+    }
+   ],
+   "avisos": [],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/07201905_MESA.zip",
+   "sha256": "8199711babd4b61ee4940469351ab4a263b0cf84a84ccfbe04ab1970a4c1a474"
+  },
+  {
+   "codigo": "02201911",
+   "tipo": "generales",
+   "fecha": "2019-11-10",
+   "candidaturas": {
+    "000009": {
+     "siglas": "AxSÍ",
+     "nombre": "ANDALUCÍA POR SÍ"
+    },
+    "000018": {
+     "siglas": "Cs",
+     "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA"
+    },
+    "000044": {
+     "siglas": "MÁS PAÍS-AN",
+     "nombre": "MÁS PAÍS-ANDALUCÍA"
+    },
+    "000055": {
+     "siglas": "PACMA",
+     "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL"
+    },
+    "000057": {
+     "siglas": "PCOE",
+     "nombre": "PARTIDO COMUNISTA OBRERO ESPAÑOL"
+    },
+    "000058": {
+     "siglas": "PCPA",
+     "nombre": "PARTIDO COMUNISTA DEL PUEBLO ANDALUZ"
+    },
+    "000064": {
+     "siglas": "PCTE",
+     "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA"
+    },
+    "000081": {
+     "siglas": "PODEMOS-IU LV CA",
+     "nombre": "UNIDAS PODEMOS"
+    },
+    "000083": {
+     "siglas": "PP",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "000094": {
+     "siglas": "PSOE",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL"
+    },
+    "000098": {
+     "siglas": "PUM+J",
+     "nombre": "POR UN MUNDO MÁS JUSTO"
+    },
+    "000101": {
+     "siglas": "RECORTES CERO-GV",
+     "nombre": "RECORTES CERO-GRUPO VERDE"
+    },
+    "000116": {
+     "siglas": "VOX",
+     "nombre": "VOX"
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 537,
+     "blanco": 12,
+     "nulos": 8,
+     "a_candidaturas": 365,
+     "votos": {
+      "000044": 4,
+      "000101": 1,
+      "000094": 140,
+      "000057": 1,
+      "000081": 53,
+      "000055": 6,
+      "000083": 72,
+      "000009": 6,
+      "000018": 21,
+      "000116": 60,
+      "000058": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 648,
+     "blanco": 5,
+     "nulos": 14,
+     "a_candidaturas": 437,
+     "votos": {
+      "000018": 20,
+      "000057": 1,
+      "000044": 7,
+      "000009": 3,
+      "000083": 94,
+      "000058": 1,
+      "000094": 163,
+      "000116": 74,
+      "000055": 6,
+      "000081": 67,
+      "000098": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "C",
+     "censo": 578,
+     "blanco": 8,
+     "nulos": 3,
+     "a_candidaturas": 392,
+     "votos": {
+      "000044": 4,
+      "000083": 80,
+      "000058": 2,
+      "000098": 1,
+      "000009": 2,
+      "000064": 1,
+      "000094": 154,
+      "000057": 1,
+      "000018": 32,
+      "000081": 47,
+      "000116": 60,
+      "000055": 8
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 533,
+     "blanco": 3,
+     "nulos": 2,
+     "a_candidaturas": 395,
+     "votos": {
+      "000116": 82,
+      "000044": 15,
+      "000057": 1,
+      "000018": 39,
+      "000055": 2,
+      "000094": 101,
+      "000081": 64,
+      "000083": 91
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 620,
+     "blanco": 3,
+     "nulos": 5,
+     "a_candidaturas": 463,
+     "votos": {
+      "000081": 75,
+      "000101": 1,
+      "000055": 3,
+      "000083": 101,
+      "000009": 2,
+      "000018": 55,
+      "000094": 129,
+      "000098": 1,
+      "000044": 13,
+      "000116": 83
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 573,
+     "blanco": 5,
+     "nulos": 5,
+     "a_candidaturas": 427,
+     "votos": {
+      "000081": 73,
+      "000094": 134,
+      "000044": 13,
+      "000083": 96,
+      "000009": 1,
+      "000098": 1,
+      "000116": 72,
+      "000018": 37
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 497,
+     "blanco": 3,
+     "nulos": 8,
+     "a_candidaturas": 362,
+     "votos": {
+      "000101": 1,
+      "000083": 61,
+      "000044": 15,
+      "000116": 58,
+      "000018": 37,
+      "000055": 5,
+      "000081": 52,
+      "000094": 133
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 565,
+     "blanco": 12,
+     "nulos": 13,
+     "a_candidaturas": 416,
+     "votos": {
+      "000081": 66,
+      "000044": 10,
+      "000116": 72,
+      "000018": 39,
+      "000094": 140,
+      "000055": 5,
+      "000083": 79,
+      "000057": 2,
+      "000009": 3
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 567,
+     "blanco": 8,
+     "nulos": 7,
+     "a_candidaturas": 401,
+     "votos": {
+      "000009": 2,
+      "000044": 17,
+      "000055": 6,
+      "000094": 107,
+      "000057": 1,
+      "000083": 80,
+      "000018": 43,
+      "000081": 72,
+      "000116": 72,
+      "000064": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 651,
+     "blanco": 8,
+     "nulos": 5,
+     "a_candidaturas": 470,
+     "votos": {
+      "000009": 3,
+      "000064": 2,
+      "000094": 150,
+      "000055": 5,
+      "000101": 1,
+      "000116": 83,
+      "000044": 9,
+      "000083": 112,
+      "000018": 51,
+      "000081": 54
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 721,
+     "blanco": 7,
+     "nulos": 17,
+     "a_candidaturas": 529,
+     "votos": {
+      "000094": 166,
+      "000055": 5,
+      "000009": 1,
+      "000081": 93,
+      "000098": 1,
+      "000083": 127,
+      "000116": 91,
+      "000044": 8,
+      "000018": 37
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 505,
+     "blanco": 6,
+     "nulos": 1,
+     "a_candidaturas": 400,
+     "votos": {
+      "000055": 5,
+      "000081": 48,
+      "000018": 37,
+      "000044": 10,
+      "000094": 95,
+      "000116": 93,
+      "000083": 112
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 651,
+     "blanco": 5,
+     "nulos": 1,
+     "a_candidaturas": 510,
+     "votos": {
+      "000083": 143,
+      "000055": 6,
+      "000116": 111,
+      "000081": 71,
+      "000094": 115,
+      "000009": 2,
+      "000018": 42,
+      "000044": 20
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 630,
+     "blanco": 5,
+     "nulos": 2,
+     "a_candidaturas": 518,
+     "votos": {
+      "000101": 1,
+      "000055": 2,
+      "000044": 22,
+      "000009": 1,
+      "000018": 65,
+      "000058": 1,
+      "000116": 119,
+      "000083": 136,
+      "000094": 98,
+      "000081": 73
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 687,
+     "blanco": 10,
+     "nulos": 5,
+     "a_candidaturas": 503,
+     "votos": {
+      "000018": 58,
+      "000058": 2,
+      "000101": 13,
+      "000094": 166,
+      "000116": 93,
+      "000055": 4,
+      "000081": 80,
+      "000009": 87
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 712,
+     "blanco": 7,
+     "nulos": 11,
+     "a_candidaturas": 500,
+     "votos": {
+      "000018": 43,
+      "000044": 17,
+      "000101": 1,
+      "000098": 1,
+      "000116": 89,
+      "000081": 64,
+      "000083": 97,
+      "000055": 6,
+      "000009": 1,
+      "000094": 181
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 774,
+     "blanco": 12,
+     "nulos": 7,
+     "a_candidaturas": 563,
+     "votos": {
+      "000018": 56,
+      "000044": 5,
+      "000083": 178,
+      "000055": 5,
+      "000094": 130,
+      "000081": 82,
+      "000101": 1,
+      "000009": 4,
+      "000116": 102
+     }
+    }
+   ],
+   "avisos": [],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/02201911_MESA.zip",
+   "sha256": "e7b621f295d7bf79b794941d4f11e7bcf7bd971ecbd6eb21dd4269d59926e441"
+  },
+  {
+   "codigo": "04202305",
+   "tipo": "municipales",
+   "fecha": "2023-05-28",
+   "candidaturas": {
+    "000006": {
+     "siglas": "PP",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "000007": {
+     "siglas": "VOX",
+     "nombre": "VOX"
+    },
+    "000027": {
+     "siglas": "CS",
+     "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANIA"
+    },
+    "001596": {
+     "siglas": "PSOE-A",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL DE ANDALUCÍA"
+    },
+    "004431": {
+     "siglas": "CON ANDALUCÍA",
+     "nombre": "CON ANDALUCIA:IZQUIERDA UNIDA-MAS PAIS ANDALUCIA"
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 556,
+     "blanco": 10,
+     "nulos": 7,
+     "a_candidaturas": 358,
+     "votos": {
+      "000006": 51,
+      "000007": 19,
+      "000027": 7,
+      "001596": 263,
+      "004431": 18
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 664,
+     "blanco": 5,
+     "nulos": 6,
+     "a_candidaturas": 419,
+     "votos": {
+      "000006": 45,
+      "000007": 21,
+      "000027": 5,
+      "001596": 329,
+      "004431": 19
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "C",
+     "censo": 588,
+     "blanco": 5,
+     "nulos": 5,
+     "a_candidaturas": 354,
+     "votos": {
+      "000006": 33,
+      "000007": 17,
+      "000027": 1,
+      "001596": 283,
+      "004431": 20
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 557,
+     "blanco": 7,
+     "nulos": 1,
+     "a_candidaturas": 371,
+     "votos": {
+      "000006": 63,
+      "000007": 31,
+      "000027": 12,
+      "001596": 246,
+      "004431": 19
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 637,
+     "blanco": 7,
+     "nulos": 3,
+     "a_candidaturas": 411,
+     "votos": {
+      "000006": 61,
+      "000007": 23,
+      "000027": 11,
+      "001596": 297,
+      "004431": 19
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 603,
+     "blanco": 3,
+     "nulos": 3,
+     "a_candidaturas": 396,
+     "votos": {
+      "000006": 54,
+      "000007": 25,
+      "000027": 4,
+      "001596": 289,
+      "004431": 24
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 519,
+     "blanco": 7,
+     "nulos": 2,
+     "a_candidaturas": 338,
+     "votos": {
+      "000006": 35,
+      "000007": 18,
+      "000027": 5,
+      "001596": 263,
+      "004431": 17
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 550,
+     "blanco": 1,
+     "nulos": 2,
+     "a_candidaturas": 364,
+     "votos": {
+      "000006": 53,
+      "000007": 22,
+      "000027": 7,
+      "001596": 261,
+      "004431": 21
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 583,
+     "blanco": 9,
+     "nulos": 2,
+     "a_candidaturas": 364,
+     "votos": {
+      "000006": 44,
+      "000007": 18,
+      "000027": 4,
+      "001596": 270,
+      "004431": 28
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 656,
+     "blanco": 9,
+     "nulos": 8,
+     "a_candidaturas": 426,
+     "votos": {
+      "000006": 55,
+      "000007": 29,
+      "000027": 8,
+      "001596": 306,
+      "004431": 28
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 734,
+     "blanco": 9,
+     "nulos": 7,
+     "a_candidaturas": 473,
+     "votos": {
+      "000006": 49,
+      "000007": 24,
+      "000027": 8,
+      "001596": 356,
+      "004431": 36
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 516,
+     "blanco": 6,
+     "nulos": 1,
+     "a_candidaturas": 337,
+     "votos": {
+      "000006": 76,
+      "000007": 26,
+      "000027": 8,
+      "001596": 210,
+      "004431": 17
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 666,
+     "blanco": 6,
+     "nulos": 1,
+     "a_candidaturas": 421,
+     "votos": {
+      "000006": 95,
+      "000007": 55,
+      "000027": 9,
+      "001596": 251,
+      "004431": 11
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 669,
+     "blanco": 12,
+     "nulos": 4,
+     "a_candidaturas": 421,
+     "votos": {
+      "000006": 80,
+      "000007": 43,
+      "000027": 8,
+      "001596": 258,
+      "004431": 32
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 680,
+     "blanco": 5,
+     "nulos": 2,
+     "a_candidaturas": 442,
+     "votos": {
+      "000006": 44,
+      "000007": 28,
+      "000027": 1,
+      "001596": 339,
+      "004431": 30
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 715,
+     "blanco": 7,
+     "nulos": 3,
+     "a_candidaturas": 490,
+     "votos": {
+      "000006": 40,
+      "000007": 18,
+      "000027": 5,
+      "001596": 404,
+      "004431": 23
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 761,
+     "blanco": 3,
+     "nulos": 12,
+     "a_candidaturas": 466,
+     "votos": {
+      "000006": 125,
+      "000007": 39,
+      "000027": 19,
+      "001596": 254,
+      "004431": 29
+     }
+    }
+   ],
+   "escanos": 17,
+   "concejales": {
+    "000006": 2,
+    "000007": 1,
+    "001596": 13,
+    "004431": 1
+   },
+   "avisos": [],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/04202305_MESA.zip",
+   "sha256": "20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3"
+  },
+  {
+   "codigo": "02202307",
+   "tipo": "generales",
+   "fecha": "2023-07-23",
+   "candidaturas": {
+    "000001": {
+     "siglas": "FO",
+     "nombre": "FRENTE OBRERO"
+    },
+    "000002": {
+     "siglas": "PSOE",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL"
+    },
+    "000003": {
+     "siglas": "PUM+J",
+     "nombre": "POR UN MUNDO MÁS JUSTO"
+    },
+    "000005": {
+     "siglas": "PP",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "000006": {
+     "siglas": "VOX",
+     "nombre": "VOX"
+    },
+    "000007": {
+     "siglas": "PACMA",
+     "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE"
+    },
+    "000009": {
+     "siglas": "RECORTES CERO",
+     "nombre": "RECORTES CERO"
+    },
+    "000011": {
+     "siglas": "SUMAR",
+     "nombre": "SUMAR ANDALUCÍA"
+    },
+    "000013": {
+     "siglas": "CJ",
+     "nombre": "CAMINANDO JUNTOS"
+    },
+    "000015": {
+     "siglas": "PCTE",
+     "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA"
+    },
+    "000019": {
+     "siglas": "FE de las JONS",
+     "nombre": "FALANGE ESPAÑOLA DE LAS J.O.N.S."
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 551,
+     "blanco": 6,
+     "nulos": 8,
+     "a_candidaturas": 396,
+     "votos": {
+      "000002": 137,
+      "000005": 153,
+      "000006": 49,
+      "000007": 6,
+      "000011": 50,
+      "000015": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 661,
+     "blanco": 5,
+     "nulos": 10,
+     "a_candidaturas": 454,
+     "votos": {
+      "000002": 166,
+      "000003": 2,
+      "000005": 174,
+      "000006": 48,
+      "000007": 4,
+      "000011": 60
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "C",
+     "censo": 586,
+     "blanco": 10,
+     "nulos": 1,
+     "a_candidaturas": 399,
+     "votos": {
+      "000002": 158,
+      "000005": 141,
+      "000006": 39,
+      "000007": 4,
+      "000009": 1,
+      "000011": 55,
+      "000019": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 556,
+     "blanco": 9,
+     "nulos": 6,
+     "a_candidaturas": 403,
+     "votos": {
+      "000002": 106,
+      "000003": 1,
+      "000005": 166,
+      "000006": 64,
+      "000007": 3,
+      "000009": 1,
+      "000011": 61,
+      "000013": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 634,
+     "blanco": 12,
+     "nulos": 4,
+     "a_candidaturas": 469,
+     "votos": {
+      "000002": 144,
+      "000005": 193,
+      "000006": 57,
+      "000007": 5,
+      "000009": 3,
+      "000011": 66,
+      "000015": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 600,
+     "blanco": 9,
+     "nulos": 6,
+     "a_candidaturas": 457,
+     "votos": {
+      "000002": 161,
+      "000005": 158,
+      "000006": 65,
+      "000007": 3,
+      "000011": 70
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 517,
+     "blanco": 1,
+     "nulos": 4,
+     "a_candidaturas": 378,
+     "votos": {
+      "000002": 147,
+      "000003": 1,
+      "000005": 127,
+      "000006": 45,
+      "000007": 5,
+      "000011": 53
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 547,
+     "blanco": 1,
+     "nulos": 9,
+     "a_candidaturas": 418,
+     "votos": {
+      "000001": 1,
+      "000002": 143,
+      "000005": 145,
+      "000006": 49,
+      "000007": 6,
+      "000009": 2,
+      "000011": 71,
+      "000013": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 583,
+     "blanco": 6,
+     "nulos": 10,
+     "a_candidaturas": 402,
+     "votos": {
+      "000001": 1,
+      "000002": 130,
+      "000003": 1,
+      "000005": 146,
+      "000006": 51,
+      "000007": 6,
+      "000011": 67
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 654,
+     "blanco": 5,
+     "nulos": 6,
+     "a_candidaturas": 481,
+     "votos": {
+      "000002": 172,
+      "000003": 2,
+      "000005": 177,
+      "000006": 64,
+      "000007": 4,
+      "000009": 1,
+      "000011": 61
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 731,
+     "blanco": 6,
+     "nulos": 16,
+     "a_candidaturas": 542,
+     "votos": {
+      "000001": 3,
+      "000002": 209,
+      "000003": 3,
+      "000005": 212,
+      "000006": 61,
+      "000007": 1,
+      "000011": 53
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 509,
+     "blanco": 3,
+     "nulos": 1,
+     "a_candidaturas": 415,
+     "votos": {
+      "000002": 104,
+      "000003": 2,
+      "000005": 195,
+      "000006": 61,
+      "000007": 9,
+      "000009": 1,
+      "000011": 42,
+      "000013": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 661,
+     "blanco": 6,
+     "nulos": 11,
+     "a_candidaturas": 518,
+     "votos": {
+      "000001": 1,
+      "000002": 137,
+      "000005": 222,
+      "000006": 95,
+      "000007": 3,
+      "000011": 60
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 665,
+     "blanco": 8,
+     "nulos": 7,
+     "a_candidaturas": 530,
+     "votos": {
+      "000002": 124,
+      "000003": 1,
+      "000005": 247,
+      "000006": 83,
+      "000007": 4,
+      "000009": 1,
+      "000011": 70
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 677,
+     "blanco": 7,
+     "nulos": 15,
+     "a_candidaturas": 512,
+     "votos": {
+      "000002": 146,
+      "000005": 188,
+      "000006": 86,
+      "000007": 3,
+      "000009": 1,
+      "000011": 87,
+      "000013": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 710,
+     "blanco": 12,
+     "nulos": 10,
+     "a_candidaturas": 518,
+     "votos": {
+      "000001": 1,
+      "000002": 191,
+      "000005": 183,
+      "000006": 76,
+      "000007": 3,
+      "000011": 63,
+      "000015": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 761,
+     "blanco": 4,
+     "nulos": 7,
+     "a_candidaturas": 547,
+     "votos": {
+      "000001": 1,
+      "000002": 131,
+      "000005": 282,
+      "000006": 63,
+      "000007": 3,
+      "000009": 1,
+      "000011": 66
+     }
+    }
+   ],
+   "avisos": [],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/02202307_MESA.zip",
+   "sha256": "e78fc231326a03cf67bbec87b7100ea0c8c46859daa1b2a631c06daaaf1717f8"
+  },
+  {
+   "codigo": "07202406",
+   "tipo": "europeas",
+   "fecha": "2024-06-09",
+   "candidaturas": {
+    "000001": {
+     "siglas": "IZQESP",
+     "nombre": "IZQUIERDA ESPAÑOLA"
+    },
+    "000002": {
+     "siglas": "CEUS",
+     "nombre": "COALICIÓN POR UNA EUROPA SOLIDARIA"
+    },
+    "000009": {
+     "siglas": "FO",
+     "nombre": "FRENTE OBRERO"
+    },
+    "000010": {
+     "siglas": "AHORA REPÚBLICAS (ERC-EH BILDU-BNG-ARA MÉS)",
+     "nombre": "AHORA REPÚBLICAS (ERC-EH BILDU-BNG-ARA MÉS)"
+    },
+    "000017": {
+     "siglas": "PSOE",
+     "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL"
+    },
+    "000019": {
+     "siglas": "ANDALUCISTAS",
+     "nombre": "AHORA ANDALUCÍA"
+    },
+    "000020": {
+     "siglas": "IE",
+     "nombre": "IUSTITIA EUROPA"
+    },
+    "000021": {
+     "siglas": "VOX",
+     "nombre": "VOX"
+    },
+    "000022": {
+     "siglas": "PP",
+     "nombre": "PARTIDO POPULAR"
+    },
+    "000023": {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "nombre": "ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS"
+    },
+    "000025": {
+     "siglas": "PODEMOS",
+     "nombre": "PODEMOS"
+    },
+    "000026": {
+     "siglas": "PFAC",
+     "nombre": "FEMINISTAS AL CONGRESO"
+    },
+    "000027": {
+     "siglas": "PCTE",
+     "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA"
+    },
+    "000029": {
+     "siglas": "PCPE/PCPC",
+     "nombre": "COALICIÓN PARTIDO COMUNISTA DE LOS PUEBLOS DE ESPAÑA / PARTIT COMUNISTA DEL POBLE DE CATALUNYA"
+    },
+    "000038": {
+     "siglas": "SUMAR ANDALUCÍA",
+     "nombre": "SUMAR ANDALUCÍA"
+    },
+    "000039": {
+     "siglas": "PACMA",
+     "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE"
+    },
+    "000040": {
+     "siglas": "CREE EN EUROPA",
+     "nombre": "CREE EN EUROPA"
+    },
+    "000041": {
+     "siglas": "PMR",
+     "nombre": "PAIS I MOVIMENT RURAL"
+    },
+    "000042": {
+     "siglas": "AGRUPACIÓN DE ELECTORES \"SE ACABÓ LA FIESTA\"",
+     "nombre": "AGRUPACIÓN DE ELECTORES \"SE ACABÓ LA FIESTA\""
+    },
+    "000043": {
+     "siglas": "F",
+     "nombre": "FUTURO"
+    },
+    "000044": {
+     "siglas": "EXISTE",
+     "nombre": "LA ESPAÑA OLVIDADA EXISTE - MUNICIPALISTAS - MUNDO JUSTO"
+    },
+    "000046": {
+     "siglas": "Cs",
+     "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA"
+    },
+    "000047": {
+     "siglas": "FE de las JONS",
+     "nombre": "FALANGE ESPAÑOLA DE LAS J.O.N.S."
+    },
+    "000048": {
+     "siglas": "SAE",
+     "nombre": "SOBERANÍA ALIMENTARIA ESPAÑOLA"
+    },
+    "000049": {
+     "siglas": "J.U.E.X.",
+     "nombre": "JUNTOS POR EXTREMADURA"
+    },
+    "000050": {
+     "siglas": "PH",
+     "nombre": "PARTIDO HUMANISTA"
+    },
+    "000051": {
+     "siglas": "VOLT",
+     "nombre": "VOLT ESPAÑA"
+    },
+    "000052": {
+     "siglas": "RECORTES CERO",
+     "nombre": "RECORTES CERO"
+    },
+    "000063": {
+     "siglas": "EXTREMEÑOS",
+     "nombre": "EXTREMEÑOS PREX CREX"
+    },
+    "000064": {
+     "siglas": "GLG",
+     "nombre": "PARTIDO GALEGO"
+    },
+    "000065": {
+     "siglas": "PIRATAS / REBELDES",
+     "nombre": "PIRATAS - ALIANZA REBELDE - EUROPEAN PIRATES"
+    }
+   },
+   "mesas": [
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "A",
+     "censo": 553,
+     "blanco": 3,
+     "nulos": 4,
+     "a_candidaturas": 261,
+     "votos": {
+      "000001": 2,
+      "000009": 2,
+      "000017": 92,
+      "000019": 8,
+      "000021": 20,
+      "000022": 93,
+      "000025": 14,
+      "000038": 16,
+      "000039": 1,
+      "000042": 10,
+      "000044": 1,
+      "000046": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "B",
+     "censo": 673,
+     "blanco": 2,
+     "nulos": 9,
+     "a_candidaturas": 301,
+     "votos": {
+      "000001": 1,
+      "000017": 108,
+      "000019": 2,
+      "000021": 26,
+      "000022": 106,
+      "000025": 14,
+      "000026": 1,
+      "000038": 16,
+      "000039": 3,
+      "000042": 15,
+      "000043": 1,
+      "000044": 1,
+      "000046": 3,
+      "000050": 1,
+      "000051": 3
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "001",
+     "mesa": "C",
+     "censo": 586,
+     "blanco": 5,
+     "nulos": 0,
+     "a_candidaturas": 288,
+     "votos": {
+      "000009": 3,
+      "000017": 109,
+      "000019": 3,
+      "000021": 22,
+      "000022": 94,
+      "000025": 16,
+      "000026": 1,
+      "000038": 16,
+      "000039": 6,
+      "000042": 13,
+      "000046": 3,
+      "000047": 1,
+      "000052": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "A",
+     "censo": 591,
+     "blanco": 1,
+     "nulos": 1,
+     "a_candidaturas": 302,
+     "votos": {
+      "000010": 1,
+      "000017": 77,
+      "000019": 7,
+      "000021": 39,
+      "000022": 120,
+      "000025": 7,
+      "000027": 2,
+      "000038": 22,
+      "000039": 3,
+      "000042": 22,
+      "000046": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "B",
+     "censo": 648,
+     "blanco": 7,
+     "nulos": 2,
+     "a_candidaturas": 342,
+     "votos": {
+      "000009": 3,
+      "000017": 99,
+      "000019": 2,
+      "000021": 23,
+      "000022": 144,
+      "000025": 10,
+      "000027": 1,
+      "000038": 23,
+      "000039": 4,
+      "000042": 26,
+      "000046": 5,
+      "000050": 1,
+      "000065": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "002",
+     "mesa": "C",
+     "censo": 637,
+     "blanco": 3,
+     "nulos": 0,
+     "a_candidaturas": 342,
+     "votos": {
+      "000017": 113,
+      "000019": 1,
+      "000021": 32,
+      "000022": 125,
+      "000025": 17,
+      "000038": 17,
+      "000039": 6,
+      "000042": 28,
+      "000044": 1,
+      "000046": 1,
+      "000050": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "A",
+     "censo": 516,
+     "blanco": 3,
+     "nulos": 2,
+     "a_candidaturas": 272,
+     "votos": {
+      "000017": 82,
+      "000019": 1,
+      "000020": 1,
+      "000021": 31,
+      "000022": 100,
+      "000023": 1,
+      "000025": 10,
+      "000026": 1,
+      "000038": 21,
+      "000039": 3,
+      "000042": 18,
+      "000046": 1,
+      "000047": 1,
+      "000048": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "B",
+     "censo": 539,
+     "blanco": 4,
+     "nulos": 1,
+     "a_candidaturas": 243,
+     "votos": {
+      "000017": 97,
+      "000021": 18,
+      "000022": 91,
+      "000025": 3,
+      "000026": 1,
+      "000038": 12,
+      "000039": 5,
+      "000042": 11,
+      "000046": 2,
+      "000050": 1,
+      "000051": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "003",
+     "mesa": "C",
+     "censo": 591,
+     "blanco": 3,
+     "nulos": 3,
+     "a_candidaturas": 284,
+     "votos": {
+      "000001": 1,
+      "000009": 1,
+      "000010": 1,
+      "000017": 79,
+      "000019": 1,
+      "000021": 22,
+      "000022": 107,
+      "000023": 1,
+      "000025": 13,
+      "000026": 1,
+      "000038": 21,
+      "000039": 7,
+      "000042": 20,
+      "000043": 1,
+      "000046": 7,
+      "000051": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "A",
+     "censo": 658,
+     "blanco": 2,
+     "nulos": 1,
+     "a_candidaturas": 343,
+     "votos": {
+      "000009": 1,
+      "000017": 125,
+      "000019": 6,
+      "000021": 21,
+      "000022": 136,
+      "000025": 7,
+      "000038": 16,
+      "000039": 2,
+      "000042": 24,
+      "000046": 4,
+      "000065": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "004",
+     "mesa": "B",
+     "censo": 733,
+     "blanco": 2,
+     "nulos": 6,
+     "a_candidaturas": 374,
+     "votos": {
+      "000002": 1,
+      "000009": 4,
+      "000017": 128,
+      "000019": 2,
+      "000021": 30,
+      "000022": 147,
+      "000025": 9,
+      "000038": 19,
+      "000039": 3,
+      "000040": 2,
+      "000041": 2,
+      "000042": 20,
+      "000043": 1,
+      "000046": 2,
+      "000050": 1,
+      "000052": 1,
+      "000065": 2
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "A",
+     "censo": 524,
+     "blanco": 7,
+     "nulos": 0,
+     "a_candidaturas": 302,
+     "votos": {
+      "000001": 1,
+      "000002": 1,
+      "000017": 81,
+      "000019": 3,
+      "000021": 32,
+      "000022": 139,
+      "000023": 1,
+      "000025": 8,
+      "000026": 2,
+      "000038": 9,
+      "000039": 3,
+      "000042": 16,
+      "000046": 4,
+      "000050": 1,
+      "000064": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "B",
+     "censo": 667,
+     "blanco": 2,
+     "nulos": 2,
+     "a_candidaturas": 411,
+     "votos": {
+      "000001": 1,
+      "000017": 111,
+      "000019": 4,
+      "000021": 54,
+      "000022": 165,
+      "000025": 12,
+      "000038": 20,
+      "000039": 3,
+      "000042": 32,
+      "000046": 8,
+      "000051": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "005",
+     "mesa": "C",
+     "censo": 671,
+     "blanco": 1,
+     "nulos": 3,
+     "a_candidaturas": 421,
+     "votos": {
+      "000009": 1,
+      "000017": 83,
+      "000019": 5,
+      "000020": 1,
+      "000021": 42,
+      "000022": 195,
+      "000023": 1,
+      "000025": 12,
+      "000026": 2,
+      "000027": 1,
+      "000038": 29,
+      "000039": 3,
+      "000042": 31,
+      "000044": 1,
+      "000046": 8,
+      "000047": 1,
+      "000049": 1,
+      "000051": 3,
+      "000052": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "A",
+     "censo": 672,
+     "blanco": 3,
+     "nulos": 2,
+     "a_candidaturas": 325,
+     "votos": {
+      "000009": 1,
+      "000017": 104,
+      "000019": 1,
+      "000020": 2,
+      "000021": 38,
+      "000022": 114,
+      "000025": 11,
+      "000026": 1,
+      "000027": 1,
+      "000038": 15,
+      "000039": 8,
+      "000040": 1,
+      "000042": 21,
+      "000046": 5,
+      "000052": 1,
+      "000063": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "006",
+     "mesa": "B",
+     "censo": 721,
+     "blanco": 2,
+     "nulos": 6,
+     "a_candidaturas": 362,
+     "votos": {
+      "000001": 1,
+      "000010": 1,
+      "000017": 146,
+      "000019": 2,
+      "000021": 32,
+      "000022": 113,
+      "000023": 1,
+      "000025": 5,
+      "000026": 1,
+      "000029": 1,
+      "000038": 16,
+      "000039": 3,
+      "000042": 32,
+      "000046": 6,
+      "000052": 1,
+      "000063": 1
+     }
+    },
+    {
+     "distrito": "01",
+     "seccion": "007",
+     "mesa": "U",
+     "censo": 775,
+     "blanco": 2,
+     "nulos": 0,
+     "a_candidaturas": 441,
+     "votos": {
+      "000001": 1,
+      "000002": 2,
+      "000009": 1,
+      "000017": 110,
+      "000019": 2,
+      "000021": 30,
+      "000022": 219,
+      "000025": 15,
+      "000026": 1,
+      "000038": 22,
+      "000039": 3,
+      "000042": 30,
+      "000046": 3,
+      "000049": 1,
+      "000065": 1
+     }
+    }
+   ],
+   "avisos": [],
+   "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/07202406_MESA.zip",
+   "sha256": "ed30e4cf11772afb0785f2992f44fa191b8671f933865335b7093ac9ccb6659b"
+  }
+ ]
+}

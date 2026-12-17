@@ -4,3 +4,4 @@ __pycache__/
 node_modules/
 .dev.vars
 instancias/*/fuentes/.nombres-parcial.json
+.cache/

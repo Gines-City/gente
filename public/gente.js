@@ -446,7 +446,155 @@ function calendario(el) {
     + '<li><span class="llave dia c0 fest"></span>Festivo</li>';
 }
 
-const DIBUJA = { mapa, barras, evolucion, pilas, piramide, cien, horas, calendario };
+// ---------- Elections: one election chosen in .votos, drawn as a summary, a map and a bar per section ----------
+const EL = D.elecciones ? Object.fromEntries(D.elecciones.lista.map(e => [e.id, e])) : {};
+const pct = v => num(v, 1) + ' %';
+const MESES_E = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fechaE = f => `${+f.slice(8)} de ${MESES_E[+f.slice(5, 7) - 1]} de ${f.slice(0, 4)}`;
+function claroSobre(hex) {  // white or dark text on a party colour
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.04 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.36 ? '#1d1d1f' : '#fff';
+}
+const reales = e => e.partidos.filter(p => p.k !== 'otras' && p.k !== 'blanco');
+const ganador = (e, n) => reales(e).reduce((a, p) => e.secc[n].v[p.k] > e.secc[n].v[a.k] ? p : a);
+const nombreEl = e => e.t.replace(/^\w+/, m => m.toLowerCase());
+// One horizontal bar split by party: x, y, width, height; labels inside the pieces that have room.
+function tira(e, n, x, y, w, h, conTexto = true) {
+  const x0 = x;
+  let c = '';
+  for (const p of e.partidos) {
+    const v = e.secc[n].p[p.k];
+    if (!v) continue;
+    const ancho = w * v / 100;
+    const t = `${n === G ? D.municipio : titulo(+n)} · ${e.t}: ${p.s} ${pct(v)} (${num(e.secc[n].v[p.k])} votos)` + (p.k === 'otras' ? ` — ${p.n}` : '');
+    c += `<rect x="${x.toFixed(1)}" y="${y}" width="${Math.max(0, ancho - 1).toFixed(1)}" height="${h}" fill="${p.c}"><title>${esc(t)}</title></rect>`;
+    const etq = ancho > 74 ? `${p.s} ${num(v, 0)} %` : ancho > 34 ? `${num(v, 0)}` : '';
+    if (conTexto && etq) c += `<text x="${(x + ancho / 2).toFixed(1)}" y="${y + h / 2 + 4.5}" text-anchor="middle" style="fill:${claroSobre(p.c)};font-size:12.5px;font-weight:650;pointer-events:none">${esc(anchoTexto(etq, 12.5) < ancho - 6 ? etq : num(v, 0))}</text>`;
+    x += ancho;
+  }
+  return `<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" class="tira-borde"/>` + c;
+}
+function cabezaVotos(caja, e) {
+  const g = e.secc[G];
+  const ganan = {};
+  NS.forEach(n => { const p = ganador(e, n); ganan[p.s] = (ganan[p.s] || 0) + 1; });
+  const frase = Object.entries(ganan).sort((a, b) => b[1] - a[1]).map(([s, k], i) => i ? `${s}, en ${k}` : `${s} fue el más votado en ${k === NS.length ? `las ${k}` : `${k} de las ${NS.length}`} secciones`).join('; ');
+  const ley = e.partidos.filter(p => g.p[p.k]).map(p => `<li><span class="llave" style="background:${p.c}"></span><b>${esc(p.s)}</b> ${pct(g.p[p.k])}<small>${num(g.v[p.k])}</small></li>`).join('');
+  let conc = '';
+  if (e.concejales) {
+    const lista = e.partidos.filter(p => e.concejales[p.k]).sort((a, b) => e.concejales[b.k] - e.concejales[a.k]);
+    const bolas = lista.flatMap(p => Array(e.concejales[p.k]).fill(p)).map(p => `<span class="bola" style="background:${p.c}" title="${esc(p.s)}"></span>`).join('');
+    conc = `<div class="concejales"><p><b>${e.escanos} concejales</b> · ${lista.map(p => `${esc(p.s)} ${e.concejales[p.k]}`).join(' · ')}</p><div class="bolas">${bolas}</div></div>`;
+  }
+  const w = Math.min(ancho(caja.querySelector('.v-cabeza')), 1100);
+  caja.querySelector('.v-cabeza').innerHTML = `
+    <h3>${esc(e.t)} <span class="fecha-el">${fechaE(e.fecha)}</span></h3>
+    <p class="v-resumen">Votó el <b>${pct(g.part)}</b> de ${esc(D.municipio)}: ${num(g.votantes)} de ${num(g.censo)} personas en el censo. ${esc(frase)}.</p>
+    ${svgTag(w, 40, `${e.t} en ${D.municipio}`, tira(e, G, 0, 2, w, 36))}
+    <ul class="leyenda v-ley">${ley}</ul>${conc}`;
+}
+function capasVotos(caja, e) {
+  const capas = [['gana', 'Más votado'], ['part', 'Participación'], ...reales(e).filter(p => e.secc[G].p[p.k] >= 5).map(p => [p.k, p.s])];
+  if (!capas.some(c => c[0] === caja.dataset.capa)) caja.dataset.capa = 'gana';
+  caja.querySelector('.v-capas').innerHTML = capas.map(([k, t]) => `<button type="button" data-capa="${k}" aria-pressed="${k === caja.dataset.capa}">${esc(t)}</button>`).join('');
+}
+function votosmapa(el) {
+  const caja = el.closest('.votos'), e = EL[caja.dataset.eleccion], capa = caja.dataset.capa || 'gana';
+  const w = ancho(el), m = 14;
+  const esca = Math.min((w - 2 * m) / (X1 - X0), (Math.min(w, 520) * 0.95 - 2 * m) / (Y1 - Y0));
+  const W = (X1 - X0) * esca + 2 * m, H = (Y1 - Y0) * esca + 2 * m;
+  const P = p => [(p[0] * kx - X0) * esca + m + (w - W) / 2, (Y1 - p[1]) * esca + m];
+  const partido = e.partidos.find(p => p.k === capa);
+  const vals = NS.map(n => capa === 'part' ? e.secc[n].part : partido ? e.secc[n].p[capa] : 0);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const clase = v => Math.min(4, Math.floor((v - lo) / ((hi - lo) || 1) * 5));
+  const tono = [18, 38, 58, 78, 100];
+  let c = '', textos = '';
+  NS.forEach((n, i) => {
+    const s = S.find(x => x.n === n), q = s.geom.map(P), [cx, cy] = centro(q), sec = e.secc[n];
+    let fill, texto, sub, nota, oscuro;
+    if (capa === 'gana') {
+      const p = ganador(e, n);
+      fill = p.c; oscuro = claroSobre(p.c) === '#fff'; sub = `${p.s} ${num(sec.p[p.k], 0)} %`;
+      nota = `${titulo(n)}: ${reales(e).filter(x => sec.v[x.k]).sort((a, b) => sec.v[b.k] - sec.v[a.k]).slice(0, 4).map(x => `${x.s} ${pct(sec.p[x.k])}`).join(', ')}`;
+    } else {
+      const k = clase(vals[i]);
+      fill = capa === 'part' ? `var(--r${k})` : `color-mix(in srgb, ${partido.c} ${tono[k]}%, var(--surface))`;
+      oscuro = k >= 3; sub = pct(vals[i]);
+      nota = `${titulo(n)}: ${capa === 'part' ? `votó el ${pct(sec.part)} (${num(sec.votantes)} de ${num(sec.censo)})` : `${partido.s} ${pct(sec.p[capa])} (${num(sec.v[capa])} votos)`}`;
+    }
+    const on = n === sel ? ' on' : '';
+    c += `<path class="seccion${on}" data-n="${n}" fill="${fill}" d="M${q.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L')}Z"><title>${esc(nota)}</title></path>`;
+    // Labels after every shape, so no neighbour covers them; their colour fixed, as the fill is a party's.
+    const tinta = capa === 'gana' ? claroSobre(ganador(e, n).c) : capa === 'part' ? (oscuro ? 'var(--sobre-r)' : 'var(--ink)')
+      : oscuro ? claroSobre(partido.c) : 'var(--ink)';
+    const estilo = `fill:${tinta}${tinta === 'var(--ink)' ? '' : ';stroke:none'}`;
+    textos += `<text class="num" style="${estilo}" x="${cx.toFixed(0)}" y="${(cy - 7).toFixed(0)}" text-anchor="middle" dominant-baseline="middle">${n}</text>`;
+    if (w >= 360) textos += `<text class="num" style="${estilo};font-size:12px;font-weight:600" x="${cx.toFixed(0)}" y="${(cy + 10).toFixed(0)}" text-anchor="middle" dominant-baseline="middle">${esc(sub)}</text>`;
+  });
+  el.innerHTML = svgTag(w, Math.round(H), `Mapa de ${e.t} en ${D.municipio}`, c + textos);
+  const fig = el.closest('figure');
+  fig.querySelector('.v-mapa-t').textContent = capa === 'gana' ? 'El más votado en cada sección' : capa === 'part' ? 'Participación en cada sección' : `${partido.s} en cada sección`;
+  const ley = fig.querySelector('.v-leyenda');
+  if (capa === 'gana') {
+    const vistos = [...new Set(NS.map(n => ganador(e, n)))];
+    ley.innerHTML = vistos.map(p => `<li><span class="llave" style="background:${p.c}"></span>${esc(p.s)}</li>`).join('');
+  } else {
+    const paso = (hi - lo) / 5;
+    ley.innerHTML = [0, 1, 2, 3, 4].map(i => `<li><span class="llave" style="background:${capa === 'part' ? `var(--r${i})` : `color-mix(in srgb, ${partido.c} ${tono[i]}%, var(--surface))`}"></span>${pct(lo + paso * i)} – ${pct(i === 4 ? hi : lo + paso * (i + 1))}</li>`).join('');
+  }
+}
+function votosbarras(el) {
+  const e = EL[el.closest('.votos').dataset.eleccion];
+  const w = ancho(el), E = etiquetas(w), izq = anchoEtq(w), der = 62, fila = 34, arriba = 4;
+  const filas = [...NS, G];
+  let c = '';
+  filas.forEach((n, i) => {
+    const y = arriba + i * fila + (n === G ? 10 : 0), on = n === sel ? ' on' : '';
+    c += `<g data-n="${n === G ? '' : n}"><text class="etq${on}" x="0" y="${y + fila / 2 + 1}" style="${n === G ? 'font-weight:700' : ''}">${esc(n === G ? D.municipio : E[n])}</text>`;
+    c += tira(e, n, izq, y + 4, w - izq - der, fila - 10, w >= 520);
+    c += `<text class="valor" x="${w}" y="${y + fila / 2 + 1}" text-anchor="end">${pct(e.secc[n].part)}</text></g>`;
+  });
+  if (filas.length) c += `<line class="rejilla" x1="0" x2="${w}" y1="${arriba + NS.length * fila + 5}" y2="${arriba + NS.length * fila + 5}"/>`;
+  el.innerHTML = svgTag(w, arriba + filas.length * fila + 14, `${e.t}: reparto del voto en cada sección`, c);
+}
+function votoshistoria(el) {
+  const L = D.elecciones.lista;
+  const w = ancho(el), izq = Math.min(170, Math.max(118, w * 0.2)), der = 62, fila = 38;
+  let c = `<text x="${w}" y="12" text-anchor="end" class="eje-t">Participación</text>`;
+  L.forEach((e, i) => {
+    const y = 20 + i * fila;
+    c += `<text class="etq" x="0" y="${y + fila / 2}">${esc(e.t)}</text>`;
+    c += tira(e, G, izq, y + 5, w - izq - der, fila - 12, w >= 520);
+    c += `<text class="valor" x="${w}" y="${y + fila / 2}" text-anchor="end">${pct(e.secc[G].part)}</text>`;
+  });
+  el.innerHTML = svgTag(w, 24 + L.length * fila, `${D.municipio} en ${L.length} elecciones`, c);
+}
+function votosElegir(caja) {
+  const e = EL[caja.dataset.eleccion];
+  cabezaVotos(caja, e);
+  capasVotos(caja, e);
+  caja.querySelectorAll('.lienzo').forEach(el => DIBUJA[el.dataset.grafico](el));
+}
+document.querySelectorAll('.votos').forEach(caja => {
+  caja.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-eleccion], button[data-capa]');
+    if (!b) return;
+    if (b.dataset.eleccion) {
+      caja.dataset.eleccion = b.dataset.eleccion;
+      caja.querySelectorAll('[data-eleccion] button, button[data-eleccion]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      votosElegir(caja);
+    } else {
+      caja.dataset.capa = b.dataset.capa;
+      caja.querySelectorAll('button[data-capa]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      votosmapa(caja.querySelector('[data-grafico="votosmapa"]'));
+    }
+  });
+  cabezaVotos(caja, EL[caja.dataset.eleccion]);
+  capasVotos(caja, EL[caja.dataset.eleccion]);
+});
+
+const DIBUJA = { mapa, barras, evolucion, pilas, piramide, cien, horas, calendario, votosmapa, votosbarras, votoshistoria };
 const lienzos = [...document.querySelectorAll('.lienzo[data-grafico]')];
 function dibujarTodo() {
   for (const el of lienzos) {

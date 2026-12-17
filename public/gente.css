@@ -36,6 +36,9 @@
   :root:not([data-theme="light"]) [data-tema="movilidad"] { --r0: #0e2e2a; --r1: #164b45; --r2: #1f7569; --r3: #4fc9b8; --r4: #a0e6dc; --accent: #5fd3c2; --accent-strong: #a0e6dc; --accent-soft: #0e2b28; }
   :root:not([data-theme="light"]) [data-tema="nombres"] { --r0: #3a1419; --r1: #64212b; --r2: #963244; --r3: #ee7e91; --r4: #f8bcc6; --accent: #f28d9f; --accent-strong: #f8bcc6; --accent-soft: #36131a; }
 }
+[data-tema="elecciones"] { --r0: #e8ebf1; --r1: #c5ccd9; --r2: #909bb1; --r3: #5d6a85; --r4: #343e56; --accent: #4b5875; --accent-strong: #343e56; --accent-soft: #eceff4; }
+:root[data-theme="dark"] [data-tema="elecciones"] { --r0: #1e2433; --r1: #313a52; --r2: #4f5b7a; --r3: #8f9bb8; --r4: #c9d0e0; --accent: #a3aec8; --accent-strong: #c9d0e0; --accent-soft: #1f2535; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) [data-tema="elecciones"] { --r0: #1e2433; --r1: #313a52; --r2: #4f5b7a; --r3: #8f9bb8; --r4: #c9d0e0; --accent: #a3aec8; --accent-strong: #c9d0e0; --accent-soft: #1f2535; } }
 a.tema[data-tema] { border-top: 4px solid var(--r3); }
 a.tema[data-tema] .tema-t .v2-icon { color: var(--r3); }
 * { min-width: 0; }
@@ -224,3 +227,24 @@ ol.ranking li.r-otros .r-t { font-weight: 400; color: var(--muted); }
 .leyenda .llave.dia { width: 12px; height: 12px; border-radius: 2px; }
 ol.ranking.raros li { grid-template-columns: 1fr auto; }
 ol.ranking.raros .r-t small { display: block; font-weight: 400; color: var(--muted); }
+
+/* Elections */
+.votos { padding: 18px 22px 22px; }
+.elegir-el { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 14px; }
+.grupo-el > span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 4px; }
+.v-cabeza h3 { margin: 6px 0 2px; font: 750 22px var(--font-display); }
+.v-cabeza .fecha-el { font: 500 15px var(--font-body); color: var(--muted); margin-left: 6px; }
+.v-resumen { margin: 0 0 10px; color: var(--muted); max-width: 80ch; }
+.v-resumen b { color: var(--ink); }
+.v-ley li b { font-weight: 700; }
+.v-ley li small { color: var(--muted); margin-left: 4px; }
+.concejales { margin-top: 10px; }
+.concejales p { margin: 0 0 6px; color: var(--muted); }
+.concejales p b { color: var(--ink); }
+.bolas { display: flex; flex-wrap: wrap; gap: 5px; }
+.bola { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+.v-tarjetas { margin-top: 18px; }
+.v-tarjetas > figure { margin: 0; }
+.v-capas { margin: 6px 0 4px; }
+.lienzo .tira-borde { stroke: var(--line); }
+.lienzo .eje-t { fill: var(--muted); font-size: 12px; }

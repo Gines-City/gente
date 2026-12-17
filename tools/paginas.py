@@ -32,6 +32,7 @@ ICONOS = {
     "cerrar": "M6 6l12 12M18 6 6 18",
     "nombres": "M3.5 6.5h11l6 5.5-6 5.5h-11zM7.5 12h4",
     "movilidad": "M4 7h13l-3-3M20 17H7l3 3",
+    "elecciones": "M4 11h16v9H4zM8 11l4-7 5 3-2.3 4M9 15.5h6",
     "casas": "M3.5 11 12 4l8.5 7M6 9v11h12V9M10 20v-5h4v5",
 }
 
@@ -45,7 +46,8 @@ TEMAS = [  # (key, path, menu label)
 MOVILIDAD_TEMA = ("movilidad", "/movilidad", "Idas y venidas")  # only with the ministry's mobility data
 CASAS_TEMA = ("casas", "/casas", "Casas y calles")  # only where the instance has a Callejero
 NOMBRES_TEMA = ("nombres", "/nombres", "Nombres y apellidos")  # only where the town has them (Andalucía, IECA)
-COLORES = {"renta", "trabajo", "estudios", "edad", "origen", "casas", "movilidad", "nombres"}  # [data-tema] in gente.css
+COLORES = {"renta", "trabajo", "estudios", "edad", "origen", "casas", "movilidad", "nombres", "elecciones"}
+ELECCIONES_TEMA = ("elecciones", "/elecciones", "Elecciones")  # only with the Ministerio del Interior's results  # [data-tema] in gente.css
 
 BOTON_TEMA = ('<button class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>'
               '<svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>')
@@ -202,7 +204,8 @@ def pestanas(ruta):
 
 PIE = """<footer class="pie">
   <p>Proyecto vecinal e independiente de <a href="https://gines.city">gines.city</a>: no es una web del Ayuntamiento de Gines.</p>
-  <p>Datos: Instituto Nacional de Estadística (INE), solo totales por sección. Calles: <a href="https://callejero.gines.city">Callejero de Gines</a>, con datos de © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
+  <p>Datos públicos, solo totales: Instituto Nacional de Estadística (INE), Ministerio del Interior, Ministerio de Transportes e
+  Instituto de Estadística y Cartografía de Andalucía (IECA). Calles: <a href="https://callejero.gines.city">Callejero de Gines</a>, con datos de © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
   <a href="/fuentes">Fuentes y método</a> · <a href="/datos.json">datos.json</a> (CC BY 4.0) · <a href="https://github.com/Gines-City/gente">código</a> (AGPL).</p>
 </footer>"""
 
@@ -403,6 +406,11 @@ def inicio(D):
     temas.append(("estudios", "/estudios", "Estudios", D.rango_corto("superior"), "con estudios superiores, según la sección"))
     temas.append(("edad", "/edad", "Edad y hogares", D.rango_corto("edad_media"), "de edad media, según la sección"))
     temas.append(("origen", "/origen", "Origen", D.f("nacidos_aqui", G), f"de los vecinos nació en {D.M}"))
+    if D.d.get("elecciones"):
+        L = D.d["elecciones"]["lista"]
+        ug = [e for e in L if e["tipo"] == "generales"][-1]
+        temas.append(("elecciones", "/elecciones", "Elecciones", f"{decimal(ug['secc']['gines']['part'], 1)} %",
+                      f"votó en las {ug['t'].lower()}. Qué votó cada sección, en diez elecciones"))
     if D.d.get("movilidad"):
         T = D.d["movilidad"]["totales"]["laborable"]
         temas.append(("movilidad", "/movilidad", "Idas y venidas", miles(T["salen"]), f"viajes salen de {D.M} cada día laborable. ¿Adónde?"))
@@ -765,7 +773,7 @@ def seccion(D, n):
     <thead><tr><th scope="col">Cifra</th><th scope="col" class="n">Sección {n}</th><th scope="col" class="n">{escape(D.M)}</th><th scope="col">Diferencia</th></tr></thead>
     <tbody>{"".join(filas)}</tbody>
   </table></div>
-</section>{fuentes_casas(D)}{fuentes_movilidad(D)}{fuentes_nombres(D)}
+</section>{fuentes_casas(D)}{fuentes_movilidad(D)}{fuentes_elecciones(D)}{fuentes_nombres(D)}
 <section>
   <h2>Cómo es por dentro</h2>
   <div class="tarjetas">{graficos}</div>
@@ -1023,6 +1031,75 @@ def movilidad(D):
 {met}"""
 
 
+def elecciones(D):
+    E = D.d["elecciones"]
+    L, M = E["lista"], D.M
+    ug = [e for e in L if e["tipo"] == "generales"][-1]
+    um = [e for e in L if e["tipo"] == "municipales"][-1]
+    G = ug["secc"]["gines"]
+    nombre = lambda e: e["t"].replace("Generales", "generales").replace("Municipales", "municipales").replace("Europeas", "europeas")  # noqa: E731
+    h1 = f"En las {nombre(ug)} votó el {decimal(G['part'], 1)} % de {M}"
+    lead = (f"Lo que votó {escape(M)} en las elecciones generales, municipales y europeas desde 2015, sección a sección: los resultados "
+            f"oficiales de cada mesa electoral, del Ministerio del Interior, sumados por sección censal.")
+    parts = [ug["secc"][str(n)]["part"] for n in D.ns]
+    primero = next(p for p in ug["partidos"] if p["k"] not in ("otras", "blanco"))
+    cif = [(f"{decimal(min(parts), 0)}–{decimal(max(parts), 0)} %", f"votó en las {nombre(ug)}, según la sección"),
+           (f"{decimal(G['p'][primero['k']], 1)} %", f"de los votos válidos fueron a {primero['s']} en las {nombre(ug)}, el más votado")]
+    if um.get("concejales"):
+        k, n = max(um["concejales"].items(), key=lambda x: x[1])
+        sig = next((p["s"] for p in um["partidos"] if p["k"] == k), k)
+        cif.append((f"{n} de {um['escanos']}", f"concejales de {sig} en las {nombre(um)}"))
+    baja = min(L, key=lambda e: e["secc"]["gines"]["part"])
+    cif.append((f"{decimal(baja['secc']['gines']['part'], 1)} %", f"votó en las {nombre(baja)}, la participación más baja de estas {len(L)}"))
+    grupos = {}
+    for e in L:
+        grupos.setdefault(e["tipo"], []).append(e)
+    botones = "".join(
+        f'<div class="grupo-el"><span>{t.capitalize()}</span><div class="cambiar" role="group" aria-label="Elecciones {t}">'
+        + "".join(f'<button type="button" data-eleccion="{e["id"]}" aria-pressed="{"true" if e is ug else "false"}">{escape(e["t"].split(" ", 1)[1])}</button>' for e in es)
+        + "</div></div>" for t, es in grupos.items())
+    avisos = [f"{e['t']}: {a}" for e in L for a in e["avisos"]]
+    nota = f'Ministerio del Interior, resultados por mesa · <a href="{escape(E["pagina"])}">infoelectoral</a>'
+    met = metodo([
+        "<strong>Fuente.</strong> Los resultados oficiales de cada mesa electoral que publica el Ministerio del Interior (infoelectoral). Cada mesa "
+        "pertenece a una sección censal: sumando las mesas de una sección salen sus resultados.",
+        "<strong>Porcentajes.</strong> Sobre los votos válidos, que incluyen el voto en blanco, como en los resultados oficiales. La participación es "
+        "votantes entre censo. Las candidaturas con menos del 1 % en todo el pueblo van juntas en «Otras» (sus nombres están al pasar por encima).",
+        "<strong>Quién no está.</strong> El voto de los residentes en el extranjero (CERA) no pertenece a ninguna mesa, y en las generales y europeas "
+        "se cuenta aparte, como en los totales municipales del propio ministerio. Las elecciones autonómicas no están en infoelectoral.",
+        "<strong>Secciones.</strong> Gines tiene las mismas siete secciones en todas estas elecciones. Desde 2019 sus límites son exactamente los del "
+        "mapa; en 2015 y 2016 eran casi iguales (ninguna cambia más de un 3 % de superficie).",
+        "<strong>Concejales.</strong> En las municipales, los que dio el reparto oficial en el pueblo entero; no se reparten por sección.",
+        ("<strong>Erratas de la fuente.</strong> En las generales de 2015 los votos de las candidaturas suman, en casi todas las mesas, uno o dos más "
+         "que el total de «votos a candidaturas» que da la misma mesa; los totales del municipio del ministerio usan los de las candidaturas, "
+         "y aquí también.") if avisos else "",
+        "<strong>Sin opiniones.</strong> La página dice qué se votó y dónde; no explica por qué ni pone etiquetas a los barrios.",
+    ])
+    return cabecera('<a href="/#temas">Temas</a> · Elecciones', h1, lead) + cifras(cif) + f"""
+<section id="votos">
+  <h2>Una elección, sección a sección</h2>
+  <p class="intro">Elige una elección: qué votó {escape(M)} entero y cada una de sus secciones.</p>
+  <div class="caja votos" data-eleccion="{ug["id"]}">
+    <div class="elegir-el">{botones}</div>
+    <div class="v-cabeza"></div>
+    <div class="tarjetas v-tarjetas">
+      <figure class="tarjeta"><h3 class="v-mapa-t">El más votado en cada sección</h3>
+        <div class="cambiar v-capas" role="group" aria-label="Qué mostrar en el mapa"></div>
+        <div class="lienzo" data-grafico="votosmapa"></div><ul class="leyenda v-leyenda"></ul></figure>
+      <figure class="tarjeta"><h3>Cada sección</h3><p class="nota">Reparto de los votos válidos; a la derecha, la participación. {nota}</p>
+        <div class="lienzo" data-grafico="votosbarras"></div></figure>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>Elección a elección</h2>
+  <p class="intro">{escape(M)} entero en las {len(L)} elecciones, de la más antigua a la más reciente. Pasa por encima de cada tramo para ver la cifra.</p>
+  <figure class="caja tarjeta ancha"><h3>Reparto de los votos válidos y participación</h3><p class="nota">{nota}</p>
+    <div class="lienzo" data-grafico="votoshistoria"></div></figure>
+</section>
+{met}"""
+
+
 def casas(D):
     k = "casas_pct"
     a, b = D.extremos(k)
@@ -1186,6 +1263,24 @@ def nombres(D):
 {met}"""
 
 
+def fuentes_elecciones(D):
+    E = D.d.get("elecciones")
+    if not E:
+        return ""
+    filas = "".join(f'<li>{escape(e["t"])} ({escape(e["fecha"])}): <a href="{escape(e["url"])}">{escape(e["url"].rsplit("/", 1)[1])}</a>, '
+                    f'SHA-256 <code>{escape(e["sha256"][:16])}…</code>, {e["mesas"]} mesas</li>' for e in E["lista"])
+    return f"""
+<section>
+  <h2>Elecciones</h2>
+  <div class="caja texto">
+    <p><a href="{escape(E["pagina"])}">Área de descargas de infoelectoral</a>, Ministerio del Interior: un fichero por elección con los resultados de
+    todas las mesas de España. Se guardan solo las mesas de {escape(D.M)} (<code>elecciones.json</code>). El sitio solo deja descargar desde un
+    navegador: <code>tools/infoelectoral.mjs</code> lo hace con Chrome.</p>
+    <ul>{filas}</ul>
+  </div>
+</section>"""
+
+
 def fuentes_movilidad(D):
     V = D.d.get("movilidad")
     if not V:
@@ -1268,7 +1363,7 @@ def fuentes(D):
     <thead><tr><th>Tabla</th><th>Año usado<br><span class="difer">años con estas secciones</span></th><th>Descargada</th><th>SHA-256</th></tr></thead>
     <tbody>{"".join(filas)}</tbody>
   </table></div>
-</section>{fuentes_casas(D)}{fuentes_movilidad(D)}{fuentes_nombres(D)}
+</section>{fuentes_casas(D)}{fuentes_movilidad(D)}{fuentes_elecciones(D)}{fuentes_nombres(D)}
 <section>
   <h2>Cómo se hace</h2>
   <div class="caja texto">
@@ -1309,6 +1404,8 @@ def escribir(publico, datos, version):
         TEMAS = TEMAS + [CASAS_TEMA]
     if datos.get("movilidad") and MOVILIDAD_TEMA not in TEMAS:
         TEMAS = TEMAS + [MOVILIDAD_TEMA]
+    if datos.get("elecciones") and ELECCIONES_TEMA not in TEMAS:
+        TEMAS = TEMAS + [ELECCIONES_TEMA]
     if datos.get("nombres") and NOMBRES_TEMA not in TEMAS:
         TEMAS = TEMAS + [NOMBRES_TEMA]
     SECCIONES = D.ns
@@ -1325,6 +1422,8 @@ def escribir(publico, datos, version):
           if "casas_pct" in datos["ind"] else []),
         *([("/movilidad", "movilidad.html", "Idas y venidas", f"Cuántos viajes salen y entran en {M} cada día, a qué hora, adónde va la gente a trabajar o estudiar y de dónde viene, con los datos de móviles del Ministerio de Transportes.", movilidad(D), None)]
           if datos.get("movilidad") else []),
+        *([("/elecciones", "elecciones.html", "Elecciones", f"Lo que votó {M} en las elecciones generales, municipales y europeas desde 2015, sección a sección, con los resultados oficiales de cada mesa.", elecciones(D), None)]
+          if datos.get("elecciones") else []),
         *([("/nombres", "nombres.html", "Nombres y apellidos", f"Los nombres y apellidos más comunes de {M}, los apellidos propios del pueblo y los nombres de los recién nacidos.", nombres(D), None)]
           if datos.get("nombres") else []),
         ("/fuentes", "fuentes.html", "Fuentes y método", "Las tablas del INE que usa Gente de Gines, sus años y cómo se calcula cada cifra.", fuentes(D), None),

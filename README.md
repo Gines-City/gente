@@ -16,6 +16,8 @@ Todo sale de tablas públicas del INE, solo totales por sección: nunca datos de
     .venv/bin/python -I tools/secciones.py gines   # límites de las secciones, en instancias/gines/secciones.geojson
     python3 -I tools/barrios.py gines          # barrios de OpenStreetMap en cada sección, en instancias/gines/barrios.json
     python3 -I tools/movilidad.py gines        # viajes que salen y entran (Ministerio de Transportes, big data)
+    node tools/infoelectoral.mjs .cache/infoelectoral 02202307 …   # ficheros del Ministerio del Interior, con Chrome
+    python3 -I tools/elecciones.py gines       # resultados por mesa, sumados por sección
     python3 -I tools/nombres.py gines          # nombres y apellidos (IECA, solo Andalucía) y nombres por década (INE)
     python3 -I tools/construir.py gines        # public/datos.json y todas las páginas
 

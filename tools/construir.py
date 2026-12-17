@@ -434,6 +434,88 @@ def movilidad_anual_de(carpeta):
             "descargado": max(t["descargado"] for _, t in dias)}
 
 
+# Parties: the colour each one uses (so the charts read at a glance) and a tidy short name. The rest are grey.
+COLOR_PARTIDO = [  # (start of the official acronym, upper case; colour)
+    ("PSOE", "#d81e2a"), ("PP", "#1f78c8"), ("P.P.", "#1f78c8"), ("VOX", "#5aaa1e"), ("CS", "#f07c1a"), ("C'S", "#f07c1a"),
+    ("C´S", "#f07c1a"), ("PODEMOS", "#6d2f86"), ("UP", "#6d2f86"), ("ADELANTE", "#6d2f86"), ("SUMAR", "#e0457b"),
+    ("CON ANDALUC", "#e0457b"), ("MÁS PAÍS", "#0fa38a"), ("IULV", "#a3233c"), ("IU", "#a3233c"), ("IMAGINES", "#0f8f8a"),
+    ("PA", "#2e7d4f"), ("PACMA", "#b49a2c"), ("AGRUPACIÓN DE ELECTORES \"SE ACABÓ", "#6b5544"), ("UPYD", "#d13b8f"),
+]
+SIGLAS = {"P.P.": "PP", "C´s": "Cs", "C's": "Cs", "CS": "Cs", "AGRUPACIÓN DE ELECTORES \"SE ACABÓ LA FIESTA\"": "Se Acabó La Fiesta",
+          "PODEMOS-IU-": "Podemos-IU", "PODEMOS-IU": "Podemos-IU", "PODEMOS-IU LV CA": "Podemos-IU", "IULV-CA, UP": "IULV-CA",
+          "MÁS PAÍS-AN": "Más País", "SUMAR ANDALUCÍA": "Sumar", "CON ANDALUCÍA": "Con Andalucía", "ADELANTE": "Adelante",
+          "IMAGINES": "Imagines", "PODEMOS": "Podemos", "SUMAR": "Sumar"}
+NOMBRE_ELECCION = {"generales": "Generales", "municipales": "Municipales", "europeas": "Europeas"}
+MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def color_partido(siglas):
+    t = siglas.upper()
+    for ini, c in sorted(COLOR_PARTIDO, key=lambda x: -len(x[0])):  # the longest match first: PACMA before PA
+        if t == ini or t.startswith(ini + "-") or t.startswith(ini + " ") or (len(ini) > 3 and t.startswith(ini)):
+            return c
+    return None
+
+
+def elecciones_de(carpeta, numeros):
+    """Results by section (fuentes/elecciones.json, from tools/elecciones.py): the mesas of each section added up."""
+    fichero = carpeta / "fuentes" / "elecciones.json"
+    if not fichero.exists():
+        return None
+    E = json.loads(fichero.read_text())
+    mismos_anos = {}
+    for e in E["elecciones"]:
+        mismos_anos.setdefault((e["tipo"], e["fecha"][:4]), []).append(e)
+    lista = []
+    for e in E["elecciones"]:
+        ano, mes = e["fecha"][:4], int(e["fecha"][5:7])
+        t = f"{NOMBRE_ELECCION[e['tipo']]} {ano}"
+        if len(mismos_anos[(e["tipo"], ano)]) > 1:  # two generales in 2019
+            t = f"{NOMBRE_ELECCION[e['tipo']]} {MESES_ES[mes - 1][:3]}. {ano}"
+        por = {}
+        for me in e["mesas"]:
+            n = str(int(me["seccion"]))
+            if int(n) not in numeros:
+                sys.exit(f"{e['codigo']}: la sección {me['seccion']} no está en el mapa")
+            for clave in (n, "gines"):
+                x = por.setdefault(clave, {"censo": 0, "blanco": 0, "nulos": 0, "v": {}})
+                x["censo"] += me["censo"]
+                x["blanco"] += me["blanco"]
+                x["nulos"] += me["nulos"]
+                for k, v in me["votos"].items():
+                    x["v"][k] = x["v"].get(k, 0) + v
+        for x in por.values():
+            cand = sum(x["v"].values())
+            x["validos"] = cand + x["blanco"]
+            x["votantes"] = x["validos"] + x["nulos"]
+            x["part"] = round(100 * x["votantes"] / x["censo"], 1)
+        G = por["gines"]
+        orden = sorted(G["v"], key=lambda k: -G["v"][k])
+        conc = e.get("concejales", {})
+        grandes = [k for k in orden if 100 * G["v"][k] / G["validos"] >= 1 or k in conc]
+        pequenos = [k for k in orden if k not in grandes]
+        partidos = []
+        for k in grandes:
+            c = e["candidaturas"][k]
+            sig = SIGLAS.get(c["siglas"], c["siglas"])
+            partidos.append({"k": k, "s": sig, "n": c["nombre"], "c": color_partido(c["siglas"]) or "#8b95a8"})
+        if pequenos:
+            partidos.append({"k": "otras", "s": "Otras", "n": ", ".join(SIGLAS.get(e["candidaturas"][k]["siglas"], e["candidaturas"][k]["siglas"]) for k in pequenos),
+                             "c": "#aab1bd"})
+        partidos.append({"k": "blanco", "s": "En blanco", "n": "Votos en blanco", "c": "#d9dde3"})
+        secc = {}
+        for clave, x in por.items():
+            v = {pa["k"]: x["v"].get(pa["k"], 0) for pa in partidos if pa["k"] not in ("otras", "blanco")}
+            v["otras"] = sum(x["v"].get(k, 0) for k in pequenos)
+            v["blanco"] = x["blanco"]
+            secc[clave] = {"censo": x["censo"], "votantes": x["votantes"], "part": x["part"], "nulos": x["nulos"], "validos": x["validos"],
+                           "v": v, "p": {k: round(100 * n / x["validos"], 1) for k, n in v.items()}}
+        lista.append({"id": e["codigo"], "tipo": e["tipo"], "t": t, "fecha": e["fecha"], "partidos": partidos, "secc": secc,
+                      "mesas": len(e["mesas"]), "url": e["url"], "sha256": e["sha256"], "avisos": e.get("avisos", []),
+                      **({"escanos": e["escanos"], "concejales": conc} if e["tipo"] == "municipales" else {})})
+    return {"fuente": E["fuente"], "pagina": E["pagina"], "lista": lista}
+
+
 def nombres_de(carpeta, pir):
     """Names and surnames (fuentes/nombres.json, from tools/nombres.py), or None if the town has none."""
     fichero = carpeta / "fuentes" / "nombres.json"
@@ -706,6 +788,7 @@ def main():
         "municipio": instancia["nombre"], "web": instancia.get("web", ""), "seccionado": geo.get("fuente", ""),
         "secciones": secciones, "ind": ind, "comp": comp, "pir": pir, "cambio_secciones": cambio,
         "nombres": nombres_de(carpeta, pir),
+        "elecciones": elecciones_de(carpeta, {s_["n"] for s_ in secciones}),
         "movilidad": movilidad_de(carpeta, instancia["nombre"]),
         "movilidad_anual": movilidad_anual_de(carpeta),
         "fuentes": [{**m, **tablas_usadas.get(m["tabla"], {})} for m in fuentes_lista],

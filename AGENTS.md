@@ -16,6 +16,9 @@ sections 500 m apart is often the surprise.
 - **Every figure cites its table.** Link the INE table (`https://www.ine.es/jaxiT3/Tabla.htm?t=<id>`)
   and give the year. The Atlas de renta and the annual census have different latest years: say which.
 - **Describe, don't rank people.** Sections are places, not their residents. No "best/worst" language.
+- **Elections: results, not opinions.** Every candidatura as published (under 1 % grouped as "Otras",
+  named on hover), the parties' usual colours, no grouping into blocs, no left/right labels for
+  sections, no explanation of why a place voted as it did.
 - **Reusable.** All sources are national. Everything specific to one town lives in
   `instancias/<slug>/`; the tools take the slug. Another town only needs its INE code.
 
@@ -43,6 +46,14 @@ sections 500 m apart is often the surprise.
   newest August, and keeps only the rows that touch the town (`fuentes/movilidad/<date>.csv.gz`, SHA-256
   of the whole file in `movilidad.json`). Estimates: totals rounded to hundreds, the rest to tens.
   `/movilidad` only exists where `fuentes/movilidad.json` does.
+- Elections: Ministerio del Interior, infoelectoral, results by polling station (mesa) for generales,
+  municipales and europeas since 2015 (autonómicas are not there; the Junta does not publish them by
+  mesa). One ZIP per election, fixed-width files described in its FICHEROS.doc. The site answers 403
+  to scripts (a Cloudflare check): `tools/infoelectoral.mjs` fetches the ZIPs with Chrome into
+  `.cache/infoelectoral/` (gitignored), and `tools/elecciones.py` keeps the town's mesas in
+  `fuentes/elecciones.json`. Mesas add up to sections; the 2015 generales file has party votes a vote
+  or two above its own mesa totals: the party votes are used, as in the ministry's municipal totals.
+  Not in the monthly run: after an election, run both by hand and add its code to `ELECCIONES`.
 - Newborns' names: IECA, Estadística de nombres de los recién nacidos andaluces. The province's top 100
   per year; for the town only its top name, and only when 5 or more babies got it (Gines: 5 of 16 years).
 - Names and surnames (only Andalusian towns): IECA, Estadística de nombres y apellidos de los andaluces

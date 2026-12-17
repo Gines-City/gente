@@ -20,6 +20,9 @@
   method, the last with every day published; `tools/movilidad_anual.py`) as a calendar against the usual
   day of its weekday, weekdays month by month, the quietest and the busiest days. Monthly refresh
   (`tools/actualizar.py`, `.github/workflows/mensual.yml`) and one colour per topic.
+- `/elecciones` (2026-12-18): generales, municipales and europeas since 2015 by section (Ministerio del
+  Interior, by mesa): the town's result and councillors, a map (most voted, turnout, each party),
+  a bar per section, and the ten elections side by side.
 - `/nombres` (2026-12-17): the commonest names and surnames of Gines (IECA), the town's own surnames
   against the province, names by decade of birth (INE). Its "Si eres de Gines…" game was removed
   on 2026-12-18 (not fun: the answer was nearly always the same).

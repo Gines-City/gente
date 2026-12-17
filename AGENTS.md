@@ -72,3 +72,10 @@ remembers it (localStorage) to mark it on every chart.
 Same as the sister projects: Cloudflare Worker on `gentede.gines.city` (static assets, 404 page),
 Python tools for the data (`tools/`), push to `main` deploys through Workers Builds. Generated
 files in `public/` are committed: rebuild after changing the tools, the CSS or the JS.
+
+`tools/actualizar.py` runs every download tool and `construir.py`, and reports what changed (a
+download whose content is the same keeps its old manifest, so a new date alone changes nothing).
+`.github/workflows/mensual.yml` runs it on the 3rd of each month and commits to `main` if anything
+changed. It never redraws the census sections: when the INE publishes a newer section map the report
+says so, and `secciones.py`, the section names and the data have to be moved to it by hand. The 2026
+map splits Gines' section 2 in two (new 008); the figures still come on the 2025 sections.

@@ -19,6 +19,10 @@ Todo sale de tablas públicas del INE, solo totales por sección: nunca datos de
     python3 -I tools/nombres.py gines          # nombres y apellidos (IECA, solo Andalucía) y nombres por década (INE)
     python3 -I tools/construir.py gines        # public/datos.json y todas las páginas
 
+o todo de una vez, diciendo qué ha cambiado (lo hace solo el día 3 de cada mes, en `.github/workflows/mensual.yml`):
+
+    .venv/bin/python -I tools/actualizar.py gines
+
 `descargar.py` busca la primera vez qué tabla del INE es la de la provincia y guarda sus números en
 `instancia.json`. De cada tabla provincial se queda solo con las filas del municipio, y apunta en
 `fuentes/fuentes.json` la dirección, la fecha y el SHA-256 de la descarga completa, para que cualquiera

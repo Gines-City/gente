@@ -37,7 +37,9 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         zipf.extractall(tmp)
         shp = next(Path(tmp).rglob("SECC_CE_*.shp"))
-        lector = shapefile.Reader(str(shp), encoding="cp1252")
+        cpg = shp.with_suffix(".cpg")  # cp1252 up to 2025, UTF-8 from 2026: the .cpg says which
+        codif = cpg.read_text().strip().lower().replace("utf_8", "utf-8") if cpg.exists() else "cp1252"
+        lector = shapefile.Reader(str(shp), encoding=codif)
         utm = Transformer.from_crs(25830, 4326, always_xy=True)
 
         def anillo(puntos):

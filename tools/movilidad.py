@@ -7,7 +7,7 @@ traveller does at each end (home, work or study, other places) and their age ban
 municipality of a few thousand people or more is a zone of its own (Gines is "41047"); smaller ones are grouped.
 
 Only days of the current method are used (1 July 2025 on: the ministry warns of a break in the series there). From
-the newest week it publishes in full, Tuesday to Thursday make the working day (the usual choice in mobility
+the newest ordinary week it publishes in full (not July, August, December, Holy Week or a week with a holiday), Tuesday to Thursday make the working day (the usual choice in mobility
 studies: no Monday or Friday effects, no holiday bridges), and its Saturday and Sunday are kept apart. The working
 days of the newest August, if any, give the summer. Each daily file (about 100 MB) is read as it downloads and only
 the rows that start or end in the town are kept, in instancias/<slug>/fuentes/movilidad/<date>.csv.gz, with the
@@ -73,12 +73,33 @@ def dias_publicados():
     return dias
 
 
+def pascua(ano):
+    """Easter Sunday (anonymous Gregorian algorithm): Holy Week is not an ordinary week."""
+    a, b, c = ano % 19, ano // 100, ano % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes = (h + l - 7 * m + 114) // 31
+    return date(ano, mes, (h + l - 7 * m + 114) % 31 + 1)
+
+
+def corriente(lunes):
+    """An ordinary week: not in July, August or December, no national holiday in it, not Holy Week."""
+    semana = [lunes + timedelta(i) for i in range(7)]
+    p = pascua(lunes.year)
+    return (all(d.month not in (7, 8, 12) for d in semana) and not any((d.month, d.day) in FESTIVOS for d in semana)
+            and not any(p - timedelta(7) <= d <= p + timedelta(1) for d in semana))
+
+
 def elegir(dias):
-    """The newest full week (Monday to Sunday), and the working days of the newest August."""
+    """The newest ordinary full week (Monday to Sunday), and the working days of the newest August."""
     lunes = sorted(d for d in dias if d.weekday() == 0 and all(d + timedelta(i) in dias for i in range(7)))
     if not lunes:
         sys.exit("El ministerio no tiene ninguna semana completa con el método actual")
-    l = lunes[-1]
+    l = ([x for x in lunes if corriente(x)] or lunes)[-1]
     laborables = [l + timedelta(i) for i in (1, 2, 3) if (l + timedelta(i)).month * 100 + (l + timedelta(i)).day not in
                   {m * 100 + d for m, d in FESTIVOS}]
     agostos = [d for d in dias if d.month == 8]

@@ -116,7 +116,8 @@ def lista(t, cabecera, hasta):
     """[(name, per mil)] from the text of a ranking: 'N° de orden <cabecera> ‰ 1 MARIA CARMEN 35,14 2 …'."""
     trozo = t.split(cabecera, 1)[1].split("‰", 1)[1]
     trozo = re.split(hasta, trozo, maxsplit=1)[0]
-    return [(n.strip(), numero(v)) for _, n, v in re.findall(r"(\d+) ([A-ZÑÇÜ' .\-]+?) (\d+,\d+)", trozo)]
+    filas = [(n.strip(), numero(v)) for _, n, v in re.findall(r"(\d+) ([A-ZÑÇÜ' .\-]+?) (\d+,\d+)", trozo)]
+    return sorted(filas, key=lambda x: (-x[1], x[0]))  # the IECA lists ties in any order: alphabetical, so a rerun is equal
 
 
 def frecuentes(tipo, provincia, municipio):

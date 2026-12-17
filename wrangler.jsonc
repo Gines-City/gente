@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "gente",
+  "compatibility_date": "2026-12-01",
+  // Static site for now: public/index.html is built by tools/construir.py and committed.
+  "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "gentede.gines.city", "custom_domain": true },
+    { "pattern": "gente.gines.city", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

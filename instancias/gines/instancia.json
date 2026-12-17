@@ -1,0 +1,17 @@
+{
+  "slug": "gines",
+  "nombre": "Gines",
+  "provincia": "Sevilla",
+  "municipio_ine": "41047",
+  "web": "https://gentede.gines.city",
+  "lugares": "https://callejero.gines.city/lugares.geojson",
+  "tablas_ine": {
+    "Indicadores de renta media y mediana": 31205,
+    "Distribución por fuente de ingresos": 31206,
+    "Índice de Gini y Distribución de la renta P80/P20": 37716,
+    "Indicadores demográficos": 31213,
+    "Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo": 31210,
+    "Población de 15 y más años por sexo y nivel de estudios (agrupado)": 66801,
+    "Población de 16 y más años por sexo y relación con la actividad (agrupado)": 66803
+  }
+}

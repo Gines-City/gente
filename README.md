@@ -1,0 +1,39 @@
+# Gente de Gines
+
+Quién vive en cada parte de Gines (Sevilla), con datos públicos: renta, de dónde vienen los
+ingresos, desigualdad, paro, estudios y edad, sección censal a sección censal. En
+[gentede.gines.city](https://gentede.gines.city) (también [gente.gines.city](https://gente.gines.city)).
+Proyecto vecinal e independiente de [gines.city](https://gines.city), no es una web del Ayuntamiento.
+
+Qué es y qué vendrá: [AGENTS.md](AGENTS.md) y [PLAN.md](PLAN.md).
+
+## Datos
+
+Todo sale de tablas públicas del INE, solo totales por sección: nunca datos de una persona.
+
+    python3 -I tools/descargar.py gines        # tablas del INE, recortadas a Gines, en instancias/gines/fuentes/
+    python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
+    .venv/bin/python -I tools/secciones.py gines   # límites de las secciones, en instancias/gines/secciones.geojson
+    python3 -I tools/construir.py gines        # public/datos.json y public/index.html
+
+`descargar.py` busca la primera vez qué tabla del INE es la de la provincia y guarda sus números en
+`instancia.json`. De cada tabla provincial se queda solo con las filas del municipio, y apunta en
+`fuentes/fuentes.json` la dirección, la fecha y el SHA-256 de la descarga completa, para que cualquiera
+pueda comprobar la copia. `construir.py` solo lee esas copias.
+
+## Otro municipio
+
+Las fuentes son nacionales: el mismo código sirve para cualquier municipio de España.
+
+    mkdir instancias/mipueblo
+    echo '{"slug": "mipueblo", "nombre": "Mi Pueblo", "municipio_ine": "41XXX"}' > instancias/mipueblo/instancia.json
+
+y los tres pasos de arriba con `mipueblo`. `"lugares"` (opcional) es un GeoJSON de calles y lugares
+para decir qué hay en cada sección; en Gines, el del [Callejero](https://callejero.gines.city).
+Los textos de `public/plantilla.html` están escritos todavía para Gines.
+
+## Licencia
+
+- **Código:** [GNU AGPL-3.0](LICENSE) o posterior, como Transparencia Ciudadana y el Callejero.
+- **Datos derivados** (`public/datos.json`, las copias de `instancias/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Los datos originales son del Instituto Nacional de Estadística (INE): cítalo como fuente.

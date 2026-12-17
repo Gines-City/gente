@@ -1,0 +1,72 @@
+[
+  {
+    "tabla": 31205,
+    "nombre": "Indicadores de renta media y mediana",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31205.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=31205",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "48cdac8716b2c44e20871ba509438ac0cbad65bd7208ebc25791a7076ebf355d",
+    "filas": 540,
+    "fichero": "ine-31205.csv"
+  },
+  {
+    "tabla": 31206,
+    "nombre": "Distribución por fuente de ingresos",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31206.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=31206",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "1f4ed070dcb5ba28613b70eac4a5ec951e9de81c9e976d916a3e77bec91f06c9",
+    "filas": 450,
+    "fichero": "ine-31206.csv"
+  },
+  {
+    "tabla": 37716,
+    "nombre": "Índice de Gini y Distribución de la renta P80/P20",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/37716.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=37716",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "be15f8500cabe773380fc7be32c9fc848d1234a3009299965242140027cd7d48",
+    "filas": 180,
+    "fichero": "ine-37716.csv"
+  },
+  {
+    "tabla": 31213,
+    "nombre": "Indicadores demográficos",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31213.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=31213",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "d49029d415e7279d96f92efa0f5ef6caad1098031bb203a0858e83cbc0b9d43c",
+    "filas": 630,
+    "fichero": "ine-31213.csv"
+  },
+  {
+    "tabla": 31210,
+    "nombre": "Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31210.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=31210",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "e874db5210fb4fb568e5759bdec5c4869241c1289560ca34a5b761572da42a52",
+    "filas": 1620,
+    "fichero": "ine-31210.csv"
+  },
+  {
+    "tabla": 66801,
+    "nombre": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66801.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=66801",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "f5bb598e408a521a44068bd5acc9296eeaf68c830d417eab1ca9f915e738a0bf",
+    "filas": 480,
+    "fichero": "ine-66801.csv"
+  },
+  {
+    "tabla": 66803,
+    "nombre": "Población de 16 y más años por sexo y relación con la actividad (agrupado)",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66803.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=66803",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "2ebd7faf5f07f88c656a7ce22629a1e6a2c4137d7cbebfd5371e5f1aabd410de",
+    "filas": 576,
+    "fichero": "ine-66803.csv"
+  }
+]

@@ -283,7 +283,8 @@ def tarjeta(D, tipo, clave, ancha=False, titulo=None, solo=None, extra=""):
         fuente = nota_fuente(D, d)
     nota = d.get("nota", "")
     if tipo == "barras":
-        nota = (nota + " " if nota else "") + f"La raya marca {D.M} entero."
+        if d["u"] != "num":  # a count: the town is the sum, drawn as a total, not as a line
+            nota = (nota + " " if nota else "") + f"La raya marca {D.M} entero."
         if d.get("base"):
             nota += f" Las barras empiezan en {fmt(d['base'], d['u'])}."
     attrs = f'data-grafico="{tipo}" data-clave="{clave}"' + (f' data-solo="{solo}"' if solo else "")

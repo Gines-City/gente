@@ -179,7 +179,9 @@ function barras(el) {
   const d = D.ind[el.dataset.clave];
   const conN = d.n && ancho(el) >= 480;  // how many people, when the table counts them
   const w = ancho(el), fila = 30, arriba = 22, izq = anchoEtq(w), der = conN ? 178 : 86, E = etiquetas(w);
-  const vals = NS.map(n => d.v[n]), g = d.v[G];
+  // A count (homes, people): the town is the sum of its sections, so it gets no line, only its total in words.
+  const suma = d.u === 'num';
+  const vals = NS.map(n => d.v[n]), g = suma ? null : d.v[G];
   const base = d.base ?? 0;  // an axis that starts above zero (temperatures), said in the note
   const tope = Math.max(...vals.filter(v => v != null), g ?? 0) * 1.04 || 1;
   const Xv = v => izq + (v - base) / (tope - base) * (w - izq - der);
@@ -201,6 +203,7 @@ function barras(el) {
     c += `<line class="gines" x1="${xg.toFixed(1)}" x2="${xg.toFixed(1)}" y1="${arriba - 2}" y2="${h - 2}"/>`
       + `<text x="${xg.toFixed(1)}" y="13" text-anchor="${ancla}" style="font-weight:600">${esc(etq)}</text>`;
   }
+  if (suma && d.v[G] != null) c += `<text x="${w}" y="13" text-anchor="end" style="font-weight:600">${esc(D.municipio)} entero: ${esc(fmt(d.v[G], d.u))}</text>`;
   el.innerHTML = svgTag(w, h, `${d.t} en cada sección`, c);
 }
 

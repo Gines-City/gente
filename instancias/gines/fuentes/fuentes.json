@@ -50,6 +50,16 @@
     "fichero": "ine-31210.csv"
   },
   {
+    "tabla": 31207,
+    "nombre": "Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31207.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=31207",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "7454bd6779ac139b8742bfa48dfaced32d47a3119f5e936d495a9a120925aa34",
+    "filas": 810,
+    "fichero": "ine-31207.csv"
+  },
+  {
     "tabla": 66801,
     "nombre": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
     "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66801.csv",
@@ -68,5 +78,65 @@
     "sha256_provincia": "2ebd7faf5f07f88c656a7ce22629a1e6a2c4137d7cbebfd5371e5f1aabd410de",
     "filas": 576,
     "fichero": "ine-66803.csv"
+  },
+  {
+    "tabla": 69261,
+    "nombre": "Población por sexo y edad (grupos quinquenales)",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69261.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=69261",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "62335587acf336867ee6a40a59aace07335d4770458c85f0b17063ecd0b5f86c",
+    "filas": 3564,
+    "fichero": "ine-69261.csv"
+  },
+  {
+    "tabla": 69260,
+    "nombre": "Población por sexo y relación entre lugar de nacimiento y lugar de residencia",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69260.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=69260",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "1741204e439236f0ba6b280bfad46fbc40c6e641cc55a0b062bb48bfbe93e4c0",
+    "filas": 972,
+    "fichero": "ine-69260.csv"
+  },
+  {
+    "tabla": 69258,
+    "nombre": "Población por sexo y nacionalidad (española/extranjera)",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69258.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=69258",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "09d247419182b83ce2eac3f02b971be0f6cc0f0bd26fd22e5a496f7267b38225",
+    "filas": 486,
+    "fichero": "ine-69258.csv"
+  },
+  {
+    "tabla": 70134,
+    "nombre": "Ocupados de 16 y más años por sexo y rama de actividad",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/70134.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=70134",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "e530910a49722da6f467be47505d7482cfbb06a19f58937338f2fcff03bbe7be",
+    "filas": 576,
+    "fichero": "ine-70134.csv"
+  },
+  {
+    "tabla": 70133,
+    "nombre": "Ocupados de 16 y más años por sexo y ocupación (agregada)",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/70133.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=70133",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "79a168194f1607f4ee96eab6b920ce901181140e5dab9549b7b985547e0814b1",
+    "filas": 480,
+    "fichero": "ine-70133.csv"
+  },
+  {
+    "tabla": 70135,
+    "nombre": "Ocupados de 16 y más años por sexo y situación profesional (agregada)",
+    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/70135.csv",
+    "pagina": "https://www.ine.es/jaxiT3/Tabla.htm?t=70135",
+    "descargado": "2026-12-17",
+    "sha256_provincia": "e1ed9d9ab74d12f4ab9225d34a1a576b90be11dcab45093e5b464ecd00212c52",
+    "filas": 288,
+    "fichero": "ine-70135.csv"
   }
 ]

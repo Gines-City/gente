@@ -1,68 +1,100 @@
-"""Build the page data from the saved copies: no network unless the instance lists places.
+"""Build the site from the saved copies: no network unless the instance lists places.
 
     python3 -I tools/construir.py gines
 
 Reads instancias/<slug>/fuentes/ (from descargar.py) and secciones.geojson (from secciones.py),
-and writes public/datos.json plus public/index.html (the template with the data inside, so the
-page works as one file). If instancia.json has "lugares" (a GeoJSON URL of streets and places,
-such as the Callejero's), each section lists the places that fall mostly inside it.
+writes public/datos.json (every figure, with its table and year) and every page (tools/paginas.py).
+If instancia.json has "lugares" (a GeoJSON URL of streets and places, such as the Callejero's),
+each section lists the places that fall mostly inside it, and the search box finds them.
+
+Each table is read at the latest year in which it covers exactly the sections on the map: the INE
+redraws sections now and then, and a year with a section that is not on the map (or without one
+that is) would not match it.
 """
 
 import csv
+import hashlib
 import json
 import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves it out
+import paginas  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent
 UA = "gente/0.1 (+https://gentede.gines.city)"
 GEO = {"Provincias", "Municipios", "Distritos", "Secciones"}
+G = "gines"  # key of the whole municipality next to the section numbers
 
-RENTA = "Indicadores de renta media y mediana"
-FUENTES = "Distribución por fuente de ingresos"
-GINI = "Índice de Gini y Distribución de la renta P80/P20"
-DEMO = "Indicadores demográficos"
-UMBRALES = "Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo"
-ESTUDIOS = "Población de 15 y más años por sexo y nivel de estudios (agrupado)"
-ACTIVIDAD = "Población de 16 y más años por sexo y relación con la actividad (agrupado)"
+T_RENTA = "Indicadores de renta media y mediana"
+T_FUENTES = "Distribución por fuente de ingresos"
+T_GINI = "Índice de Gini y Distribución de la renta P80/P20"
+T_DEMO = "Indicadores demográficos"
+T_RELATIVOS = "Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo"
+T_FIJOS = "Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo"
+T_ESTUDIOS = "Población de 15 y más años por sexo y nivel de estudios (agrupado)"
+T_ACTIVIDAD = "Población de 16 y más años por sexo y relación con la actividad (agrupado)"
+T_EDAD = "Población por sexo y edad (grupos quinquenales)"
+T_NACIMIENTO = "Población por sexo y relación entre lugar de nacimiento y lugar de residencia"
+T_NACIONALIDAD = "Población por sexo y nacionalidad (española/extranjera)"
+T_RAMA = "Ocupados de 16 y más años por sexo y rama de actividad"
+T_OCUPACION = "Ocupados de 16 y más años por sexo y ocupación (agregada)"
+T_SITUACION = "Ocupados de 16 y más años por sexo y situación profesional (agregada)"
 
 
 def numero(texto):
     texto = texto.strip()
-    if texto in ("", ".", ".."):  # the INE hides figures too small to publish
+    if texto in ("", ".", ".."):  # "." is a figure the INE hides; "" a section that did not exist that year
         return None
     return float(texto.replace(".", "").replace(",", "."))
 
 
-def leer(carpeta, manifiesto, nombre):
-    """{unit: {key: {period: value}}}, unit being the 3-digit section or "municipio"."""
-    entrada = next(m for m in manifiesto if m["nombre"] == nombre)
-    datos = {}
-    with (carpeta / "fuentes" / entrada["fichero"]).open(encoding="utf-8") as f:
-        filas = csv.reader(f, delimiter=";")
-        cabecera = next(filas)
-        geo = {c: i for i, c in enumerate(cabecera) if c in GEO}
-        dims = [i for i, c in enumerate(cabecera) if c not in GEO and c not in ("Periodo", "Total")]
-        sexo = [i for i, c in enumerate(cabecera) if c == "Sexo"]
-        for fila in filas:
-            if any(fila[i] != "Total" for i in sexo):
-                continue
-            seccion = fila[geo["Secciones"]].split(" ")[0] if "Secciones" in geo else ""
-            if seccion:
-                unidad = seccion[-3:]
-            elif "Distritos" in geo and fila[geo["Distritos"]]:
-                continue  # district rows: in a one-district town they repeat the municipality
-            else:
-                unidad = "municipio"
-            clave = fila[dims[-1]]
-            periodo = fila[cabecera.index("Periodo")]
-            datos.setdefault(unidad, {}).setdefault(clave, {})[periodo] = numero(fila[-1])
-    return datos
+class Tabla:
+    """One saved INE table: values[unit][key][period], unit a section number (1..n) or G."""
 
+    def __init__(self, carpeta, entrada, secciones, sexo="Total"):
+        self.id, self.nombre = entrada["tabla"], entrada["nombre"]
+        self.valores = {}
+        with (carpeta / "fuentes" / entrada["fichero"]).open(encoding="utf-8") as f:
+            filas = csv.reader(f, delimiter=";")
+            cab = next(filas)
+            geo = {c: i for i, c in enumerate(cab) if c in GEO}
+            dims = [i for i, c in enumerate(cab) if c not in GEO and c not in ("Periodo", "Total", "Sexo")]
+            i_sexo = cab.index("Sexo") if "Sexo" in cab else None
+            i_per = cab.index("Periodo")
+            for fila in filas:
+                if i_sexo is not None and fila[i_sexo] != sexo:
+                    continue
+                codigo = fila[geo["Secciones"]].split(" ")[0] if "Secciones" in geo else ""
+                if codigo:
+                    unidad = int(codigo[-3:]) if codigo[-3:].isdigit() and codigo[:5] == secciones["municipio"] else None
+                elif "Distritos" in geo and fila[geo["Distritos"]]:
+                    continue  # district rows: in a one-district town they repeat the municipality
+                else:
+                    unidad = G
+                if unidad is None:
+                    continue
+                clave = " · ".join(fila[i] for i in dims)
+                self.valores.setdefault(unidad, {}).setdefault(clave, {})[fila[i_per]] = numero(fila[-1])
+        # The latest period whose sections are exactly the map's.
+        mapa = set(secciones["numeros"])
+        periodos = sorted({p for u in self.valores.values() for s in u.values() for p in s})
+        validos = [p for p in periodos if self._unidades(p) == mapa]
+        if not validos:
+            sys.exit(f"La tabla {self.id} no tiene ningún año con las secciones del mapa")
+        self.ano = validos[-1]
+        self.anos = validos  # every period with the map's sections, for the series
 
-def ultimo(serie):
-    anos = sorted(a for a, v in serie.items() if v is not None)
-    return anos[-1] if anos else None
+    def _unidades(self, periodo):
+        return {u for u, claves in self.valores.items() if u != G
+                and any(s.get(periodo) is not None for s in claves.values())}
+
+    def claves(self):
+        return list(self.valores[G].keys())
+
+    def v(self, unidad, clave, periodo=None):
+        return self.valores.get(unidad, {}).get(clave, {}).get(periodo or self.ano)
 
 
 def puntos(coords):
@@ -91,19 +123,24 @@ ORDEN_LUGARES = {"avenida": 0, "plaza": 1, "parque": 2, "centro educativo": 3, "
                  "ayuntamiento": 3, "centro de salud": 3, "estadio": 3, "calle": 5}
 
 
-def lugares_por_seccion(url, secciones):
+def lugares_por_seccion(url, rasgos):
+    """{section number: [place properties]}: each place goes to the section holding most of its points."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=120) as r:
         lugares = json.load(r)["features"]
-    por = {s["properties"]["seccion"]: [] for s in secciones}
+    por = {n: [] for n, _ in rasgos}
     for lugar in lugares:
         ps = puntos(lugar["geometry"]["coordinates"])
-        cuenta = [sum(en_seccion(p, s["geometry"]) for p in ps) for s in secciones]
-        if max(cuenta) > 0:  # the section holding most of its points
-            por[secciones[cuenta.index(max(cuenta))]["properties"]["seccion"]].append(lugar["properties"])
+        cuenta = [sum(en_seccion(p, g) for p in ps) for _, g in rasgos]
+        if max(cuenta) > 0:
+            por[rasgos[cuenta.index(max(cuenta))][0]].append(lugar["properties"])
     for lista in por.values():
         lista.sort(key=lambda p: (ORDEN_LUGARES.get(p.get("tipo"), 4), p.get("nombre", "")))
     return por
+
+
+def redondo(x, d=1):
+    return None if x is None else round(x, d)
 
 
 def main():
@@ -111,59 +148,198 @@ def main():
         sys.exit(__doc__)
     carpeta = RAIZ / "instancias" / sys.argv[1]
     instancia = json.loads((carpeta / "instancia.json").read_text())
-    manifiesto = json.loads((carpeta / "fuentes" / "fuentes.json").read_text())
-    secciones = json.loads((carpeta / "secciones.geojson").read_text())["features"]
+    manifiesto = {m["nombre"]: m for m in json.loads((carpeta / "fuentes" / "fuentes.json").read_text())}
+    geo = json.loads((carpeta / "secciones.geojson").read_text())
+    rasgos = sorted(((int(f["properties"]["seccion"][-3:]), f["geometry"]) for f in geo["features"]), key=lambda x: x[0])
+    numeros = [n for n, _ in rasgos]
+    secc = {"municipio": instancia["municipio_ine"], "numeros": numeros}
+    U = numeros + [G]
 
-    renta, fuentes, gini = (leer(carpeta, manifiesto, n) for n in (RENTA, FUENTES, GINI))
-    demo, umbrales = leer(carpeta, manifiesto, DEMO), leer(carpeta, manifiesto, UMBRALES)
-    estudios, actividad = leer(carpeta, manifiesto, ESTUDIOS), leer(carpeta, manifiesto, ACTIVIDAD)
-    A = ultimo(renta["municipio"]["Renta neta media por persona"])           # Atlas year
-    C = ultimo(actividad["municipio"]["Total"])                              # census year
+    def tabla(nombre, sexo="Total"):
+        return Tabla(carpeta, manifiesto[nombre], secc, sexo)
 
-    def ficha(u):
-        act = actividad[u]
-        parados, ocupados = act["Parado/a"][C], act["Ocupado/a"][C]
-        return {
-            "renta": renta[u]["Renta neta media por persona"],
-            "hogar": renta[u]["Renta neta media por hogar"][A],
-            "gini": gini[u]["Índice de Gini"][A],
-            "p80p20": gini[u]["Distribución de la renta P80/P20"][A],
-            "fuentes": {k.split(": ")[1]: v[A] for k, v in fuentes[u].items()},
-            "edad": demo[u]["Edad media de la población"][A],
-            "may65": demo[u]["Porcentaje de población de 65 y más años"][A],
-            "men18": demo[u]["Porcentaje de población menor de 18 años"][A],
-            "unip": demo[u]["Porcentaje de hogares unipersonales"][A],
-            "tam": demo[u]["Tamaño medio del hogar"][A],
-            "esp": demo[u]["Porcentaje de población española"][A],
-            "pob": demo[u]["Población"][A],
-            "bajo60": umbrales[u]["Población con ingresos por unidad de consumo por debajo 60% de la mediana"][A],
-            "sobre200": umbrales[u]["Población con ingresos por unidad de consumo por encima 200% de la mediana"][A],
-            "paro": round(100 * parados / (parados + ocupados), 1),
-            "superior": round(100 * estudios[u]["Educación superior"][C] / estudios[u]["Total"][C], 1),
-        }
+    renta, fuentes, gini, demo = tabla(T_RENTA), tabla(T_FUENTES), tabla(T_GINI), tabla(T_DEMO)
+    relativos, fijos = tabla(T_RELATIVOS), tabla(T_FIJOS)
+    estudios, actividad = tabla(T_ESTUDIOS), tabla(T_ACTIVIDAD)
+    edad, edad_h, edad_m = tabla(T_EDAD), tabla(T_EDAD, "Hombres"), tabla(T_EDAD, "Mujeres")
+    nacimiento, nacionalidad = tabla(T_NACIMIENTO), tabla(T_NACIONALIDAD)
+    rama, ocupacion, situacion = tabla(T_RAMA), tabla(T_OCUPACION), tabla(T_SITUACION)
 
-    lugares = lugares_por_seccion(instancia["lugares"], secciones) if instancia.get("lugares") else {}
-    salida = {"municipio": instancia["nombre"], "anos": {"atlas": A, "censo": C}, "secciones": []}
-    for s in secciones:
-        codigo = s["properties"]["seccion"]
-        x = ficha(codigo[-3:])
-        aqui = lugares.get(codigo, [])
-        anillo = s["geometry"]["coordinates"][0] if s["geometry"]["type"] == "Polygon" else s["geometry"]["coordinates"][0][0]
-        x.update({
-            "id": codigo, "n": int(codigo[-3:]),
-            "lugares": [p["nombre"] for p in aqui[:5]], "num_lugares": len(aqui),
-            "calles": sorted({p["nombre"] for p in aqui}),  # for the search box
+    ind, comp = {}, {}
+
+    def indicador(clave, tema, titulo, unidad, t, valor, serie=False, nota="", corto=None):
+        """valor(u, periodo) → number or None, for every section and the town."""
+        d = {"tema": tema, "t": titulo, "corto": corto or titulo, "u": unidad, "ano": t.ano, "tabla": t.id, "nota": nota,
+             "v": {str(u): redondo(valor(u, t.ano), 1 if unidad != "eur" else 0) for u in U}}
+        if serie:
+            d["serie"] = {str(u): {p: redondo(valor(u, p), 1 if unidad != "eur" else 0) for p in t.anos} for u in U}
+        ind[clave] = d
+
+    def reparto(clave, tema, titulo, t, partes, total, nota=""):
+        """Shares (%) of each part over the total, per section and town. partes: [(key in table, label)]."""
+        v = {}
+        for u in U:
+            tot = t.v(u, total)
+            v[str(u)] = {k: (None if tot in (None, 0) or t.v(u, k) is None else round(100 * t.v(u, k) / tot, 1)) for k, _ in partes}
+        comp[clave] = {"tema": tema, "t": titulo, "ano": t.ano, "tabla": t.id, "nota": nota,
+                       "partes": [{"k": k, "t": e} for k, e in partes], "v": v}
+
+    def cuota(t, parte, total):
+        return lambda u, p: (None if not t.v(u, total, p) or t.v(u, parte, p) is None else 100 * t.v(u, parte, p) / t.v(u, total, p))
+
+    # Renta (Atlas)
+    indicador("renta_persona", "renta", "Renta neta media por persona", "eur", renta,
+              lambda u, p: renta.v(u, "Renta neta media por persona", p), serie=True, corto="Renta por persona")
+    indicador("renta_hogar", "renta", "Renta neta media por hogar", "eur", renta,
+              lambda u, p: renta.v(u, "Renta neta media por hogar", p), serie=True, corto="Renta por hogar")
+    indicador("mediana_uc", "renta", "Mediana de la renta por unidad de consumo", "eur", renta,
+              lambda u, p: renta.v(u, "Mediana de la renta por unidad de consumo", p), serie=True, corto="Renta mediana por unidad de consumo",
+              nota="La mitad de la gente vive en hogares con más renta por unidad de consumo, y la otra mitad con menos.")
+    indicador("bajo60", "renta", "Por debajo del 60 % de la mediana española", "pct", relativos,
+              lambda u, p: relativos.v(u, "Población con ingresos por unidad de consumo por debajo 60% de la mediana", p),
+              corto="Bajo el 60 % de la mediana",
+              nota="Parte de la población con ingresos por unidad de consumo por debajo del 60 % de la mediana de toda España.")
+    indicador("sobre200", "renta", "Por encima del doble de la mediana española", "pct", relativos,
+              lambda u, p: relativos.v(u, "Población con ingresos por unidad de consumo por encima 200% de la mediana", p),
+              corto="Sobre el doble de la mediana",
+              nota="Parte de la población con ingresos por unidad de consumo por encima del 200 % de la mediana de toda España.")
+    indicador("bajo10000", "renta", "Con menos de 10.000 € por unidad de consumo", "pct", fijos,
+              lambda u, p: fijos.v(u, "Población con ingresos por unidad de consumo por debajo de 10.000 Euros", p), serie=True,
+              corto="Menos de 10.000 € por unidad de consumo",
+              nota="Parte de la población. Un umbral fijo en euros, sin descontar la subida de los precios.")
+    indicador("gini", "renta", "Desigualdad dentro de cada sección (índice de Gini)", "dec", gini,
+              lambda u, p: gini.v(u, "Índice de Gini", p), serie=True, corto="Índice de Gini",
+              nota="De 0 (todos con la misma renta) a 100 (uno solo con toda la renta).")
+    reparto("fuentes", "renta", "De dónde vienen los ingresos", fuentes,
+            [("Fuente de ingreso: salario", "Salarios"), ("Fuente de ingreso: pensiones", "Pensiones"),
+             ("Fuente de ingreso: prestaciones por desempleo", "Prestaciones por desempleo"),
+             ("Fuente de ingreso: otras prestaciones", "Otras prestaciones"), ("Fuente de ingreso: otros ingresos", "Otros ingresos")],
+            None, nota="Parte de la renta bruta de cada sección que viene de cada fuente.")
+    # The Atlas already gives these as % of gross income: keep its own figures.
+    for u in U:
+        comp["fuentes"]["v"][str(u)] = {k["k"]: redondo(fuentes.v(u, k["k"])) for k in comp["fuentes"]["partes"]}
+    indicador("pensiones_renta", "renta", "Parte de la renta que son pensiones", "pct", fuentes,
+              lambda u, p: fuentes.v(u, "Fuente de ingreso: pensiones", p), corto="Pensiones en la renta")
+
+    # Trabajo (census)
+    ACT = "Total"
+    indicador("paro", "trabajo", "Paro", "pct", actividad,
+              lambda u, p: (None if actividad.v(u, "Parado/a", p) is None or actividad.v(u, "Ocupado/a", p) is None
+                            else 100 * actividad.v(u, "Parado/a", p) / (actividad.v(u, "Parado/a", p) + actividad.v(u, "Ocupado/a", p))),
+              serie=True, nota="Parados entre ocupados y parados de 16 y más años, según el censo (registros administrativos).")
+    indicador("ocupados", "trabajo", "Con trabajo", "pct", actividad, cuota(actividad, "Ocupado/a", ACT), serie=True,
+              nota="Ocupados entre toda la población de 16 y más años.")
+    indicador("pensionistas", "trabajo", "Con pensión de jubilación o incapacidad", "pct", actividad,
+              cuota(actividad, "Perceptor/a pensión de incapacidad, jubilación, prejubilación", ACT), corto="Con pensión",
+              nota="Entre toda la población de 16 y más años.")
+    indicador("cuenta_propia", "trabajo", "Trabajan por cuenta propia", "pct", situacion,
+              cuota(situacion, "Trabajador por cuenta propia", "Total"), serie=True, corto="Por cuenta propia",
+              nota="Autónomos y otros trabajadores por cuenta propia, entre los ocupados.")
+    indicador("directivos", "trabajo", "Directivos, profesionales y técnicos", "pct", ocupacion,
+              cuota(ocupacion, "Directores/gerentes y profesionales/técnicos de nivel medio o alto", "Total"), corto="Directivos y profesionales",
+              nota="Entre los ocupados.")
+    reparto("actividad", "trabajo", "Qué hace la gente de 16 años o más", actividad,
+            [("Ocupado/a", "Trabaja"), ("Parado/a", "En paro"), ("Perceptor/a pensión de incapacidad, jubilación, prejubilación", "Pensionista"),
+             ("Estudiante", "Estudia"), ("Otra situación de inactividad", "Otra situación")], ACT)
+    reparto("rama", "trabajo", "En qué sector trabajan", rama,
+            [("Servicios", "Servicios"), ("Industria", "Industria"), ("Construcción", "Construcción"),
+             ("Agricultura, ganadería y pesca", "Agricultura"), ("No consta", "No consta")], "Total CNAE", nota="Entre los ocupados.")
+    reparto("ocupacion", "trabajo", "Qué tipo de trabajo", ocupacion,
+            [("Directores/gerentes y profesionales/técnicos de nivel medio o alto", "Directivos, profesionales y técnicos"),
+             ("Trabajadores cualificados y oficiales/operarios de nivel bajo", "Cualificados y oficios"),
+             ("Ocupaciones elementales", "Ocupaciones elementales"), ("No consta", "No consta")], "Total", nota="Entre los ocupados.")
+
+    # Estudios (census)
+    indicador("superior", "estudios", "Con estudios superiores", "pct", estudios, cuota(estudios, "Educación superior", "Total"), serie=True,
+              nota="Universidad o FP de grado superior, entre la población de 15 y más años.")
+    indicador("primaria", "estudios", "Con primaria o menos", "pct", estudios, cuota(estudios, "Educación primaria e inferior", "Total"),
+              serie=True, nota="Entre la población de 15 y más años.")
+    reparto("estudios", "estudios", "Hasta dónde llegaron en los estudios", estudios,
+            [("Educación superior", "Superiores"),
+             ("Segunda etapa de Educación Secundaria y Educación Postsecundaria no Superior", "Bachillerato o FP de grado medio"),
+             ("Primera etapa de Educación Secundaria y similar", "ESO o similar"),
+             ("Educación primaria e inferior", "Primaria o menos")], "Total", nota="Población de 15 y más años.")
+
+    # Edad y hogares (Atlas demographics, census ages)
+    indicador("poblacion", "edad", "Habitantes", "num", edad, lambda u, p: edad.v(u, "Todas las edades", p), serie=True)
+    indicador("edad_media", "edad", "Edad media", "anos", demo, lambda u, p: demo.v(u, "Edad media de la población", p), serie=True)
+    indicador("menores", "edad", "Menores de 18 años", "pct", demo, lambda u, p: demo.v(u, "Porcentaje de población menor de 18 años", p),
+              serie=True, corto="Menores de 18")
+    indicador("mayores", "edad", "Con 65 años o más", "pct", demo, lambda u, p: demo.v(u, "Porcentaje de población de 65 y más años", p),
+              serie=True, corto="65 años o más")
+    indicador("tam_hogar", "edad", "Personas por hogar", "dec", demo, lambda u, p: demo.v(u, "Tamaño medio del hogar", p), serie=True)
+    indicador("solos", "edad", "Hogares de una sola persona", "pct", demo, lambda u, p: demo.v(u, "Porcentaje de hogares unipersonales", p),
+              serie=True, corto="Hogares de una persona", nota="Entre todos los hogares.")
+
+    # Origen (census)
+    NAC_TOTAL = "Total"
+    reparto("nacimiento", "origen", "Dónde nacieron", nacimiento,
+            [("Mismo municipio al de residencia", f"En {instancia['nombre']}"),
+             ("Distinto municipio de la misma provincia", f"En otro pueblo de la provincia"),
+             ("Distinta provincia de la misma comunidad", "En otra provincia andaluza" if instancia["municipio_ine"][:2] in
+              ("04", "11", "14", "18", "21", "23", "29", "41") else "En otra provincia de la comunidad"),
+             ("Distinta comunidad", "En otra comunidad"),
+             ("Nacido en el extranjero o en antiguos territorios españoles", "En el extranjero")], NAC_TOTAL)
+    indicador("nacidos_aqui", "origen", f"Nacidos en {instancia['nombre']}", "pct", nacimiento,
+              cuota(nacimiento, "Mismo municipio al de residencia", NAC_TOTAL), serie=True, nota="Entre toda la población.")
+    indicador("nacidos_fuera", "origen", "Nacidos en el extranjero", "pct", nacimiento,
+              cuota(nacimiento, "Nacido en el extranjero o en antiguos territorios españoles", NAC_TOTAL), serie=True,
+              nota="Entre toda la población; muchos tienen nacionalidad española.")
+    indicador("extranjeros", "origen", "Con nacionalidad extranjera", "pct", nacionalidad,
+              cuota(nacionalidad, "Extranjera", "Total"), serie=True, corto="Nacionalidad extranjera")
+
+    # Age pyramid: 5-year groups, 85 and over together; % of each unit's population, by sex.
+    GRUPOS = [f"De {a} a {a + 4} años" for a in range(0, 85, 5)]
+    MAYORES = [f"De {a} a {a + 4} años" for a in range(85, 100, 5)] + ["100 y más años"]
+    etiquetas = [f"{a}–{a + 4}" for a in range(0, 85, 5)] + ["85+"]
+    pir = {"ano": edad.ano, "tabla": edad.id, "grupos": etiquetas, "v": {}}
+    for u in U:
+        tot = edad.v(u, "Todas las edades")
+        fila = {}
+        for nombre, t in (("h", edad_h), ("m", edad_m)):
+            vals = [t.v(u, g) for g in GRUPOS] + [sum(t.v(u, g) or 0 for g in MAYORES)]
+            fila[nombre] = [None if (v is None or not tot) else round(100 * v / tot, 2) for v in vals]
+        pir["v"][str(u)] = fila
+
+    # Places, outlines
+    lugares = lugares_por_seccion(instancia["lugares"], rasgos) if instancia.get("lugares") else {}
+    codigos = {int(f["properties"]["seccion"][-3:]): f["properties"]["seccion"] for f in geo["features"]}
+    secciones = []
+    for n, g in rasgos:
+        anillo = g["coordinates"][0] if g["type"] == "Polygon" else max((p[0] for p in g["coordinates"]), key=len)
+        aqui = lugares.get(n, [])
+        secciones.append({"n": n, "id": codigos[n],
             "geom": [[round(a, 5), round(b, 5)] for a, b in anillo],
-        })
-        salida["secciones"].append(x)
-    salida["gines"] = ficha("municipio")
+            "lugares": [p["nombre"] for p in aqui[:5]], "num_lugares": len(aqui),
+            "calles": sorted({p["nombre"] for p in aqui}, key=lambda s: s.lower())})
 
+    # A part that is zero or missing everywhere (such as "No consta" in some tables) says nothing.
+    for c in comp.values():
+        c["partes"] = [p for p in c["partes"] if any(c["v"][str(u)].get(p["k"]) for u in U)]
+
+    # Sections redrawn after the map's year: the first later period of the age table whose sections differ.
+    cambio = None
+    for p in sorted(p for s in edad.valores[G].values() for p in s if p > edad.ano):
+        unidades = edad._unidades(p)
+        if unidades != set(numeros):
+            cambio = {"ano": p, "nuevas": {str(n): edad.v(n, "Todas las edades", p) for n in sorted(unidades - set(numeros))},
+                      "quitadas": sorted(set(numeros) - unidades), "tabla": edad.id}
+            break
+
+    fuentes_lista = sorted(manifiesto.values(), key=lambda m: m["tabla"])
+    tablas_usadas = {t.id: {"ano": t.ano, "anos": t.anos} for t in
+                     (renta, fuentes, gini, demo, relativos, fijos, estudios, actividad, edad, nacimiento, nacionalidad, rama, ocupacion, situacion)}
+    datos = {
+        "municipio": instancia["nombre"], "web": instancia.get("web", ""), "seccionado": geo.get("fuente", ""),
+        "secciones": secciones, "ind": ind, "comp": comp, "pir": pir, "cambio_secciones": cambio,
+        "fuentes": [{**m, **tablas_usadas.get(m["tabla"], {})} for m in fuentes_lista],
+    }
+    texto = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
     publico = RAIZ / "public"
-    texto = json.dumps(salida, ensure_ascii=False, separators=(",", ":"))
     (publico / "datos.json").write_text(texto + "\n")
-    plantilla = (publico / "plantilla.html").read_text()
-    (publico / "index.html").write_text(plantilla.replace("__DATOS__", texto.replace("</", "<\\/")))
-    print(f"{len(salida['secciones'])} secciones · Atlas {A} · censo {C} → public/index.html")
+    version = hashlib.sha256((texto + "".join((publico / f).read_text() for f in ("gente.js", "gente.css", "shell.css"))).encode()).hexdigest()[:10]
+    escritas = paginas.escribir(publico, datos, version)
+    print(f"{len(secciones)} secciones · {len(ind)} indicadores · {len(comp)} repartos · {len(escritas)} páginas")
 
 
 if __name__ == "__main__":

@@ -25,13 +25,27 @@ sections 500 m apart is often the surprise.
   person and household, mean and median per consumption unit, sources of income, Gini and P80/P20,
   share below/above thresholds of the median, demographics (age, household size, nationality).
   Breakdowns by age or nationality are hidden at section level in Gines; totals are not.
-- INE Censo anual de población, 2021–2024, per section: age, birthplace, nationality, education,
-  activity (employed, unemployed, retired, student), occupation, sector.
-- INE census section map (seccionado), yearly. Gines has 7 sections in 1 district.
+- INE Censo anual de población, per section: age, birthplace and nationality (2021–2026); education,
+  activity (employed, unemployed, retired, student), occupation, sector, professional status (2021–2024).
+- INE census section map (seccionado), yearly. Gines had 7 sections in 1 district until 2025; in 2026
+  the INE added an 8th (split mostly from section 2). The site keeps the 2025 map and reads each table
+  at its latest year with exactly the map's sections (`construir.py` picks it), and says so on /fuentes.
+  Move to the new map when the Atlas and the whole census have the 8 sections.
 - Ministerio de Transportes mobility study: Gines (41047) is its own zone. Not used yet.
 - Rent reference index (MIVAU) by section: shown on the ministry's map; no bulk download found yet.
 
+## Site
+
+Static pages, all written by `tools/construir.py` (data) and `tools/paginas.py` (pages):
+`/` (map and one card per topic), topic pages `/renta`, `/trabajo`, `/estudios`, `/edad`, `/origen`,
+one page per section `/seccion/<n>`, `/fuentes`, and `404.html`. Headlines and key figures are
+written from the data: never hand-write a number into a page. The charts are drawn in the browser by
+`public/gente.js` from `public/datos.json`; `public/gente.css` styles the pages inside the shell
+(`shell.css`, copied from the Callejero). The street search sends you to your section's page and
+remembers it (localStorage) to mark it on every chart.
+
 ## Stack
 
-Same as the sister projects: Cloudflare Worker on `gentede.gines.city` (static assets for now),
-Python tools for the data (`tools/`), push to `main` deploys through Workers Builds.
+Same as the sister projects: Cloudflare Worker on `gentede.gines.city` (static assets, 404 page),
+Python tools for the data (`tools/`), push to `main` deploys through Workers Builds. Generated
+files in `public/` are committed: rebuild after changing the tools, the CSS or the JS.

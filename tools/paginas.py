@@ -1,0 +1,779 @@
+"""Every page of the site, from public/datos.json (built by construir.py).
+
+The pages are static HTML: the shell of transparencia.gines.city and callejero.gines.city (side
+menu, top bar, phone tab bar), headlines and key figures written here from the data, and empty
+chart cards that public/gente.js draws from /datos.json. Headlines never carry hand-written
+numbers: rebuild with new data and they say what the new data says.
+"""
+
+from html import escape
+from pathlib import Path
+
+ORIGEN = "https://gentede.gines.city"
+SITIO = "Gente de Gines"
+G = "gines"
+
+ICONOS = {
+    "inicio": "M3 11.5 12 4l9 7.5M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5",
+    "renta": "M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM15 9.2a3.5 3.5 0 1 0 0 5.6M7.5 11h6M7.5 13.5h6",
+    "trabajo": "M4 8h16v11H4zM9 8V5.5h6V8M4 13h16",
+    "estudios": "M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5",
+    "edad": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20v-.5A5.5 5.5 0 0 1 8.5 14h1a5.5 5.5 0 0 1 5.5 5.5v.5M16 4.3a3.5 3.5 0 0 1 0 6.4M21 20v-.5a5.5 5.5 0 0 0-3.5-5.1",
+    "origen": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z",
+    "seccion": "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+    "temas": "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
+    "fuentes": "M12 8.5c4.1 0 7.5-1.3 7.5-3S16.1 2.5 12 2.5 4.5 3.8 4.5 5.5s3.4 3 7.5 3zM4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3",
+    "codigo": "M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5",
+    "transparencia": "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+    "callejero": "M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5zM9 4.5v13M15 6.5v13",
+    "proyectos": "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
+    "buscar": "M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.6 15.6 21 21",
+    "menu": "M4 6.5h16M4 12h16M4 17.5h16",
+    "cerrar": "M6 6l12 12M18 6 6 18",
+}
+
+TEMAS = [  # (key, path, menu label)
+    ("renta", "/renta", "Renta"),
+    ("trabajo", "/trabajo", "Trabajo"),
+    ("estudios", "/estudios", "Estudios"),
+    ("edad", "/edad", "Edad y hogares"),
+    ("origen", "/origen", "Origen"),
+]
+
+BOTON_TEMA = ('<button class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>'
+              '<svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>')
+
+
+def icono(nombre, tam=20):
+    return (f'<svg class="v2-icon" viewBox="0 0 24 24" width="{tam}" height="{tam}" aria-hidden="true"><path d="{ICONOS[nombre]}" '
+            'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+# ----- numbers, written as the pages and gente.js write them -----
+
+def miles(n):
+    """Spanish grouping: 1948 but 12.593 (four-digit numbers are not grouped)."""
+    s = f"{abs(n):,}".replace(",", ".") if abs(n) >= 10000 else str(abs(n))
+    return ("-" if n < 0 else "") + s
+
+
+def decimal(v, d=1):
+    entero, _, frac = f"{abs(v):.{d}f}".partition(".")
+    s = miles(int(entero)) + ("," + frac if d else "")
+    return ("-" if v < 0 else "") + s
+
+
+def fmt(v, u):
+    if v is None:
+        return "—"
+    if u == "eur":
+        return f"{miles(round(v))} €"
+    if u == "pct":
+        return f"{decimal(v)} %"
+    if u == "anos":
+        return f"{decimal(v)} años"
+    if u == "num":
+        return miles(round(v))
+    return decimal(v)
+
+
+class Datos:
+    def __init__(self, d):
+        self.d = d
+        self.M = d["municipio"]
+        self.ns = [s["n"] for s in d["secciones"]]
+        self.secc = {s["n"]: s for s in d["secciones"]}
+
+    def i(self, k):
+        return self.d["ind"][k]
+
+    def val(self, k, u):
+        return self.i(k)["v"][str(u)]
+
+    def f(self, k, u):
+        return fmt(self.val(k, u), self.i(k)["u"])
+
+    def extremos(self, k):
+        """(section with the lowest value, section with the highest) among those with a value."""
+        con = [n for n in self.ns if self.val(k, n) is not None]
+        return min(con, key=lambda n: self.val(k, n)), max(con, key=lambda n: self.val(k, n))
+
+    def rango(self, k):
+        """'de 12.593 € en la sección 1 a 21.440 € en la 7' (del … al … for percentages)."""
+        a, b = self.extremos(k)
+        de, a_ = ("del", "al") if self.i(k)["u"] == "pct" else ("de", "a")
+        return f"{de} {self.f(k, a)} en la sección {a} {a_} {self.f(k, b)} en la {b}"
+
+    def rango_corto(self, k):
+        a, b = self.extremos(k)
+        de, a_ = ("Del", "al") if self.i(k)["u"] == "pct" else ("De", "a")
+        return f"{de} {self.f(k, a)} {a_} {self.f(k, b)}"
+
+
+# ----- the shell -----
+
+def menu_lateral(ruta):
+    def enlace(ic, href, texto, externo=False):
+        actual = ' aria-current="page"' if href == ruta else ""
+        rel = ' rel="noopener"' if externo else ""
+        return f'<li><a class="v2-nav-link" href="{href}"{actual}{rel}>{icono(ic)}<span>{escape(texto)}</span></a></li>'
+
+    def grupo(i, titulo, items):
+        return (f'<div class="v2-nav-group"><p class="v2-nav-title" id="v2-g{i}">{titulo}</p>'
+                f'<ul aria-labelledby="v2-g{i}">{"".join(enlace(*x) for x in items)}</ul></div>')
+
+    grupos = [
+        ("Temas", [(k, href, t) for k, href, t in TEMAS]),
+        ("Secciones", [("seccion", f"/seccion/{n}", f"Sección {n}") for n in SECCIONES]),
+        ("Sobre esta web", [("fuentes", "/fuentes", "Fuentes y método"), ("codigo", "https://github.com/Gines-City/gente", "Código abierto", True)]),
+        ("gines.city", [("transparencia", "https://transparencia.gines.city/", "Transparencia Ciudadana", True),
+                        ("callejero", "https://callejero.gines.city/", "Callejero de Gines", True),
+                        ("proyectos", "https://gines.city/", "Todos los proyectos", True)]),
+    ]
+    return f"""<aside class="v2-side" id="v2-side" aria-label="Menú principal">
+  <div class="v2-side-head">
+    <a class="v2-brand" href="/" aria-label="{SITIO}: inicio"><img src="/logo.png" width="38" height="38" alt=""><span><strong>Gente</strong><small>de Gines</small></span></a>
+    <button class="v2-icon-btn v2-close" type="button" data-v2-close aria-label="Cerrar el menú">{icono("cerrar")}</button>
+  </div>
+  <nav class="v2-nav" aria-label="Secciones del sitio">
+    <ul class="v2-nav-main">{enlace("inicio", "/", "Inicio")}</ul>
+    {"".join(grupo(i, t, items) for i, (t, items) in enumerate(grupos))}
+    <div class="v2-side-card"><p class="v2-side-card-title">{icono("seccion", 18)} ¿En qué sección vives?</p><p>Escribe tu calle en el buscador y te lo decimos.</p><div class="v2-pills"><a class="v2-pill" href="#buscar" data-buscar>Buscar mi calle</a></div></div>
+  </nav>
+</aside>"""
+
+
+def barra_superior():
+    return f"""<header class="v2-top">
+  <div class="v2-top-inner">
+    <button class="v2-icon-btn v2-menu" type="button" aria-controls="v2-side" aria-expanded="false" aria-label="Abrir el menú">{icono("menu", 22)}</button>
+    <a class="v2-top-brand" href="/" aria-label="{SITIO}: inicio"><img src="/logo.png" width="30" height="30" alt=""></a>
+    <form class="v2-search" id="buscar" role="search" aria-label="Buscar tu calle">
+      {icono("buscar", 18)}
+      <input type="search" id="q" name="calle" list="calles" placeholder="Escribe tu calle y te decimos su sección…" aria-label="Buscar tu calle" autocomplete="off">
+      <datalist id="calles"></datalist>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <div class="v2-top-actions">{BOTON_TEMA}</div>
+  </div>
+</header>"""
+
+
+def pestanas(ruta):
+    def tab(ic, href, texto, extra=""):
+        actual = ' aria-current="page"' if href == ruta else ""
+        return f'<a class="v2-tab" href="{href}"{actual}{extra}>{icono(ic, 22)}<span>{texto}</span></a>'
+    return ('<nav class="v2-tabbar" aria-label="Accesos rápidos">'
+            + tab("inicio", "/", "Inicio") + tab("temas", "/#temas", "Temas")
+            + tab("seccion", "/#secciones", "Mi sección", ' id="mi-seccion"')
+            + tab("buscar", "#buscar", "Buscar", " data-buscar")
+            + f'<button class="v2-tab v2-menu" type="button" aria-controls="v2-side" aria-expanded="false">{icono("menu", 22)}<span>Menú</span></button></nav>')
+
+
+PIE = """<footer class="pie">
+  <p>Proyecto vecinal e independiente de <a href="https://gines.city">gines.city</a>: no es una web del Ayuntamiento de Gines.</p>
+  <p>Datos: Instituto Nacional de Estadística (INE), solo totales por sección. Calles: <a href="https://callejero.gines.city">Callejero de Gines</a>, con datos de © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
+  <a href="/fuentes">Fuentes y método</a> · <a href="/datos.json">datos.json</a> (CC BY 4.0) · <a href="https://github.com/Gines-City/gente">código</a> (AGPL).</p>
+</footer>"""
+
+
+def marco(ruta, titulo, descripcion, cuerpo, version, seccion=None):
+    titulo_completo = SITIO if titulo == SITIO else f"{titulo} · {SITIO}"
+    url = ORIGEN + ("" if ruta == "/" else ruta)
+    fija = f' data-seccion="{seccion}"' if seccion else ""
+    return f"""<!doctype html>
+<html lang="es" class="v2" data-v="{version}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(titulo_completo)}</title>
+<meta name="description" content="{escape(descripcion)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITIO}">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="{escape(titulo)}">
+<meta property="og:description" content="{escape(descripcion)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{ORIGEN}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa de las secciones censales de Gines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1638">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap">
+<link rel="stylesheet" href="/shell.css?v={version}">
+<link rel="stylesheet" href="/gente.css?v={version}">
+<script src="/theme.js?v={version}"></script>
+<script type="module" src="/menu.js?v={version}"></script>
+<script type="module" src="/gente.js?v={version}"></script>
+</head>
+<body class="v2-body"{fija}>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="v2-app">
+{menu_lateral(ruta)}
+<div class="v2-scrim" data-v2-close hidden></div>
+<div class="v2-column">
+{barra_superior()}
+<div id="contenido" class="v2-contenido">
+<main class="pagina">
+{cuerpo}
+</main>
+{PIE}
+</div>
+</div>
+</div>
+{pestanas(ruta)}
+</body>
+</html>
+"""
+
+
+# ----- pieces of a page -----
+
+def nota_fuente(D, d):
+    """'Atlas de renta 2024 · INE, tabla 31205' with the link."""
+    nombre = "Atlas de renta" if str(d["tabla"]).startswith(("31", "37")) else "Censo anual"
+    return f'{nombre} {d["ano"]} · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t={d["tabla"]}">INE, tabla {d["tabla"]}</a>'
+
+
+def tarjeta(D, tipo, clave, ancha=False, titulo=None, solo=None, extra=""):
+    """A chart card: title, note with the source, and the empty canvas gente.js fills."""
+    d = D.d["pir"] if tipo == "piramide" else D.d["comp"][clave] if tipo == "pilas" else D.i(clave)
+    t = titulo or d.get("t", "")
+    if tipo == "evolucion":
+        anos = sorted(d["serie"][G].keys())
+        t = titulo or f"{d['t']}, {anos[0]}–{anos[-1]}"
+        fuente = nota_fuente(D, d).replace(f" {d['ano']} ·", f" {anos[0]}–{anos[-1]} ·")
+    else:
+        fuente = nota_fuente(D, d)
+    nota = d.get("nota", "")
+    if tipo == "barras":
+        nota = (nota + " " if nota else "") + f"La raya marca {D.M} entero."
+    attrs = f'data-grafico="{tipo}" data-clave="{clave}"' + (f' data-solo="{solo}"' if solo else "")
+    leyenda = '<ul class="leyenda"></ul>' if tipo in ("pilas", "piramide") else ""
+    return f"""<figure class="caja tarjeta{' ancha' if ancha else ''}"{extra}>
+  <h3>{escape(t)}</h3>
+  <p class="nota">{escape(nota) + ' ' if nota else ''}{fuente}</p>
+  <div class="lienzo" {attrs}></div>
+  {leyenda}
+</figure>"""
+
+
+def mapa(D, claves, ir=False, solo=None, titulo=None):
+    """The map of the sections, coloured by the first of claves (buttons switch between them)."""
+    botones = ""
+    if len(claves) > 1:
+        botones = '<div class="cambiar" role="group" aria-label="Qué colorea el mapa">' + "".join(
+            f'<button type="button" data-ind="{k}" aria-pressed="{"true" if i == 0 else "false"}">{escape(D.i(k)["corto"])}</button>'
+            for i, k in enumerate(claves)) + "</div>"
+    if claves:
+        d = D.i(claves[0])
+        h3, nota = f"Mapa: {d['corto'][0].lower() + d['corto'][1:]}", nota_fuente(D, d)
+    else:
+        h3, nota = titulo or f"Las {len(D.ns)} secciones de {D.M}", "Pulsa una sección para ver su ficha."
+    attrs = f'data-grafico="mapa" data-claves="{",".join(claves)}"' + (' data-ir="1"' if ir else "") + (f' data-solo="{solo}"' if solo else "")
+    return f"""<figure class="caja tarjeta mapa">
+  <h3>{escape(h3)}</h3>
+  {botones}
+  <p class="nota">{nota}</p>
+  <div class="lienzo" {attrs}></div>
+  <ul class="leyenda"></ul>
+</figure>"""
+
+
+def tu_seccion(D):
+    botones = "".join(f'<button type="button" data-n="{n}" aria-pressed="false">{n}</button>' for n in D.ns)
+    return (f'<div class="tu" role="group" aria-label="Marcar tu sección en los gráficos"><span>Marca tu sección:</span>'
+            f'<div class="tu-botones">{botones}</div><span class="tu-ayuda">o búscala por tu calle arriba.</span></div>')
+
+
+def cifras(items):
+    return '<div class="cifras">' + "".join(f'<div class="caja cifra"><b>{escape(b)}</b><span>{escape(s)}</span></div>' for b, s in items) + "</div>"
+
+
+def metodo(parrafos):
+    return ('<section><details class="caja metodo" id="metodo"><summary><h2>Cómo se calcula</h2><span>De dónde sale cada cifra</span></summary>'
+            + "".join(f"<p>{p}</p>" for p in parrafos) + '<p><a href="/fuentes">Todas las fuentes y el método</a></p></details></section>')
+
+
+def cabecera(antetitulo, h1, lead):
+    return f'<p class="antetitulo">{antetitulo}</p>\n<h1>{escape(h1)}</h1>\n<p class="lead">{lead}</p>'
+
+
+def evolucion_texto(D, k, sujeto):
+    """'Desde 2015 ha subido entre un 43 % y un 50 % según la sección; la sección 1 es la más baja todos los años.'
+    Percentages change in points, not in percent of themselves."""
+    serie = D.i(k)["serie"]
+    pct = D.i(k)["u"] == "pct"
+    anos = sorted(serie[G].keys())
+    a0, a1 = anos[0], anos[-1]
+    cambios = []
+    for n in D.ns:
+        x0, x1 = serie[str(n)].get(a0), serie[str(n)].get(a1)
+        if x0 is not None and x1 is not None and (pct or x0):
+            cambios.append(x1 - x0 if pct else 100 * (x1 - x0) / x0)
+    if not cambios:
+        return ""
+    lo, hi = min(cambios), max(cambios)
+    d = 1 if pct else 0
+    if pct:
+        cuanto = lambda a, b: f"entre {decimal(a, d)} y {decimal(b, d)} puntos"
+    else:
+        cuanto = lambda a, b: f"entre un {decimal(a, d)} % y un {decimal(b, d)} %"
+    if lo >= 0:
+        frase = f"Desde {a0} {sujeto} ha subido {cuanto(lo, hi)} según la sección"
+    elif hi <= 0:
+        frase = f"Desde {a0} {sujeto} ha bajado {cuanto(-hi, -lo)} según la sección"
+    else:
+        unidad = " puntos" if pct else " %"
+        frase = (f"Desde {a0} {sujeto} ha cambiado poco: de {decimal(-lo, d)}{unidad} menos a {decimal(hi, d)}{unidad} más, según la sección")
+    def puesto(f):
+        return [f(D.ns, key=lambda n: serie[str(n)].get(a) if serie[str(n)].get(a) is not None else (float("inf") if f is min else float("-inf"))) for a in anos]
+    bajos, altos = set(puesto(min)), set(puesto(max))
+    extra = []
+    if len(bajos) == 1:
+        extra.append(f"la sección {next(iter(bajos))} es la más baja todos los años")
+    elif len(bajos) == 2:
+        x, y = sorted(bajos)
+        extra.append(f"la más baja es siempre la {x} o la {y}")
+    if len(altos) == 1:
+        extra.append(f"la {next(iter(altos))}, la más alta" if extra else f"la sección {next(iter(altos))} es la más alta todos los años")
+    elif len(altos) == 2:
+        x, y = sorted(altos)
+        extra.append(f"la más alta, la {x} o la {y}" if extra else f"la más alta es siempre la {x} o la {y}")
+    return frase + ("; " + ", y ".join(extra) if extra else "") + "."
+
+
+# ----- the pages -----
+
+def inicio(D):
+    pob = "poblacion"
+    a, b = D.extremos(pob)
+    temas = []
+    r_a, r_b = D.extremos("renta_persona")
+    veces = D.val("renta_persona", r_b) / D.val("renta_persona", r_a)
+    temas.append(("renta", "/renta", "Renta", f"{decimal(veces)} veces",
+                  f"más renta por persona en la sección {r_b} que en la {r_a}"))
+    temas.append(("trabajo", "/trabajo", "Trabajo", D.rango_corto("paro"), "de paro, según la sección"))
+    temas.append(("estudios", "/estudios", "Estudios", D.rango_corto("superior"), "con estudios superiores, según la sección"))
+    temas.append(("edad", "/edad", "Edad y hogares", D.rango_corto("edad_media"), "de edad media, según la sección"))
+    temas.append(("origen", "/origen", "Origen", D.f("nacidos_aqui", G), f"de los vecinos nació en {D.M}"))
+    tarjetas_temas = "".join(
+        f'<a class="caja tema" href="{href}"><span class="tema-t">{icono(k, 22)}{t}</span><b>{escape(b_)}</b><span>{escape(s)}</span><span class="ir">Ver {t.lower()} →</span></a>'
+        for k, href, t, b_, s in temas)
+    secciones = "".join(
+        f'<a class="caja tema" href="/seccion/{n}"><span class="tema-t">{icono("seccion", 22)}Sección {n}</span>'
+        f'<span>{escape(D.f("poblacion", n))} habitantes · {escape(D.f("renta_persona", n))} por persona</span>'
+        f'<span>{escape(", ".join(D.secc[n]["lugares"][:3]))}</span><span class="ir">Ver la sección →</span></a>'
+        for n in D.ns)
+    ano_pob = D.i(pob)["ano"]
+    cuerpo = f"""<div class="hero" id="mapa">
+  <div>
+    <h1>{escape(D.M)} en {len(D.ns)} partes</h1>
+    <p class="lead">El INE divide {escape(D.M)} en {len(D.ns)} secciones censales, de entre {D.f(pob, a)} y {D.f(pob, b)} habitantes en {ano_pob}. Sus datos cuentan lo que no se ve desde la calle: de qué vive la gente de cada parte del pueblo, qué ha estudiado, qué edad tiene y dónde nació.</p>
+    <p class="lead">Escribe tu calle en el buscador de arriba para saber en qué sección vives, o pulsa una en el mapa.</p>
+  </div>
+  {mapa(D, [], ir=True)}
+</div>
+<section id="temas">
+  <h2>Por temas</h2>
+  <p class="intro">Cada tema compara las {len(D.ns)} secciones entre sí y con {escape(D.M)} entero.</p>
+  <div class="temas">{tarjetas_temas}</div>
+</section>
+<section id="secciones">
+  <h2>Sección a sección</h2>
+  <p class="intro">Todas las cifras de una sección en una página, con sus calles.</p>
+  <div class="temas">{secciones}</div>
+</section>"""
+    return cuerpo
+
+
+def renta(D):
+    k = "renta_persona"
+    a, b = D.extremos(k)
+    A = D.i(k)["ano"]
+    h1 = f"La renta por persona va {D.rango(k)}"
+    lead = (f"Lo que ingresan los hogares de cada sección según el Atlas de renta del INE, hecho con los datos de Hacienda y "
+            f"otros registros. Cifras de {A}, netas: después de impuestos y cotizaciones.")
+    c = cifras([
+        (D.f(k, G), f"renta neta media por persona en {D.M}"),
+        (f"{decimal(D.val(k, b) / D.val(k, a))} veces", f"más en la sección {b} que en la {a}"),
+        (D.rango_corto("bajo60"), "por debajo del 60 % de la mediana española"),
+        (D.f("pensiones_renta", G), "de la renta son pensiones"),
+    ])
+    graficos = "".join([
+        tarjeta(D, "barras", "renta_persona"), tarjeta(D, "barras", "renta_hogar"),
+        tarjeta(D, "evolucion", "renta_persona", ancha=True),
+        tarjeta(D, "barras", "bajo60"), tarjeta(D, "barras", "sobre200"),
+        tarjeta(D, "pilas", "fuentes", ancha=True),
+        tarjeta(D, "barras", "mediana_uc"), tarjeta(D, "barras", "bajo10000"),
+        tarjeta(D, "barras", "gini"), tarjeta(D, "evolucion", "gini"),
+    ])
+    met = metodo([
+        f"<strong>Fuente.</strong> El Atlas de Distribución de Renta de los Hogares del INE, que cruza el padrón con los datos de la Agencia Tributaria "
+        f"y las haciendas forales. Se publica unos dos años después: el de {A} salió en otoño de {int(A) + 2}.",
+        "<strong>Renta neta.</strong> Lo que queda después de pagar el IRPF y las cotizaciones a la Seguridad Social. La renta bruta, antes de pagarlos, "
+        "es la que se reparte por fuentes (salarios, pensiones, prestaciones y otros ingresos).",
+        "<strong>Por unidad de consumo.</strong> Para comparar hogares de distinto tamaño, el primer adulto cuenta 1, cada persona de 14 años o más 0,5 "
+        "y cada menor de 14 0,3 (la escala de la OCDE modificada). La renta del hogar se divide entre esas unidades.",
+        "<strong>Por debajo del 60 % de la mediana.</strong> La parte de la población cuya renta por unidad de consumo no llega al 60 % de la mediana de "
+        "toda España. Desde el Atlas de 2023 esa mediana es la de toda España; antes era la de las comunidades de régimen fiscal común. Por ese cambio "
+        "aquí no se compara con años anteriores.",
+        "<strong>Índice de Gini.</strong> Mide la desigualdad dentro de cada sección: 0 si todos tuvieran la misma renta, 100 si uno solo la tuviera toda. "
+        "No compara una sección con otra.",
+    ])
+    return cabecera('<a href="/#temas">Temas</a> · Renta', h1, lead) + c + f"""
+<section>
+  {tu_seccion(D)}
+  {mapa(D, ["renta_persona", "renta_hogar", "mediana_uc", "bajo60", "sobre200", "gini"])}
+</section>
+<section>
+  <h2>Sección a sección</h2>
+  <p class="intro">{escape(evolucion_texto(D, k, "la renta por persona"))}</p>
+  <div class="tarjetas">{graficos}</div>
+</section>
+{met}"""
+
+
+def trabajo(D):
+    k = "paro"
+    C = D.i(k)["ano"]
+    h1 = f"El paro va {D.rango(k)}"
+    lead = (f"Quién trabaja, quién está en paro y en qué trabaja, según el censo anual del INE. El censo se hace con registros administrativos, "
+            f"no con una encuesta. Cifras de {C}.")
+    c = cifras([
+        (D.f(k, G), f"de paro en {D.M}"),
+        (D.f("ocupados", G), "de los mayores de 16 años trabaja"),
+        (D.f("cuenta_propia", G), "de quienes trabajan lo hacen por cuenta propia"),
+        (D.rango_corto("directivos"), "son directivos, profesionales o técnicos, según la sección"),
+    ])
+    graficos = "".join([
+        tarjeta(D, "barras", "paro"), tarjeta(D, "evolucion", "paro"),
+        tarjeta(D, "pilas", "actividad", ancha=True),
+        tarjeta(D, "barras", "ocupados"), tarjeta(D, "barras", "pensionistas"),
+        tarjeta(D, "pilas", "ocupacion", ancha=True),
+        tarjeta(D, "barras", "directivos"), tarjeta(D, "barras", "cuenta_propia"),
+        tarjeta(D, "pilas", "rama", ancha=True),
+    ])
+    met = metodo([
+        f"<strong>Fuente.</strong> El censo anual de población del INE, que desde 2021 se hace cada año con registros administrativos (padrón, Seguridad "
+        f"Social, prestaciones, pensiones…) en lugar de con cuestionarios. Las cifras de trabajo llegan hasta {C}.",
+        "<strong>Paro.</strong> Parados entre la suma de ocupados y parados de 16 años o más. Sale de los registros, así que no es la tasa de paro de la "
+        "Encuesta de Población Activa (EPA) ni el paro registrado del SEPE, y no se puede comparar con ellas.",
+        "<strong>Qué hace la gente.</strong> Cada persona de 16 años o más está en un solo grupo: trabaja, en paro, cobra una pensión de jubilación o "
+        "incapacidad, estudia u otra situación (por ejemplo, quien se dedica a su casa).",
+        "<strong>Sector y tipo de trabajo.</strong> Solo entre quienes trabajan. Los tipos de trabajo agrupan la Clasificación Nacional de Ocupaciones: "
+        "directivos, profesionales y técnicos; trabajadores cualificados, oficios y operarios; y ocupaciones elementales.",
+    ])
+    return cabecera('<a href="/#temas">Temas</a> · Trabajo', h1, lead) + c + f"""
+<section>
+  {tu_seccion(D)}
+  {mapa(D, ["paro", "ocupados", "pensionistas", "cuenta_propia", "directivos"])}
+</section>
+<section>
+  <h2>Sección a sección</h2>
+  <p class="intro">{escape(evolucion_texto(D, k, "el paro"))}</p>
+  <div class="tarjetas">{graficos}</div>
+</section>
+{met}"""
+
+
+def estudios(D):
+    k = "superior"
+    C = D.i(k)["ano"]
+    h1 = f"Los estudios superiores van {D.rango(k)}"
+    lead = f"Hasta dónde llegó en los estudios la gente de 15 años o más de cada sección, según el censo anual del INE. Cifras de {C}."
+    c = cifras([
+        (D.f(k, G), f"de los mayores de 15 años de {D.M} tiene estudios superiores"),
+        (D.rango_corto(k), "según la sección"),
+        (D.f("primaria", G), "llegó como mucho a primaria"),
+    ])
+    graficos = "".join([
+        tarjeta(D, "barras", "superior"), tarjeta(D, "barras", "primaria"),
+        tarjeta(D, "pilas", "estudios", ancha=True),
+        tarjeta(D, "evolucion", "superior", ancha=True),
+    ])
+    met = metodo([
+        "<strong>Fuente.</strong> El censo anual de población del INE, hecho con registros administrativos (entre ellos, los títulos del Ministerio de "
+        "Educación y de las universidades).",
+        "<strong>Niveles.</strong> Superiores: grados y licenciaturas universitarias, máster, doctorado y FP de grado superior. Bachillerato o FP de grado "
+        "medio: la segunda etapa de secundaria. ESO o similar: la primera etapa de secundaria. Primaria o menos: hasta la primaria, incluido quien no "
+        "terminó ningún estudio.",
+        "<strong>Quién cuenta.</strong> Toda la población de 15 años o más, también quien aún está estudiando: una sección con muchos jóvenes tiene más "
+        "gente que todavía no ha terminado.",
+    ])
+    return cabecera('<a href="/#temas">Temas</a> · Estudios', h1, lead) + c + f"""
+<section>
+  {tu_seccion(D)}
+  {mapa(D, ["superior", "primaria"])}
+</section>
+<section>
+  <h2>Sección a sección</h2>
+  <p class="intro">{escape(evolucion_texto(D, k, "la parte con estudios superiores"))}</p>
+  <div class="tarjetas">{graficos}</div>
+</section>
+{met}"""
+
+
+def edad(D):
+    k = "edad_media"
+    A = D.i(k)["ano"]
+    P = D.d["pir"]["ano"]
+    h1 = f"La edad media va {D.rango(k)}"
+    lead = (f"Cuánta gente vive en cada sección, qué edad tiene y cómo son sus hogares. La edad media y los hogares son del Atlas de renta del INE "
+            f"({A}); los habitantes y la pirámide, del censo anual ({P}).")
+    c = cifras([
+        (D.f("poblacion", G), f"habitantes en {D.M} ({D.i('poblacion')['ano']})"),
+        (D.f(k, G), "de edad media"),
+        (D.f("mayores", G), "tiene 65 años o más"),
+        (D.f("solos", G), "de los hogares son de una sola persona"),
+    ])
+    graficos = "".join([
+        tarjeta(D, "piramide", "pir", ancha=True, titulo="Pirámide de edad"),
+        tarjeta(D, "barras", "edad_media"), tarjeta(D, "barras", "poblacion"),
+        tarjeta(D, "barras", "menores"), tarjeta(D, "barras", "mayores"),
+        tarjeta(D, "barras", "tam_hogar"), tarjeta(D, "barras", "solos"),
+        tarjeta(D, "evolucion", "mayores", ancha=True),
+    ])
+    met = metodo([
+        f"<strong>Fuentes.</strong> La edad media, los menores, los mayores y los hogares salen de los indicadores demográficos del Atlas de renta del INE "
+        f"({A}). Los habitantes y la pirámide, del censo anual de población ({P}), que cuenta a quien vive en cada sección a 1 de enero. Por eso los "
+        f"habitantes del censo y los del Atlas no coinciden del todo.",
+        "<strong>Pirámide.</strong> Cada barra es la parte de la población de la sección que tiene esa edad y ese sexo, en grupos de cinco años; los de 85 "
+        f"años o más, juntos. La línea marca la pirámide de {escape(D.M)} entero, para comparar.",
+        "<strong>Hogares.</strong> Un hogar es la gente que vive en la misma vivienda. Los de una sola persona son, sobre todo, de gente mayor o joven que "
+        "vive sola.",
+    ])
+    return cabecera('<a href="/#temas">Temas</a> · Edad y hogares', h1, lead) + c + f"""
+<section>
+  {tu_seccion(D)}
+  {mapa(D, ["edad_media", "mayores", "menores", "solos", "tam_hogar", "poblacion"])}
+</section>
+<section>
+  <h2>Sección a sección</h2>
+  <p class="intro">{escape(evolucion_texto(D, "mayores", "la parte de mayores de 65"))}</p>
+  <div class="tarjetas">{graficos}</div>
+</section>
+{met}"""
+
+
+def origen(D):
+    C = D.d["comp"]["nacimiento"]
+    v = C["v"][G]
+    partes = C["partes"]
+    aqui = partes[0]
+    mayor = max(partes, key=lambda p: v[p["k"]] or 0)
+    h1 = f"El {decimal(v[aqui['k']])} % de los vecinos nació en {D.M}"
+    if mayor is not aqui:
+        h1 += f"; el {decimal(v[mayor['k']])} %, {mayor['t'][0].lower() + mayor['t'][1:]}"
+    lead = f"Dónde nació la gente que vive en cada sección y qué nacionalidad tiene, según el censo anual del INE. Cifras de {C['ano']}."
+    c = cifras([
+        (D.rango_corto("nacidos_aqui"), f"nacidos en {D.M}, según la sección"),
+        (D.f("nacidos_fuera", G), "nació en el extranjero"),
+        (D.f("extranjeros", G), "tiene nacionalidad extranjera"),
+    ])
+    graficos = "".join([
+        tarjeta(D, "pilas", "nacimiento", ancha=True),
+        tarjeta(D, "barras", "nacidos_aqui"), tarjeta(D, "barras", "nacidos_fuera"),
+        tarjeta(D, "barras", "extranjeros"), tarjeta(D, "evolucion", "nacidos_aqui"),
+    ])
+    met = metodo([
+        "<strong>Fuente.</strong> El censo anual de población del INE, que toma el lugar de nacimiento y la nacionalidad del padrón.",
+        f"<strong>Dónde nacieron.</strong> Se compara el lugar de nacimiento con el de residencia: en {escape(D.M)}, en otro pueblo de la misma provincia "
+        "(también la capital), en otra provincia de la misma comunidad, en otra comunidad o en el extranjero. Quien nació en el hospital de otro pueblo "
+        "cuenta como nacido allí, aunque su familia viviera aquí: por eso los nacidos en el propio pueblo suelen ser pocos en los pueblos sin hospital.",
+        "<strong>Nacidos en el extranjero y extranjeros.</strong> No son lo mismo: muchos nacidos fuera tienen nacionalidad española, y algunos "
+        "extranjeros nacieron en España.",
+    ])
+    return cabecera('<a href="/#temas">Temas</a> · Origen', h1, lead) + c + f"""
+<section>
+  {tu_seccion(D)}
+  {mapa(D, ["nacidos_aqui", "nacidos_fuera", "extranjeros"])}
+</section>
+<section>
+  <h2>Sección a sección</h2>
+  <p class="intro">{escape(evolucion_texto(D, "nacidos_aqui", "la parte de nacidos en el pueblo"))}</p>
+  <div class="tarjetas">{graficos}</div>
+</section>
+{met}"""
+
+
+GRUPOS_FICHA = [
+    ("renta", "Renta", ["renta_persona", "renta_hogar", "mediana_uc", "bajo60", "sobre200", "gini", "pensiones_renta"]),
+    ("trabajo", "Trabajo", ["paro", "ocupados", "pensionistas", "cuenta_propia", "directivos"]),
+    ("estudios", "Estudios", ["superior", "primaria"]),
+    ("edad", "Edad y hogares", ["poblacion", "edad_media", "menores", "mayores", "tam_hogar", "solos"]),
+    ("origen", "Origen", ["nacidos_aqui", "nacidos_fuera", "extranjeros"]),
+]
+
+
+def diferencia(D, k, n):
+    v, g = D.val(k, n), D.val(k, G)
+    u = D.i(k)["u"]
+    if v is None or g is None:
+        return ""
+    if u == "num":
+        return f"{decimal(100 * v / g)} % de {D.M}"
+    d = v - g
+    if abs(d) < 0.03 * abs(g) or (u == "pct" and abs(d) < 0.5):
+        return f"como {D.M}"
+    if u == "pct":
+        mag = f"{decimal(abs(d))} punto{'s' if round(abs(d), 1) != 1 else ''}"
+    else:
+        mag = fmt(abs(d), u)
+    return f"{mag} {'más' if d > 0 else 'menos'}"
+
+
+def seccion(D, n):
+    s = D.secc[n]
+    filas = []
+    for tema, nombre, claves in GRUPOS_FICHA:
+        href = next(h for k, h, _ in TEMAS if k == tema)
+        filas.append(f'<tr class="grupo"><th colspan="4" scope="colgroup">{nombre}<a href="{href}">Ver el tema →</a></th></tr>')
+        for k in claves:
+            d = D.i(k)
+            filas.append(f'<tr><th scope="row">{escape(d["t"])} <span class="difer">({d["ano"]})</span></th>'
+                         f'<td class="n"><b>{escape(D.f(k, n))}</b></td><td class="n">{escape(D.f(k, G))}</td>'
+                         f'<td class="difer">{escape(diferencia(D, k, n))}</td></tr>')
+    calles = "".join(f"<li>{escape(c)}</li>" for c in s["calles"])
+    anterior = f'<a href="/seccion/{n - 1}">← Sección {n - 1}</a>' if n - 1 in D.secc else "<span></span>"
+    siguiente = f'<a href="/seccion/{n + 1}">Sección {n + 1} →</a>' if n + 1 in D.secc else "<span></span>"
+    lugares = (f"Por aquí: {', '.join(s['lugares'])} y {s['num_lugares'] - len(s['lugares'])} lugares más." if s["lugares"] else "")
+    lead = f"{D.f('poblacion', n)} habitantes ({D.i('poblacion')['ano']}). {escape(lugares)}"
+    c = cifras([
+        (D.f("renta_persona", n), f"renta por persona ({D.f('renta_persona', G)} en {D.M})"),
+        (D.f("paro", n), f"de paro ({D.f('paro', G)} en {D.M})"),
+        (D.f("superior", n), f"con estudios superiores ({D.f('superior', G)})"),
+        (D.f("edad_media", n), f"de edad media ({D.f('edad_media', G)})"),
+    ])
+    graficos = "".join([
+        tarjeta(D, "piramide", "pir", titulo=f"Pirámide de edad de la sección {n}", solo=n),
+        tarjeta(D, "pilas", "fuentes", solo=n),
+        tarjeta(D, "pilas", "actividad", solo=n),
+        tarjeta(D, "pilas", "estudios", solo=n),
+        tarjeta(D, "pilas", "nacimiento", solo=n),
+        tarjeta(D, "pilas", "ocupacion", solo=n),
+    ])
+    return f"""<p class="antetitulo"><a href="/#secciones">Secciones</a> · {escape(s["id"])}</p>
+<div class="hero">
+  <div>
+    <h1>Sección {n}</h1>
+    <p class="lead">{lead}</p>
+    <p class="encontrada" id="encontrada" role="status" hidden></p>
+    <p><button type="button" class="v2-pill-claro" id="es-mia" aria-pressed="false">Es mi sección</button></p>
+    {c}
+  </div>
+  {mapa(D, [], ir=True, solo=n, titulo=f"Dónde está la sección {n}")}
+</div>
+<section>
+  <h2>Todas las cifras</h2>
+  <p class="intro">Cada cifra de la sección {n} junto a la de {escape(D.M)} entero. Entre paréntesis, el año de cada dato.</p>
+  <div class="caja scroll"><table class="ficha-datos">
+    <thead><tr><th scope="col">Cifra</th><th scope="col" class="n">Sección {n}</th><th scope="col" class="n">{escape(D.M)}</th><th scope="col">Diferencia</th></tr></thead>
+    <tbody>{"".join(filas)}</tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Cómo es por dentro</h2>
+  <div class="tarjetas">{graficos}</div>
+</section>
+<section>
+  <h2>Sus calles y lugares</h2>
+  <p class="intro">Del Callejero de Gines. Cada calle está en la sección por la que pasa la mayor parte de su recorrido: una calle larga puede
+  cruzar a otra sección.</p>
+  <div class="caja texto"><ul class="calles">{calles}</ul></div>
+  <nav class="navsecc" aria-label="Otras secciones">{anterior}{siguiente}</nav>
+</section>"""
+
+
+def fuentes(D):
+    filas = []
+    for f in D.d["fuentes"]:
+        anos = f.get("anos") or []
+        usado = f.get("ano", "")
+        filas.append(f'<tr><td><a href="{escape(f["pagina"])}">{escape(f["nombre"])}</a><br><span class="difer">INE, tabla {f["tabla"]}</span></td>'
+                     f'<td>{usado}<br><span class="difer">{anos[0] + "–" + anos[-1] if len(anos) > 1 else ""}</span></td>'
+                     f'<td>{escape(f["descargado"])}</td><td><code>{escape(f["sha256_provincia"][:16])}…</code></td></tr>')
+    cambio = D.d.get("cambio_secciones")
+    texto_cambio = ""
+    if cambio and cambio["nuevas"]:
+        nuevas = ", ".join(f"la {n} ({fmt(p, 'num')} habitantes)" if p is not None else f"la {n}" for n, p in cambio["nuevas"].items())
+        texto_cambio = (f"<p><strong>Secciones nuevas.</strong> En {cambio['ano']} el INE redibujó las secciones de {escape(D.M)}: "
+                        f"{'aparece ' if len(cambio['nuevas']) == 1 else 'aparecen '}{nuevas}. Mientras el Atlas de renta y el resto del censo sigan con "
+                        f"las secciones anteriores, esta web usa el mapa de antes y los datos hasta el último año con esas mismas secciones.</p>")
+    return f"""<p class="antetitulo">Sobre esta web</p>
+<h1>Fuentes y método</h1>
+<p class="lead">Todo sale de tablas públicas del Instituto Nacional de Estadística (INE). Solo hay totales por sección: ningún dato de una persona o de un hogar.</p>
+<section>
+  <h2>Las tablas</h2>
+  <p class="intro">Cada tabla se descarga entera para la provincia y se guarda solo la parte de {escape(D.M)}, con la huella (SHA-256) de la descarga completa para poder comprobarla.</p>
+  <div class="caja scroll"><table class="tabla-fuentes">
+    <thead><tr><th>Tabla</th><th>Año usado<br><span class="difer">años con estas secciones</span></th><th>Descargada</th><th>SHA-256</th></tr></thead>
+    <tbody>{"".join(filas)}</tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Cómo se hace</h2>
+  <div class="caja texto">
+    <p><strong>Secciones censales.</strong> El INE divide cada municipio en secciones de unos cientos a unos pocos miles de habitantes para organizar el censo y
+    las elecciones. {escape(D.M)} tiene {len(D.ns)}. Los límites son los del <a href="{escape(D.d["seccionado"])}">seccionado del INE</a> que corresponde a los datos.</p>
+    {texto_cambio}
+    <p><strong>Dos fuentes con años distintos.</strong> El Atlas de distribución de renta de los hogares sale unos dos años después del año de la renta;
+    el censo anual de población, antes. Cada cifra dice de qué año es.</p>
+    <p><strong>Lo que el INE no publica.</strong> Cuando una cifra correspondería a muy pocas personas, el INE la oculta para que nadie pueda ser
+    reconocido. Aquí se muestra como «—», nunca se estima.</p>
+    <p><strong>Las calles de cada sección.</strong> Salen del <a href="https://callejero.gines.city">Callejero de Gines</a>: cada calle, plaza o
+    edificio se asigna a la sección por la que pasa la mayor parte de su trazado.</p>
+    <p><strong>Para reutilizar.</strong> Todas las cifras están en <a href="/datos.json">datos.json</a> (CC BY 4.0, citando al INE como fuente
+    original). El código que lo descarga y lo construye está en <a href="https://github.com/Gines-City/gente">GitHub</a> (AGPL) y sirve para cualquier
+    municipio de España.</p>
+  </div>
+</section>"""
+
+
+def no_encontrada():
+    return """<p class="antetitulo">Error 404</p>
+<h1>Esta página no existe</h1>
+<p class="lead">Puede que el enlace esté mal escrito. Empieza por el <a href="/">mapa de las secciones</a> o busca tu calle arriba.</p>"""
+
+
+SECCIONES = []
+
+
+def escribir(publico, datos, version):
+    """Write every page under public/; returns the paths written."""
+    global SECCIONES
+    D = Datos(datos)
+    SECCIONES = D.ns
+    M = D.M
+    paginas = [
+        ("/", "index.html", SITIO, f"Quién vive en cada parte de {M}: renta, trabajo, estudios, edad y origen en sus {len(D.ns)} secciones censales, con datos del INE.", inicio(D), None),
+        ("/renta", "renta.html", "Renta", f"La renta por persona y por hogar, la desigualdad y de dónde vienen los ingresos en cada sección censal de {M}.", renta(D), None),
+        ("/trabajo", "trabajo.html", "Trabajo", f"Paro, empleo, pensionistas, sectores y tipos de trabajo en cada sección censal de {M}.", trabajo(D), None),
+        ("/estudios", "estudios.html", "Estudios", f"Hasta dónde llegó en los estudios la gente de cada sección censal de {M}.", estudios(D), None),
+        ("/edad", "edad.html", "Edad y hogares", f"Habitantes, edad, pirámide de población y hogares en cada sección censal de {M}.", edad(D), None),
+        ("/origen", "origen.html", "Origen", f"Dónde nació y qué nacionalidad tiene la gente de cada sección censal de {M}.", origen(D), None),
+        ("/fuentes", "fuentes.html", "Fuentes y método", "Las tablas del INE que usa Gente de Gines, sus años y cómo se calcula cada cifra.", fuentes(D), None),
+    ]
+    for n in D.ns:
+        paginas.append((f"/seccion/{n}", f"seccion/{n}.html", f"Sección {n}",
+                        f"Renta, trabajo, estudios, edad y origen de la sección censal {n} de {M}, comparados con el pueblo entero.", seccion(D, n), n))
+    escritas = []
+    for ruta, fichero, titulo, desc, cuerpo, n in paginas:
+        destino = Path(publico) / fichero
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(marco(ruta, titulo, desc, cuerpo, version, n))
+        escritas.append(fichero)
+    (Path(publico) / "404.html").write_text(marco("/404", "Página no encontrada", "Esta página no existe.", no_encontrada(), version)
+                                            .replace('<link rel="canonical" href="https://gentede.gines.city/404">\n', '<meta name="robots" content="noindex">\n'))
+    escritas.append("404.html")
+    (Path(publico) / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{ORIGEN}{'' if r == '/' else r}</loc></url>\n" for r, *_ in paginas) + "</urlset>\n")
+    (Path(publico) / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ORIGEN}/sitemap.xml\n")
+    return escritas

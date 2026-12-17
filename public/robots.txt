@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gentede.gines.city/sitemap.xml

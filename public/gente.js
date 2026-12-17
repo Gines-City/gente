@@ -1,0 +1,424 @@
+// Gente de Gines: draws every chart of a page from /datos.json, finds streets, remembers your section.
+// The pages (written by tools/paginas.py) carry empty <div class="lienzo" data-grafico="…">: this fills them.
+
+const V = document.documentElement.dataset.v || '';
+const D = await fetch('/datos.json?v=' + V).then(r => r.json());
+const G = 'gines';
+const S = D.secciones;
+const NS = S.map(s => s.n);
+const LS = 'gente.seccion';
+
+// ---------- numbers ----------
+const num = (v, d = 0) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (v, u) => v == null ? '—' : u === 'eur' ? num(Math.round(v)) + ' €' : u === 'pct' ? num(v, 1) + ' %'
+  : u === 'anos' ? num(v, 1) + ' años' : u === 'num' ? num(Math.round(v)) : num(v, 1);
+const corto = (v, u) => v == null ? '—' : u === 'eur' ? num(Math.round(v)) + ' €' : u === 'pct' ? num(v, 1) + ' %' : u === 'num' ? num(Math.round(v)) : num(v, 1);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const minus = t => t.charAt(0).toLocaleLowerCase('es') + t.slice(1);
+
+// ---------- your section ----------
+const fija = +document.body.dataset.seccion || null;  // a section's own page
+const guardada = () => { const n = +localStorage.getItem(LS); return NS.includes(n) ? n : null; };
+let sel = fija || guardada();
+
+function recordar(n) {
+  if (n) localStorage.setItem(LS, n); else localStorage.removeItem(LS);
+  actualizarMiSeccion();
+}
+function actualizarMiSeccion() {
+  const n = guardada();
+  const tab = document.getElementById('mi-seccion');
+  if (tab) tab.href = n ? '/seccion/' + n : '/#secciones';
+  const mia = document.getElementById('es-mia');
+  if (mia) {
+    const es = n === fija;
+    mia.setAttribute('aria-pressed', es);
+    mia.textContent = es ? 'Es mi sección ✓' : 'Es mi sección';
+  }
+}
+function elegir(n) {
+  sel = sel === n && !fija ? null : n;
+  if (!fija) recordar(sel);
+  dibujarTodo();
+}
+
+// ---------- the street search ----------
+const CALLES = [];
+for (const s of S) for (const c of s.calles) CALLES.push([c, s.n]);
+CALLES.sort((a, b) => a[0].localeCompare(b[0], 'es'));
+const norm = t => t.toLocaleLowerCase('es').normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim();
+const lista = document.getElementById('calles');
+if (lista) lista.innerHTML = CALLES.map(([c]) => `<option value="${esc(c)}">`).join('');
+const q = document.getElementById('q');
+const form = document.getElementById('buscar');
+
+function buscar() {
+  const t = norm(q.value);
+  if (!t) return;
+  const hit = CALLES.find(([c]) => norm(c) === t) || CALLES.find(([c]) => norm(c).includes(t))
+    || CALLES.find(([c]) => t.split(' ').every(p => norm(c).includes(p)));
+  if (!hit) {
+    q.setCustomValidity(`No encuentro «${q.value.trim()}». Prueba con otra parte del nombre.`);
+    q.reportValidity();
+    return;
+  }
+  location.href = `/seccion/${hit[1]}?calle=${encodeURIComponent(hit[0])}`;
+}
+form?.addEventListener('submit', e => { e.preventDefault(); buscar(); });
+q?.addEventListener('input', () => q.setCustomValidity(''));
+q?.addEventListener('change', () => { if (CALLES.some(([c]) => c === q.value)) buscar(); });
+document.querySelectorAll('[data-buscar]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelector('.v2-side [data-v2-close]')?.click();
+  q?.focus();
+}));
+
+// A section page reached from the search: say where the street is, and remember it.
+if (fija) {
+  const calle = new URLSearchParams(location.search).get('calle');
+  const aviso = document.getElementById('encontrada');
+  if (calle && aviso && S.find(s => s.n === fija).calles.includes(calle)) {
+    aviso.textContent = `${calle} está en la sección ${fija}. La recordaremos como tu sección.`;
+    aviso.hidden = false;
+    recordar(fija);
+  }
+  document.getElementById('es-mia')?.addEventListener('click', () => recordar(guardada() === fija ? null : fija));
+}
+actualizarMiSeccion();
+
+// "Mark your section" buttons
+document.querySelectorAll('.tu-botones').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button[data-n]');
+  if (b) elegir(+b.dataset.n);
+}));
+
+// ---------- charts ----------
+const svgTag = (w, h, label, body) =>
+  `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const ancho = el => Math.max(280, Math.round(el.clientWidth || el.parentElement.clientWidth || 600));
+const anchoTexto = (t, px = 13) => t.length * px * 0.56;
+const bonito = (lo, hi, n = 4) => {  // round ticks covering lo..hi
+  const paso0 = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(paso0 || 1));
+  const paso = [1, 2, 2.5, 5, 10].map(m => m * mag).find(p => p >= paso0) || mag * 10;
+  const a = Math.floor(lo / paso) * paso, b = Math.ceil(hi / paso) * paso;
+  const t = [];
+  for (let v = a; v <= b + paso / 2; v += paso) t.push(+v.toFixed(6));
+  return t;
+};
+const PALETA = ['var(--cobalt)', 'var(--teal)', 'var(--albero)', '#8a5cc2', '#8b95a8'];
+const TEXTO_SOBRE = ['#fff', '#fff', '#1d1d1f', '#fff', '#fff'];
+
+// Map: sections in a flat projection (fine at the scale of a town).
+const pts = S.flatMap(s => s.geom);
+const lat0 = pts.reduce((a, p) => a + p[1], 0) / pts.length, kx = Math.cos(lat0 * Math.PI / 180);
+const X0 = Math.min(...pts.map(p => p[0] * kx)), X1 = Math.max(...pts.map(p => p[0] * kx));
+const Y0 = Math.min(...pts.map(p => p[1])), Y1 = Math.max(...pts.map(p => p[1]));
+function centro(q) {  // area centroid of a ring
+  let a = 0, cx = 0, cy = 0;
+  for (let i = 0; i < q.length; i++) {
+    const [x1, y1] = q[i], [x2, y2] = q[(i + 1) % q.length], f = x1 * y2 - x2 * y1;
+    a += f; cx += (x1 + x2) * f; cy += (y1 + y2) * f;
+  }
+  return a ? [cx / (3 * a), cy / (3 * a)] : q[0];
+}
+
+function mapa(el) {
+  const claves = el.dataset.claves ? el.dataset.claves.split(',') : [];
+  const k = el.dataset.actual || claves[0];
+  const solo = +el.dataset.solo || null;
+  const w = ancho(el), m = 14;
+  const esca = Math.min((w - 2 * m) / (X1 - X0), (Math.min(w, 560) * 0.95 - 2 * m) / (Y1 - Y0));
+  const W = (X1 - X0) * esca + 2 * m, H = (Y1 - Y0) * esca + 2 * m;
+  const P = p => [(p[0] * kx - X0) * esca + m + (w - W) / 2, (Y1 - p[1]) * esca + m];
+  const d = k ? D.ind[k] : null;
+  const vals = d ? NS.map(n => d.v[n]).filter(v => v != null) : [];
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const clase = v => v == null ? null : Math.min(4, Math.floor((v - lo) / ((hi - lo) || 1) * 5));
+  const marcada = solo || sel;
+  let cuerpo = '';
+  for (const s of S) {
+    const q = s.geom.map(P);
+    const [cx, cy] = centro(q);
+    const v = d ? d.v[s.n] : null;
+    const fill = d ? (v == null ? 'var(--surface-soft)' : `var(--r${clase(v)})`) : solo ? (s.n === solo ? 'var(--tu)' : 'var(--r0)') : 'var(--r1)';
+    const on = s.n === marcada ? ' on' : '';
+    const titulo = d ? `Sección ${s.n}: ${fmt(v, d.u)}` : `Sección ${s.n}`;
+    cuerpo += `<path class="seccion${on}" data-n="${s.n}" fill="${fill}" d="M${q.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L')}Z"><title>${esc(titulo)}</title></path>`;
+    const conValor = d && w >= 520;  // on a phone the small sections have no room for the figure
+    const tono = (d && v != null && clase(v) >= 3) || (solo && s.n === solo) ? 'num claro' : 'num';
+    cuerpo += `<text class="${tono}" x="${cx.toFixed(0)}" y="${(cy - (conValor ? 7 : 0)).toFixed(0)}" text-anchor="middle" dominant-baseline="middle">${s.n}</text>`;
+    if (conValor) cuerpo += `<text class="${tono}" style="font-size:12px;font-weight:600" x="${cx.toFixed(0)}" y="${(cy + 10).toFixed(0)}" text-anchor="middle" dominant-baseline="middle">${esc(corto(v, d.u))}</text>`;
+  }
+  // the selected section on top, so its outline is not hidden by its neighbours
+  el.innerHTML = svgTag(w, Math.round(H), d ? `Mapa de las secciones de ${D.municipio}: ${d.t}` : `Mapa de las ${S.length} secciones de ${D.municipio}`, cuerpo);
+  const on = el.querySelector('path.on');
+  if (on) on.parentNode.insertBefore(on, on.parentNode.querySelector('text'));
+  const leyenda = el.parentElement.querySelector('ul.leyenda');
+  if (leyenda) {
+    if (d) {
+      const paso = (hi - lo) / 5;
+      leyenda.innerHTML = [0, 1, 2, 3, 4].map(i => `<li><span class="llave" style="background:var(--r${i})"></span>${esc(corto(lo + paso * i, d.u))} – ${esc(corto(i === 4 ? hi : lo + paso * (i + 1), d.u))}</li>`).join('')
+        + (vals.length < NS.length ? '<li><span class="llave" style="background:var(--surface-soft)"></span>oculto por el INE</li>' : '');
+    } else leyenda.innerHTML = '';
+    leyenda.hidden = !d;
+  }
+}
+
+function barras(el) {
+  const d = D.ind[el.dataset.clave];
+  const w = ancho(el), fila = 30, arriba = 22, izq = 82, der = 86;
+  const vals = NS.map(n => d.v[n]), g = d.v[G];
+  const tope = Math.max(...vals.filter(v => v != null), g ?? 0) * 1.04 || 1;
+  const Xv = v => izq + v / tope * (w - izq - der);
+  let c = '';
+  NS.forEach((n, i) => {
+    const y = arriba + i * fila, v = d.v[n], on = n === sel ? ' on' : '';
+    c += `<g data-n="${n}"><rect class="fondo" x="${izq}" y="${y + 5}" width="${w - izq - der}" height="${fila - 10}" rx="5"/>`;
+    c += `<text class="etq${on}" x="0" y="${y + fila / 2 + 4}">Sección ${n}</text>`;
+    if (v == null) c += `<text class="oculto-ine" x="${izq + 8}" y="${y + fila / 2 + 4}">oculto por el INE</text>`;
+    else c += `<rect class="barra${on}" x="${izq}" y="${y + 5}" width="${Math.max(2, Xv(v) - izq).toFixed(1)}" height="${fila - 10}" rx="5"/>`
+      + `<text class="valor${on}" x="${w - der + 8}" y="${y + fila / 2 + 4}">${esc(fmt(v, d.u))}</text>`;
+    c += `<title>Sección ${n}: ${esc(fmt(v, d.u))}</title></g>`;
+  });
+  const h = arriba + NS.length * fila + 4;
+  if (g != null) {
+    const xg = Xv(g), etq = `${D.municipio}: ${fmt(g, d.u)}`;
+    const ancla = xg + anchoTexto(etq) / 2 > w ? 'end' : xg - anchoTexto(etq) / 2 < 0 ? 'start' : 'middle';
+    c += `<line class="gines" x1="${xg.toFixed(1)}" x2="${xg.toFixed(1)}" y1="${arriba - 2}" y2="${h - 2}"/>`
+      + `<text x="${xg.toFixed(1)}" y="13" text-anchor="${ancla}" style="font-weight:600">${esc(etq)}</text>`;
+  }
+  el.innerHTML = svgTag(w, h, `${d.t} en cada sección`, c);
+}
+
+function evolucion(el) {
+  const d = D.ind[el.dataset.clave];
+  const anos = Object.keys(d.serie[G]).sort();
+  const w = ancho(el), h = Math.round(Math.min(320, Math.max(230, w * 0.42))), m = { l: 64, r: 34, t: 12, b: 26 };
+  const todos = [...NS, G].flatMap(u => anos.map(a => d.serie[u][a])).filter(v => v != null);
+  const ticks = bonito(Math.min(...todos), Math.max(...todos));
+  const lo = ticks[0], hi = ticks[ticks.length - 1];
+  const X = i => m.l + i * (w - m.l - m.r) / Math.max(1, anos.length - 1);
+  const Y = v => m.t + (hi - v) / ((hi - lo) || 1) * (h - m.t - m.b);
+  let c = '';
+  for (const t of ticks) c += `<line class="rejilla" x1="${m.l}" x2="${w - m.r}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}"/><text x="${m.l - 8}" y="${(Y(t) + 4).toFixed(1)}" text-anchor="end">${esc(corto(t, d.u))}</text>`;
+  const cada = Math.ceil(anos.length / Math.max(2, Math.floor((w - m.l - m.r) / 46)));
+  anos.forEach((a, i) => { if (i % cada === 0 || i === anos.length - 1) c += `<text x="${X(i).toFixed(1)}" y="${h - 6}" text-anchor="middle">${a}</text>`; });
+  const linea = u => {
+    let p = '', abierto = false;
+    anos.forEach((a, i) => {
+      const v = d.serie[u][a];
+      if (v == null) { abierto = false; return; }
+      p += (abierto ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1);
+      abierto = true;
+    });
+    return p;
+  };
+  const orden = [...NS].sort((a, b) => (a === sel) - (b === sel));
+  c += `<path class="linea gines-l" d="${linea(G)}"><title>${esc(D.municipio)}</title></path>`;
+  for (const n of orden) c += `<path class="linea${n === sel ? ' on' : ''}" data-n="${n}" d="${linea(n)}"><title>Sección ${n}</title></path>`;
+  // end labels, pushed apart so they do not overlap
+  const ult = anos[anos.length - 1];
+  const etqs = NS.filter(n => d.serie[n][ult] != null).map(n => ({ n, y: Y(d.serie[n][ult]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < etqs.length; i++) if (etqs[i].y - etqs[i - 1].y < 13) etqs[i].y = etqs[i - 1].y + 13;
+  const exceso = etqs.length ? etqs[etqs.length - 1].y - (h - m.b) : 0;
+  if (exceso > 0) etqs.forEach(e => { e.y -= exceso; });
+  for (const e of etqs) c += `<text class="etq${e.n === sel ? ' on' : ''}" data-n="${e.n}" x="${w - m.r + 6}" y="${(e.y + 4).toFixed(1)}">${e.n}</text>`;
+  el.innerHTML = svgTag(w, h, `${d.t}, ${anos[0]}–${ult}, en cada sección`, c);
+  const leyenda = el.parentElement.querySelector('ul.leyenda') || el.insertAdjacentElement('afterend', document.createElement('ul'));
+  leyenda.className = 'leyenda';
+  leyenda.innerHTML = `<li><span class="llave larga" style="background:var(--r2)"></span>Cada sección (número al final)</li>`
+    + `<li><span class="llave larga" style="background:none;border-top:2px dashed var(--ink);border-radius:0;height:0;vertical-align:3px"></span>${esc(D.municipio)}</li>`
+    + (sel ? `<li><span class="llave larga" style="background:var(--tu)"></span>Sección ${sel}</li>` : '');
+}
+
+function pilas(el) {
+  const c0 = D.comp[el.dataset.clave];
+  const solo = +el.dataset.solo || null;
+  const filas = solo ? [solo, G] : [...NS, G];
+  const w = ancho(el), fila = 34, izq = 82;
+  let c = '';
+  filas.forEach((u, i) => {
+    const y = i * fila + (u === G ? 8 : 0), v = c0.v[u], on = u === sel ? ' on' : '';
+    let x = izq;
+    const etq = u === G ? D.municipio : `Sección ${u}`;
+    c += `<g${u === G ? '' : ` data-n="${u}"`}><text class="etq${on}" x="0" y="${y + fila / 2 + 4}" ${u === G ? 'style="fill:var(--ink)"' : ''}>${esc(etq)}</text>`;
+    const total = c0.partes.reduce((a, p) => a + (v[p.k] || 0), 0);
+    if (!total) c += `<text class="oculto-ine" x="${izq + 8}" y="${y + fila / 2 + 4}">oculto por el INE</text>`;
+    c0.partes.forEach((p, j) => {
+      const val = v[p.k];
+      if (!val) return;
+      const ww = val / Math.max(100, total) * (w - izq);
+      c += `<rect x="${x.toFixed(1)}" y="${y + 4}" width="${Math.max(0, ww - 1).toFixed(1)}" height="${fila - 8}" fill="${PALETA[j]}"><title>${esc(etq)} · ${esc(p.t)}: ${num(val, 1)} %</title></rect>`;
+      const texto = num(val, 0) + ' %';
+      if (ww > anchoTexto(texto, 12) + 8) c += `<text x="${(x + ww / 2).toFixed(1)}" y="${y + fila / 2 + 4}" text-anchor="middle" style="fill:${TEXTO_SOBRE[j]};font-size:12px;font-weight:600">${texto}</text>`;
+      x += ww;
+    });
+    if (on) c += `<rect x="${izq - 1}" y="${y + 3}" width="${w - izq + 1}" height="${fila - 6}" fill="none" stroke="var(--tu)" stroke-width="2.5" rx="2"/>`;
+    c += '</g>';
+  });
+  const h = filas.length * fila + 8;
+  el.innerHTML = svgTag(w, h, `${c0.t}: reparto en cada sección`, c);
+  el.parentElement.querySelector('ul.leyenda').innerHTML = c0.partes.map((p, j) => `<li><span class="llave" style="background:${PALETA[j]}"></span>${esc(p.t)}</li>`).join('');
+}
+
+function piramide(el) {
+  const P = D.pir;
+  const u = +el.dataset.solo || sel || G;
+  const w = ancho(el), fila = 17, arriba = 22, medio = 52;
+  const v = P.v[u], g = P.v[G];
+  const tope = Math.max(...[...v.h, ...v.m, ...g.h, ...g.m].filter(x => x != null)) * 1.08;
+  const lado = (w - medio) / 2;
+  const n = P.grupos.length;
+  const Y = i => arriba + (n - 1 - i) * fila;  // the youngest at the bottom
+  const Xh = x => lado - x / tope * (lado - 10), Xm = x => lado + medio + x / tope * (lado - 10);
+  let c = `<text x="${lado - 4}" y="13" text-anchor="end" style="font-weight:600;fill:var(--cobalt)">Hombres</text>`
+    + `<text x="${lado + medio + 4}" y="13" style="font-weight:600;fill:var(--albero)">Mujeres</text>`;
+  P.grupos.forEach((t, i) => {
+    const y = Y(i);
+    c += `<text x="${lado + medio / 2}" y="${y + fila / 2 + 4}" text-anchor="middle" style="font-size:12px">${t}</text>`;
+    if (v.h[i] != null) c += `<rect class="hombres" x="${Xh(v.h[i]).toFixed(1)}" y="${y + 1.5}" width="${(lado - Xh(v.h[i])).toFixed(1)}" height="${fila - 3}"><title>Hombres de ${t} años: ${num(v.h[i], 1)} %</title></rect>`;
+    if (v.m[i] != null) c += `<rect class="mujeres" x="${lado + medio}" y="${y + 1.5}" width="${(Xm(v.m[i]) - lado - medio).toFixed(1)}" height="${fila - 3}"><title>Mujeres de ${t} años: ${num(v.m[i], 1)} %</title></rect>`;
+  });
+  if (u !== G) {  // the whole town, as an outline
+    const paso = (X, lista) => lista.map((x, i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)},${(Y(i) + fila).toFixed(1)}L${X(x).toFixed(1)},${Y(i).toFixed(1)}`).join('');
+    c += `<path class="contorno" d="${paso(Xh, g.h)}"/><path class="contorno" d="${paso(Xm, g.m)}"/>`;
+  }
+  const h = arriba + n * fila + 4;
+  el.innerHTML = svgTag(w, h, `Pirámide de edad de ${u === G ? D.municipio : 'la sección ' + u}`, c);
+  const fig = el.closest('figure');
+  if (!el.dataset.solo) fig.querySelector('h3').textContent = `Pirámide de edad: ${u === G ? D.municipio + ' entero' : 'sección ' + u}`;
+  fig.querySelector('ul.leyenda').innerHTML = `<li><span class="llave" style="background:var(--cobalt)"></span>Hombres</li><li><span class="llave" style="background:var(--albero)"></span>Mujeres</li>`
+    + (u !== G ? `<li><span class="llave larga" style="background:none;border:1.5px solid var(--ink);height:8px"></span>${esc(D.municipio)} entero</li>` : '<li>Marca una sección arriba para verla junto a la de todo el pueblo.</li>')
+    + `<li>Cada barra: parte de la población (%) con esa edad y sexo.</li>`;
+}
+
+const DIBUJA = { mapa, barras, evolucion, pilas, piramide };
+const lienzos = [...document.querySelectorAll('.lienzo[data-grafico]')];
+function dibujarTodo() {
+  for (const el of lienzos) {
+    try { DIBUJA[el.dataset.grafico](el); } catch (e) { console.error(el.dataset.grafico, el.dataset.clave, e); }
+  }
+  document.querySelectorAll('.tu-botones button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === sel));
+}
+dibujarTodo();
+
+let anchoPrevio = new Map();
+const ro = new ResizeObserver(entradas => {
+  for (const e of entradas) {
+    const w = Math.round(e.contentRect.width);
+    if (anchoPrevio.get(e.target) !== w) {
+      const antes = anchoPrevio.has(e.target);
+      anchoPrevio.set(e.target, w);
+      if (antes) DIBUJA[e.target.dataset.grafico](e.target);
+    }
+  }
+});
+lienzos.forEach(el => ro.observe(el));
+
+// Clicking a section on a chart marks it; on a map that leads somewhere, it opens its page.
+for (const el of lienzos) el.addEventListener('click', e => {
+  const t = e.target.closest('[data-n]');
+  if (!t) return;
+  if (el.dataset.ir) location.href = '/seccion/' + t.dataset.n;
+  else if (!fija) elegir(+t.dataset.n);
+});
+
+// Map switches: which figure colours it
+document.querySelectorAll('.cambiar').forEach(grupo => grupo.addEventListener('click', e => {
+  const b = e.target.closest('button[data-ind]');
+  if (!b) return;
+  const fig = grupo.closest('figure'), el = fig.querySelector('.lienzo'), d = D.ind[b.dataset.ind];
+  el.dataset.actual = b.dataset.ind;
+  grupo.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  fig.querySelector('h3').textContent = 'Mapa: ' + minus(d.corto);
+  const nombre = String(d.tabla).startsWith('31') || String(d.tabla).startsWith('37') ? 'Atlas de renta' : 'Censo anual';
+  fig.querySelector('p.nota').innerHTML = `${nombre} ${d.ano} · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=${d.tabla}">INE, tabla ${d.tabla}</a>`;
+  mapa(el);
+}));
+
+// ---------- "Copiar imagen": the chart as a PNG, with its title and source ----------
+const PROPS = ['fill', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray', 'fill-opacity', 'opacity', 'font-family', 'font-size', 'font-weight', 'font-style', 'paint-order'];
+function svgSuelto(svg) {
+  const copia = svg.cloneNode(true);
+  const orig = svg.querySelectorAll('*'), dest = copia.querySelectorAll('*');
+  orig.forEach((o, i) => {
+    const cs = getComputedStyle(o);
+    dest[i].setAttribute('style', PROPS.map(p => `${p}:${cs.getPropertyValue(p)}`).join(';'));
+  });
+  copia.querySelectorAll('title').forEach(t => t.remove());
+  return new XMLSerializer().serializeToString(copia);
+}
+function lineas(ctx, texto, max) {
+  const out = []; let l = '';
+  for (const p of texto.split(' ')) {
+    const prueba = l ? l + ' ' + p : p;
+    if (ctx.measureText(prueba).width > max && l) { out.push(l); l = p; } else l = prueba;
+  }
+  if (l) out.push(l);
+  return out;
+}
+async function imagen(fig) {
+  const svg = fig.querySelector('.lienzo svg');
+  const escala = 2, pad = 24;
+  const w = svg.viewBox.baseVal.width, hs = svg.viewBox.baseVal.height;
+  const cs = getComputedStyle(fig);
+  const fondo = cs.backgroundColor, tinta = getComputedStyle(fig.querySelector('h3')).color, gris = getComputedStyle(fig.querySelector('p.nota') || fig).color;
+  const leyenda = [...fig.querySelectorAll('ul.leyenda li')].map(li => [li.querySelector('.llave') ? getComputedStyle(li.querySelector('.llave')).backgroundColor : null, li.textContent]);
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgSuelto(svg));
+  await img.decode();
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const titulo = fig.querySelector('h3').textContent;
+  const nota = (fig.querySelector('p.nota')?.textContent || '').trim();
+  ctx.font = '700 20px Inter, sans-serif';
+  const lt = lineas(ctx, titulo, w);
+  ctx.font = '14px "Instrument Sans", sans-serif';
+  const ln = lineas(ctx, nota, w);
+  const ll = leyenda.length ? lineas(ctx, leyenda.map(x => '■ ' + x[1]).join('   '), w).length : 0;
+  const H = pad + lt.length * 26 + 6 + ln.length * 19 + 12 + hs + (ll ? 10 + ll * 19 : 0) + 34;
+  canvas.width = (w + 2 * pad) * escala; canvas.height = H * escala;
+  ctx.scale(escala, escala);
+  ctx.fillStyle = fondo; ctx.fillRect(0, 0, w + 2 * pad, H);
+  let y = pad + 18;
+  ctx.fillStyle = tinta; ctx.font = '700 20px Inter, sans-serif';
+  for (const l of lt) { ctx.fillText(l, pad, y); y += 26; }
+  ctx.fillStyle = gris; ctx.font = '14px "Instrument Sans", sans-serif';
+  y += 2;
+  for (const l of ln) { ctx.fillText(l, pad, y); y += 19; }
+  y += 2;
+  ctx.drawImage(img, pad, y, w, hs);
+  y += hs + 10;
+  if (leyenda.length) {
+    let x = pad; y += 14;
+    for (const [color, t] of leyenda) {
+      const tw = ctx.measureText(t).width + (color ? 18 : 0);
+      if (x + tw > pad + w && x > pad) { x = pad; y += 19; }
+      if (color) { ctx.fillStyle = color; ctx.fillRect(x, y - 10, 11, 11); x += 17; }
+      ctx.fillStyle = gris; ctx.fillText(t, x, y); x += ctx.measureText(t).width + 16;
+    }
+  }
+  ctx.fillStyle = gris; ctx.font = '600 13px "Instrument Sans", sans-serif';
+  ctx.fillText(location.host + location.pathname.replace(/\/$/, ''), pad, H - 16);
+  return new Promise(ok => canvas.toBlob(ok, 'image/png'));
+}
+for (const fig of document.querySelectorAll('figure.tarjeta')) {
+  if (!fig.querySelector('.lienzo')) continue;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'copiar-png'; b.textContent = 'Copiar imagen';
+  b.addEventListener('click', async () => {
+    const blob = imagen(fig);
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      b.textContent = 'Copiada ✓';
+    } catch {
+      const a = document.createElement('a');  // no clipboard for images: download it
+      a.href = URL.createObjectURL(await blob);
+      a.download = (fig.querySelector('h3').textContent.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase() || 'grafico') + '.png';
+      a.click();
+      b.textContent = 'Descargada ✓';
+    }
+    setTimeout(() => { b.textContent = 'Copiar imagen'; }, 2200);
+  });
+  fig.append(b);
+}

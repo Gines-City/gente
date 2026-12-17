@@ -92,7 +92,14 @@ figure.tarjeta > p.nota { font-size: 14px; color: var(--muted); margin: 4px 0 10
 .lienzo .fondo { fill: var(--surface-soft); }
 .lienzo .barra { fill: var(--r2); }
 .lienzo .barra.on { fill: var(--tu); }
-.lienzo .linea { fill: none; stroke: var(--r2); stroke-width: 1.8; opacity: 0.6; }
+.lienzo .linea { fill: none; stroke: var(--r3); stroke-width: 2; opacity: 0.55; transition: opacity .15s; }
+.lienzo .punto-fin { fill: var(--r3); opacity: 0.8; }
+.lienzo .punto-fin.on { fill: var(--tu); opacity: 1; }
+.lienzo .linea[data-n] { cursor: default; pointer-events: stroke; stroke-linecap: round; }
+.lienzo .etq[data-n] { cursor: default; }
+.lienzo svg.con-resalte .linea[data-n]:not(.resalta):not(.on), .lienzo svg.con-resalte .punto-fin:not(.resalta):not(.on) { opacity: 0.15; }
+.lienzo svg.con-resalte .linea.resalta { opacity: 1; stroke-width: 3.2; }
+.lienzo svg.con-resalte .etq.resalta { fill: var(--ink); font-weight: 700; }
 .lienzo .linea.gines-l { stroke: var(--ink); stroke-dasharray: 5 4; opacity: 0.7; }
 .lienzo .linea.on { stroke: var(--tu); stroke-width: 3.5; opacity: 1; }
 .lienzo .seccion { stroke: var(--surface); stroke-width: 2; cursor: pointer; }
@@ -202,6 +209,12 @@ ol.ranking li { display: grid; grid-template-columns: 2ch minmax(0, 11em) minmax
 .r-t { font-weight: 650; }
 .r-b { height: 12px; background: var(--surface-soft); border-radius: 6px; overflow: hidden; }
 .r-b i { display: block; height: 100%; background: var(--r2); border-radius: 6px; }
+.r-b.div { position: relative; overflow: visible; }
+.r-b.div::after { content: ""; position: absolute; left: calc(50% - 1px); top: -3px; bottom: -3px; width: 2px; background: var(--muted); border-radius: 1px; }
+ol.meses li { grid-template-columns: 0 minmax(0, 11em) minmax(40px, 1fr) 6.5em; }
+.r-b.div i { position: absolute; top: 0; border-radius: 0; }
+.r-b.div i.menos { background: var(--albero); border-radius: 6px 0 0 6px; }
+.r-b.div i.mas { background: var(--cobalt); border-radius: 0 6px 6px 0; }
 .r-v { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .r-v small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
 ul.locales { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 12px; }

@@ -907,12 +907,22 @@ def dias_raros(A, cuantos=8, mas=False):
 
 
 def meses_lista(A):
-    tope = max(m["salen"] for m in A["meses"])
-    filas = "".join(
-        f'<li><span class="r-i"></span><span class="r-t">{MESES[int(m["mes"][5:]) - 1].capitalize()} de {m["mes"][:4]}</span>'
-        f'<span class="r-b" aria-hidden="true"><i style="width:{100 * m["salen"] / tope:.1f}%"></i></span>'
-        f'<span class="r-v">{miles(m["salen"])}<small>{m["n"]} días</small></span></li>' for m in A["meses"])
-    return f'<ol class="ranking meses">{filas}</ol>'
+    """Each month against the typical month (the median of all): a bar left when quieter, right when busier."""
+    from statistics import median
+    med = median(m["salen"] for m in A["meses"])
+    rel = [100 * (m["salen"] / med - 1) for m in A["meses"]]
+    tope = max(abs(r) for r in rel) or 1
+    filas = []
+    for m, r in zip(A["meses"], rel):
+        ancho = 50 * abs(r) / tope
+        lado = f"left:50%;width:{ancho:.1f}%" if r >= 0 else f"right:50%;width:{ancho:.1f}%"
+        signo = "+" if r >= 0.5 else "−" if r <= -0.5 else "±"
+        filas.append(
+            f'<li><span class="r-i"></span><span class="r-t">{MESES[int(m["mes"][5:]) - 1].capitalize()} de {m["mes"][:4]}</span>'
+            f'<span class="r-b div" aria-hidden="true"><i class="{"mas" if r >= 0 else "menos"}" style="{lado}"></i></span>'
+            f'<span class="r-v">{miles(m["salen"])}<small>{signo}{decimal(abs(r), 0)} % · {m["n"]} días</small></span></li>')
+    return (f'<p class="nota">La barra, frente a un mes típico (la mediana de los {len(rel)}: unos {miles(int(round(med, -1)))} viajes): '
+            f'a la izquierda, menos viajes; a la derecha, más.</p><ol class="ranking meses">{"".join(filas)}</ol>')
 
 
 def seccion_ano(D):

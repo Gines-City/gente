@@ -210,7 +210,11 @@ function barras(el) {
 function evolucion(el) {
   const d = D.ind[el.dataset.clave];
   const anos = Object.keys(d.serie[G]).sort();
-  const w = ancho(el), h = Math.round(Math.min(320, Math.max(230, w * 0.42))), m = { l: 64, r: 34, t: 12, b: 26 };
+  const w = ancho(el), h = Math.round(Math.min(320, Math.max(230, w * 0.42)));
+  // Wide enough: each line ends in its section's name, so no legend to decode; narrow: its number.
+  const conNombre = w >= 400;
+  const nombreFin = n => conNombre ? BREVE[n] : String(n);
+  const m = { l: 64, r: conNombre ? Math.max(...NS.map(n => anchoTexto(BREVE[n], 12))) + 16 : 34, t: 12, b: 26 };
   const todos = [...NS, G].flatMap(u => anos.map(a => d.serie[u][a])).filter(v => v != null);
   const ticks = bonito(Math.min(...todos), Math.max(...todos));
   const lo = ticks[0], hi = ticks[ticks.length - 1];
@@ -239,11 +243,15 @@ function evolucion(el) {
   for (let i = 1; i < etqs.length; i++) if (etqs[i].y - etqs[i - 1].y < 13) etqs[i].y = etqs[i - 1].y + 13;
   const exceso = etqs.length ? etqs[etqs.length - 1].y - (h - m.b) : 0;
   if (exceso > 0) etqs.forEach(e => { e.y -= exceso; });
-  for (const e of etqs) c += `<text class="etq${e.n === sel ? ' on' : ''}" data-n="${e.n}" x="${w - m.r + 6}" y="${(e.y + 4).toFixed(1)}">${e.n}<title>${esc(titulo(e.n))}</title></text>`;
+  for (const e of etqs) {
+    const yv = Y(d.serie[e.n][ult]);
+    c += `<circle class="punto-fin${e.n === sel ? ' on' : ''}" data-n="${e.n}" cx="${X(anos.length - 1).toFixed(1)}" cy="${yv.toFixed(1)}" r="3"/>`
+      + `<text class="etq${e.n === sel ? ' on' : ''}" data-n="${e.n}" x="${w - m.r + 8}" y="${(e.y + 4).toFixed(1)}">${esc(nombreFin(e.n))}<title>${esc(titulo(e.n))}: ${esc(corto(d.serie[e.n][ult], d.u))} en ${ult}</title></text>`;
+  }
   el.innerHTML = svgTag(w, h, `${d.t}, ${anos[0]}–${ult}, en cada sección`, c);
   const leyenda = el.parentElement.querySelector('ul.leyenda') || el.insertAdjacentElement('afterend', document.createElement('ul'));
   leyenda.className = 'leyenda';
-  leyenda.innerHTML = `<li><span class="llave larga" style="background:var(--r2)"></span>Cada sección (su número al final: ${NS.map(n => `${n} ${BREVE[n]}`).join(', ')})</li>`
+  leyenda.innerHTML = `<li><span class="llave larga" style="background:var(--r3)"></span>${conNombre ? 'Cada sección (pasa por encima de una para verla sola)' : `Cada sección (su número al final: ${NS.map(n => `${n} ${BREVE[n]}`).join(', ')})`}</li>`
     + `<li><span class="llave larga" style="background:none;border-top:2px dashed var(--ink);border-radius:0;height:0;vertical-align:3px"></span>${esc(D.municipio)}</li>`
     + (sel ? `<li><span class="llave larga" style="background:var(--tu)"></span>${esc(titulo(sel))}</li>` : '');
 }
@@ -592,6 +600,17 @@ document.querySelectorAll('.votos').forEach(caja => {
   });
   cabezaVotos(caja, EL[caja.dataset.eleccion]);
   capasVotos(caja, EL[caja.dataset.eleccion]);
+});
+
+// Hovering a line or its name brings that section forward in the time charts.
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest?.('[data-grafico="evolucion"] [data-n]');
+  document.querySelectorAll('[data-grafico="evolucion"] .resalta').forEach(x => x.classList.remove('resalta'));
+  if (!t) return;
+  const svg = t.closest('svg');
+  svg.querySelectorAll(`[data-n="${t.dataset.n}"]`).forEach(x => x.classList.add('resalta'));
+  svg.classList.add('con-resalte');
+  t.addEventListener('mouseleave', () => svg.classList.remove('con-resalte'), { once: true });
 });
 
 const DIBUJA = { mapa, barras, evolucion, pilas, piramide, cien, horas, calendario, votosmapa, votosbarras, votoshistoria };

@@ -16,6 +16,10 @@
 - `/movilidad` «Idas y venidas» (2026-12-17): trips leaving and entering Gines per hour, where people
   go to work or study and where those who come from, weekdays against weekend and August, Sunday
   destinations and trips over 50 km (Ministerio de Transportes, big data).
+- «Un año, día a día» on `/movilidad` (2026-12-18): every day from July 2024 to June 2025 (the earlier
+  method, the last with every day published; `tools/movilidad_anual.py`) as a calendar against the usual
+  day of its weekday, weekdays month by month, the quietest and the busiest days. Monthly refresh
+  (`tools/actualizar.py`, `.github/workflows/mensual.yml`) and one colour per topic.
 - `/nombres` (2026-12-17): the commonest names and surnames of Gines (IECA), the town's own surnames
   against the province, names by decade of birth (INE). Its "Si eres de Gines…" game was removed
   on 2026-12-18 (not fun: the answer was nearly always the same).

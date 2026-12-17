@@ -93,6 +93,13 @@ class Datos:
     def f(self, k, u):
         return fmt(self.val(k, u), self.i(k)["u"])
 
+    def n(self, k, u):
+        """How many people a percentage is, when the table counts them: '143 en paro'."""
+        d = self.i(k)
+        if "n" not in d or d["n"][str(u)] is None:
+            return ""
+        return f"{miles(d['n'][str(u)])} {d['quien']}"
+
     def extremos(self, k):
         """(section with the lowest value, section with the highest) among those with a value."""
         con = [n for n in self.ns if self.val(k, n) is not None]
@@ -447,7 +454,7 @@ def trabajo(D):
     lead = (f"Quién trabaja, quién está en paro y en qué trabaja, según el censo anual del INE. El censo se hace con registros administrativos, "
             f"no con una encuesta. Cifras de {C}.")
     c = cifras([
-        (D.f(k, G), f"de paro en {D.M}"),
+        (miles(D.i(k)["n"][G]), f"personas en paro en {D.M}: el {D.f(k, G)} de quienes trabajan o buscan trabajo"),
         (D.f("ocupados", G), "de los mayores de 16 años trabaja"),
         (D.f("cuenta_propia", G), "de quienes trabajan lo hacen por cuenta propia"),
         (D.rango_corto("directivos"), "son directivos, profesionales o técnicos, según la sección"),
@@ -489,7 +496,7 @@ def estudios(D):
     h1 = f"Los estudios superiores van {D.rango(k)}"
     lead = f"Hasta dónde llegó en los estudios la gente de 15 años o más de cada sección, según el censo anual del INE. Cifras de {C}."
     c = cifras([
-        (D.f(k, G), f"de los mayores de 15 años de {D.M} tiene estudios superiores"),
+        (miles(D.i(k)["n"][G]), f"vecinos con estudios superiores: el {D.f(k, G)} de los mayores de 15 años"),
         (D.rango_corto(k), "según la sección"),
         (D.f("primaria", G), "llegó como mucho a primaria"),
     ])
@@ -574,8 +581,9 @@ def origen(D):
     lead = f"Dónde nació la gente que vive en cada sección y qué nacionalidad tiene, según el censo anual del INE. Cifras de {C['ano']}."
     c = cifras([
         (D.rango_corto("nacidos_aqui"), f"nacidos en {D.M}, según la sección"),
-        (D.f("nacidos_fuera", G), "nació en el extranjero"),
-        (D.f("extranjeros", G), "tiene nacionalidad extranjera"),
+        (miles(D.i("nacidos_aqui")["n"][G]), f"vecinos nacieron en {D.M}"),
+        (miles(D.i("nacidos_fuera")["n"][G]), f"nacieron en el extranjero: el {D.f('nacidos_fuera', G)}"),
+        (miles(D.i("extranjeros")["n"][G]), f"tienen nacionalidad extranjera: el {D.f('extranjeros', G)}"),
     ])
     graficos = "".join([
         tarjeta(D, "pilas", "nacimiento", ancha=True),
@@ -629,6 +637,11 @@ def diferencia(D, k, n):
     return f"{mag} {'más' if d > 0 else 'menos'}"
 
 
+def cuantos(D, k, u):
+    t = D.n(k, u)
+    return f'<br><span class="difer">{escape(t)}</span>' if t else ""
+
+
 def seccion(D, n):
     s = D.secc[n]
     filas = []
@@ -638,7 +651,7 @@ def seccion(D, n):
         for k in claves:
             d = D.i(k)
             filas.append(f'<tr><th scope="row">{escape(d["t"])} <span class="difer">({d["ano"]})</span></th>'
-                         f'<td class="n"><b>{escape(D.f(k, n))}</b></td><td class="n">{escape(D.f(k, G))}</td>'
+                         f'<td class="n"><b>{escape(D.f(k, n))}</b>{cuantos(D, k, n)}</td><td class="n">{escape(D.f(k, G))}{cuantos(D, k, G)}</td>'
                          f'<td class="difer">{escape(diferencia(D, k, n))}</td></tr>')
     calles = "".join(f"<li>{escape(c)}</li>" for c in s["calles"])
     anterior = f'<a href="/seccion/{n - 1}">← Sección {n - 1}</a>' if n - 1 in D.secc else "<span></span>"

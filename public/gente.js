@@ -166,7 +166,8 @@ function mapa(el) {
 
 function barras(el) {
   const d = D.ind[el.dataset.clave];
-  const w = ancho(el), fila = 30, arriba = 22, izq = 82, der = 86;
+  const conN = d.n && ancho(el) >= 480;  // how many people, when the table counts them
+  const w = ancho(el), fila = 30, arriba = 22, izq = 82, der = conN ? 178 : 86;
   const vals = NS.map(n => d.v[n]), g = d.v[G];
   const tope = Math.max(...vals.filter(v => v != null), g ?? 0) * 1.04 || 1;
   const Xv = v => izq + v / tope * (w - izq - der);
@@ -177,12 +178,13 @@ function barras(el) {
     c += `<text class="etq${on}" x="0" y="${y + fila / 2 + 4}">Sección ${n}</text>`;
     if (v == null) c += `<text class="oculto-ine" x="${izq + 8}" y="${y + fila / 2 + 4}">oculto por el INE</text>`;
     else c += `<rect class="barra${on}" x="${izq}" y="${y + 5}" width="${Math.max(2, Xv(v) - izq).toFixed(1)}" height="${fila - 10}" rx="5"/>`
-      + `<text class="valor${on}" x="${w - der + 8}" y="${y + fila / 2 + 4}">${esc(fmt(v, d.u))}</text>`;
-    c += `<title>Sección ${n}: ${esc(fmt(v, d.u))}</title></g>`;
+      + `<text class="valor${on}" x="${w - der + 8}" y="${y + fila / 2 + 4}">${esc(fmt(v, d.u))}`
+      + (conN && d.n[n] != null ? `<tspan class="cuenta" dx="8">${num(d.n[n])} ${esc(d.quien)}</tspan>` : '') + `</text>`;
+    c += `<title>Sección ${n}: ${esc(fmt(v, d.u))}${d.n && d.n[n] != null ? ` · ${num(d.n[n])} ${esc(d.quien)} de ${num(d.de[n])}` : ''}</title></g>`;
   });
   const h = arriba + NS.length * fila + 4;
   if (g != null) {
-    const xg = Xv(g), etq = `${D.municipio}: ${fmt(g, d.u)}`;
+    const xg = Xv(g), etq = `${D.municipio}: ${fmt(g, d.u)}` + (conN && d.n[G] != null ? ` · ${num(d.n[G])} ${d.quien}` : '');
     const ancla = xg + anchoTexto(etq) / 2 > w ? 'end' : xg - anchoTexto(etq) / 2 < 0 ? 'start' : 'middle';
     c += `<line class="gines" x1="${xg.toFixed(1)}" x2="${xg.toFixed(1)}" y1="${arriba - 2}" y2="${h - 2}"/>`
       + `<text x="${xg.toFixed(1)}" y="13" text-anchor="${ancla}" style="font-weight:600">${esc(etq)}</text>`;
@@ -235,22 +237,29 @@ function pilas(el) {
   const c0 = D.comp[el.dataset.clave];
   const solo = +el.dataset.solo || null;
   const filas = solo ? [solo, G] : [...NS, G];
-  const w = ancho(el), fila = 34, izq = 82;
+  const conN = !!c0.n;
+  const w = ancho(el), fila = conN ? 46 : 34, izq = conN ? 100 : 82;
   let c = '';
   filas.forEach((u, i) => {
     const y = i * fila + (u === G ? 8 : 0), v = c0.v[u], on = u === sel ? ' on' : '';
     let x = izq;
     const etq = u === G ? D.municipio : `Sección ${u}`;
-    c += `<g${u === G ? '' : ` data-n="${u}"`}><text class="etq${on}" x="0" y="${y + fila / 2 + 4}" ${u === G ? 'style="fill:var(--ink)"' : ''}>${esc(etq)}</text>`;
+    c += `<g${u === G ? '' : ` data-n="${u}"`}><text class="etq${on}" x="0" y="${y + fila / 2 + (conN ? -2 : 4)}" ${u === G ? 'style="fill:var(--ink)"' : ''}>${esc(etq)}</text>`;
+    if (conN && c0.total[u] != null) c += `<text x="0" y="${y + fila / 2 + 13}" style="font-size:12px">${num(c0.total[u])} personas</text>`;
     const total = c0.partes.reduce((a, p) => a + (v[p.k] || 0), 0);
     if (!total) c += `<text class="oculto-ine" x="${izq + 8}" y="${y + fila / 2 + 4}">oculto por el INE</text>`;
     c0.partes.forEach((p, j) => {
       const val = v[p.k];
       if (!val) return;
       const ww = val / Math.max(100, total) * (w - izq);
-      c += `<rect x="${x.toFixed(1)}" y="${y + 4}" width="${Math.max(0, ww - 1).toFixed(1)}" height="${fila - 8}" fill="${PALETA[j]}"><title>${esc(etq)} · ${esc(p.t)}: ${num(val, 1)} %</title></rect>`;
-      const texto = num(val, 0) + ' %';
-      if (ww > anchoTexto(texto, 12) + 8) c += `<text x="${(x + ww / 2).toFixed(1)}" y="${y + fila / 2 + 4}" text-anchor="middle" style="fill:${TEXTO_SOBRE[j]};font-size:12px;font-weight:600">${texto}</text>`;
+      const gente = conN && c0.n[u][p.k] != null ? c0.n[u][p.k] : null;
+      c += `<rect x="${x.toFixed(1)}" y="${y + 4}" width="${Math.max(0, ww - 1).toFixed(1)}" height="${fila - 8}" fill="${PALETA[j]}"><title>${esc(etq)} · ${esc(p.t)}: ${gente != null ? num(gente) + ' personas, ' : ''}${num(val, 1)} %</title></rect>`;
+      const texto = num(val, 0) + ' %', estilo = `fill:${TEXTO_SOBRE[j]};font-size:12px`;
+      const cx = (x + ww / 2).toFixed(1);
+      if (gente != null && ww > anchoTexto(num(gente), 14) + 10) {
+        c += `<text x="${cx}" y="${y + fila / 2 - 1}" text-anchor="middle" style="${estilo};font-size:14px;font-weight:700">${num(gente)}</text>`
+          + `<text x="${cx}" y="${y + fila / 2 + 13}" text-anchor="middle" style="${estilo};opacity:.85">${texto}</text>`;
+      } else if (ww > anchoTexto(texto, 12) + 8) c += `<text x="${cx}" y="${y + fila / 2 + 4}" text-anchor="middle" style="${estilo};font-weight:600">${texto}</text>`;
       x += ww;
     });
     if (on) c += `<rect x="${izq - 1}" y="${y + 3}" width="${w - izq + 1}" height="${fila - 6}" fill="none" stroke="var(--tu)" stroke-width="2.5" rx="2"/>`;
@@ -258,7 +267,8 @@ function pilas(el) {
   });
   const h = filas.length * fila + 8;
   el.innerHTML = svgTag(w, h, `${c0.t}: reparto en cada sección`, c);
-  el.parentElement.querySelector('ul.leyenda').innerHTML = c0.partes.map((p, j) => `<li><span class="llave" style="background:${PALETA[j]}"></span>${esc(p.t)}</li>`).join('');
+  el.parentElement.querySelector('ul.leyenda').innerHTML = c0.partes.map((p, j) => `<li><span class="llave" style="background:${PALETA[j]}"></span>${esc(p.t)}</li>`).join('')
+    + (conN ? '<li>En cada tramo, cuántas personas y qué parte son.</li>' : '');
 }
 
 function piramide(el) {
@@ -276,8 +286,8 @@ function piramide(el) {
   P.grupos.forEach((t, i) => {
     const y = Y(i);
     c += `<text x="${lado + medio / 2}" y="${y + fila / 2 + 4}" text-anchor="middle" style="font-size:12px">${t}</text>`;
-    if (v.h[i] != null) c += `<rect class="hombres" x="${Xh(v.h[i]).toFixed(1)}" y="${y + 1.5}" width="${(lado - Xh(v.h[i])).toFixed(1)}" height="${fila - 3}"><title>Hombres de ${t} años: ${num(v.h[i], 1)} %</title></rect>`;
-    if (v.m[i] != null) c += `<rect class="mujeres" x="${lado + medio}" y="${y + 1.5}" width="${(Xm(v.m[i]) - lado - medio).toFixed(1)}" height="${fila - 3}"><title>Mujeres de ${t} años: ${num(v.m[i], 1)} %</title></rect>`;
+    if (v.h[i] != null) c += `<rect class="hombres" x="${Xh(v.h[i]).toFixed(1)}" y="${y + 1.5}" width="${(lado - Xh(v.h[i])).toFixed(1)}" height="${fila - 3}"><title>Hombres de ${t} años: ${v.nh ? num(v.nh[i]) + ', ' : ''}${num(v.h[i], 1)} %</title></rect>`;
+    if (v.m[i] != null) c += `<rect class="mujeres" x="${lado + medio}" y="${y + 1.5}" width="${(Xm(v.m[i]) - lado - medio).toFixed(1)}" height="${fila - 3}"><title>Mujeres de ${t} años: ${v.nm ? num(v.nm[i]) + ', ' : ''}${num(v.m[i], 1)} %</title></rect>`;
   });
   if (u !== G) {  // the whole town, as an outline
     const paso = (X, lista) => lista.map((x, i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)},${(Y(i) + fila).toFixed(1)}L${X(x).toFixed(1)},${Y(i).toFixed(1)}`).join('');

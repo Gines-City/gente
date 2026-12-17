@@ -53,6 +53,7 @@ figure.tarjeta > p.nota { font-size: 14px; color: var(--muted); margin: 4px 0 10
 .lienzo .valor { fill: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .lienzo .etq { fill: var(--muted); font-weight: 700; }
 .lienzo .etq.on, .lienzo .valor.on { fill: var(--tu); }
+.lienzo .cuenta { fill: var(--muted); font-weight: 400; }
 .lienzo .rejilla { stroke: var(--line); }
 .lienzo .gines { stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 2; }
 .lienzo .fondo { fill: var(--surface-soft); }

@@ -167,12 +167,18 @@ def main():
 
     ind, comp = {}, {}
 
-    def indicador(clave, tema, titulo, unidad, t, valor, serie=False, nota="", corto=None):
-        """valor(u, periodo) → number or None, for every section and the town."""
+    def indicador(clave, tema, titulo, unidad, t, valor, serie=False, nota="", corto=None, quien="personas"):
+        """valor(u, periodo) → number or None, for every section and the town. When the table counts people
+        (the census), valor.cuenta(u) gives how many the percentage is, and valor.de(u) out of how many."""
         d = {"tema": tema, "t": titulo, "corto": corto or titulo, "u": unidad, "ano": t.ano, "tabla": t.id, "nota": nota,
              "v": {str(u): redondo(valor(u, t.ano), 1 if unidad != "eur" else 0) for u in U}}
         if serie:
             d["serie"] = {str(u): {p: redondo(valor(u, p), 1 if unidad != "eur" else 0) for p in t.anos} for u in U}
+        if hasattr(valor, "cuenta"):
+            entero = lambda x: None if x is None else int(round(x))
+            d["n"] = {str(u): entero(valor.cuenta(u)) for u in U}
+            d["de"] = {str(u): entero(valor.de(u)) for u in U}
+            d["quien"] = quien
         ind[clave] = d
 
     def reparto(clave, tema, titulo, t, partes, total, nota=""):
@@ -183,9 +189,15 @@ def main():
             v[str(u)] = {k: (None if tot in (None, 0) or t.v(u, k) is None else round(100 * t.v(u, k) / tot, 1)) for k, _ in partes}
         comp[clave] = {"tema": tema, "t": titulo, "ano": t.ano, "tabla": t.id, "nota": nota,
                        "partes": [{"k": k, "t": e} for k, e in partes], "v": v}
+        if total is not None:  # a census table: counts of people, not only shares
+            comp[clave]["n"] = {str(u): {k: (None if t.v(u, k) is None else int(t.v(u, k))) for k, _ in partes} for u in U}
+            comp[clave]["total"] = {str(u): (None if t.v(u, total) is None else int(t.v(u, total))) for u in U}
 
     def cuota(t, parte, total):
-        return lambda u, p: (None if not t.v(u, total, p) or t.v(u, parte, p) is None else 100 * t.v(u, parte, p) / t.v(u, total, p))
+        f = lambda u, p: (None if not t.v(u, total, p) or t.v(u, parte, p) is None else 100 * t.v(u, parte, p) / t.v(u, total, p))
+        f.cuenta = lambda u: t.v(u, parte)
+        f.de = lambda u: t.v(u, total)
+        return f
 
     # Renta (Atlas)
     indicador("renta_persona", "renta", "Renta neta media por persona", "eur", renta,
@@ -223,17 +235,20 @@ def main():
 
     # Trabajo (census)
     ACT = "Total"
-    indicador("paro", "trabajo", "Paro", "pct", actividad,
-              lambda u, p: (None if actividad.v(u, "Parado/a", p) is None or actividad.v(u, "Ocupado/a", p) is None
-                            else 100 * actividad.v(u, "Parado/a", p) / (actividad.v(u, "Parado/a", p) + actividad.v(u, "Ocupado/a", p))),
+    def activos(u, p=None):
+        par, ocu = actividad.v(u, "Parado/a", p), actividad.v(u, "Ocupado/a", p)
+        return None if par is None or ocu is None else par + ocu
+    tasa_paro = lambda u, p: None if not activos(u, p) else 100 * actividad.v(u, "Parado/a", p) / activos(u, p)
+    tasa_paro.cuenta, tasa_paro.de = (lambda u: actividad.v(u, "Parado/a")), activos
+    indicador("paro", "trabajo", "Paro", "pct", actividad, tasa_paro, quien="en paro",
               serie=True, nota="Parados entre ocupados y parados de 16 y más años, según el censo (registros administrativos).")
-    indicador("ocupados", "trabajo", "Con trabajo", "pct", actividad, cuota(actividad, "Ocupado/a", ACT), serie=True,
+    indicador("ocupados", "trabajo", "Con trabajo", "pct", actividad, cuota(actividad, "Ocupado/a", ACT), serie=True, quien="con trabajo",
               nota="Ocupados entre toda la población de 16 y más años.")
     indicador("pensionistas", "trabajo", "Con pensión de jubilación o incapacidad", "pct", actividad,
-              cuota(actividad, "Perceptor/a pensión de incapacidad, jubilación, prejubilación", ACT), corto="Con pensión",
+              cuota(actividad, "Perceptor/a pensión de incapacidad, jubilación, prejubilación", ACT), corto="Con pensión", quien="pensionistas",
               nota="Entre toda la población de 16 y más años.")
     indicador("cuenta_propia", "trabajo", "Trabajan por cuenta propia", "pct", situacion,
-              cuota(situacion, "Trabajador por cuenta propia", "Total"), serie=True, corto="Por cuenta propia",
+              cuota(situacion, "Trabajador por cuenta propia", "Total"), serie=True, corto="Por cuenta propia", quien="por cuenta propia",
               nota="Autónomos y otros trabajadores por cuenta propia, entre los ocupados.")
     indicador("directivos", "trabajo", "Directivos, profesionales y técnicos", "pct", ocupacion,
               cuota(ocupacion, "Directores/gerentes y profesionales/técnicos de nivel medio o alto", "Total"), corto="Directivos y profesionales",
@@ -299,6 +314,7 @@ def main():
         for nombre, t in (("h", edad_h), ("m", edad_m)):
             vals = [t.v(u, g) for g in GRUPOS] + [sum(t.v(u, g) or 0 for g in MAYORES)]
             fila[nombre] = [None if (v is None or not tot) else round(100 * v / tot, 2) for v in vals]
+            fila["n" + nombre] = [None if v is None else int(v) for v in vals]
         pir["v"][str(u)] = fila
 
     # Places, outlines

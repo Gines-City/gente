@@ -457,8 +457,9 @@ def color_partido(siglas):
     return None
 
 
-def elecciones_de(carpeta, numeros):
-    """Results by section (fuentes/elecciones.json, from tools/elecciones.py): the mesas of each section added up."""
+def elecciones_de(carpeta, numeros, unidas):
+    """Results by section (fuentes/elecciones.json, from tools/elecciones.py): the mesas of each section added up.
+    A section the INE created after the map's (unidas: new number → the map section it was cut from) counts inside its old one."""
     fichero = carpeta / "fuentes" / "elecciones.json"
     if not fichero.exists():
         return None
@@ -472,11 +473,15 @@ def elecciones_de(carpeta, numeros):
         t = f"{NOMBRE_ELECCION[e['tipo']]} {ano}"
         if len(mismos_anos[(e["tipo"], ano)]) > 1:  # two generales in 2019
             t = f"{NOMBRE_ELECCION[e['tipo']]} {MESES_ES[mes - 1][:3]}. {ano}"
-        por = {}
+        por, juntas = {}, {}
         for me in e["mesas"]:
             n = str(int(me["seccion"]))
+            if n in unidas:
+                juntas[n] = str(unidas[n])
+                n = str(unidas[n])
             if int(n) not in numeros:
-                sys.exit(f"{e['codigo']}: la sección {me['seccion']} no está en el mapa")
+                sys.exit(f"{e['codigo']}: la sección {me['seccion']} no está en el mapa; si salió de una que sí está, "
+                         f"ponlo en «secciones_unidas» de instancia.json")
             for clave in (n, "gines"):
                 x = por.setdefault(clave, {"censo": 0, "blanco": 0, "nulos": 0, "v": {}})
                 x["censo"] += me["censo"]
@@ -498,7 +503,10 @@ def elecciones_de(carpeta, numeros):
         for k in grandes:
             c = e["candidaturas"][k]
             sig = SIGLAS.get(c["siglas"], c["siglas"])
-            partidos.append({"k": k, "s": sig, "n": c["nombre"], "c": color_partido(c["siglas"]) or "#8b95a8"})
+            color = color_partido(c["siglas"])
+            if not color and 100 * G["v"][k] / G["validos"] >= 3:
+                print(f"aviso: {t}: «{c['siglas']}» ({c['nombre']}) no tiene color propio (COLOR_PARTIDO); sale en gris")
+            partidos.append({"k": k, "s": sig, "n": c["nombre"], "c": color or "#8b95a8"})
         if pequenos:
             partidos.append({"k": "otras", "s": "Otras", "n": ", ".join(SIGLAS.get(e["candidaturas"][k]["siglas"], e["candidaturas"][k]["siglas"]) for k in pequenos),
                              "c": "#aab1bd"})
@@ -511,7 +519,7 @@ def elecciones_de(carpeta, numeros):
             secc[clave] = {"censo": x["censo"], "votantes": x["votantes"], "part": x["part"], "nulos": x["nulos"], "validos": x["validos"],
                            "v": v, "p": {k: round(100 * n / x["validos"], 1) for k, n in v.items()}}
         lista.append({"id": e["codigo"], "tipo": e["tipo"], "t": t, "fecha": e["fecha"], "partidos": partidos, "secc": secc,
-                      "mesas": len(e["mesas"]), "url": e["url"], "sha256": e["sha256"], "avisos": e.get("avisos", []),
+                      "mesas": len(e["mesas"]), "url": e["url"], **({"unidas": juntas} if juntas else {}), "sha256": e["sha256"], "avisos": e.get("avisos", []),
                       **({"escanos": e["escanos"], "concejales": conc} if e["tipo"] == "municipales" else {})})
     return {"fuente": E["fuente"], "pagina": E["pagina"], "lista": lista}
 
@@ -788,7 +796,8 @@ def main():
         "municipio": instancia["nombre"], "web": instancia.get("web", ""), "seccionado": geo.get("fuente", ""),
         "secciones": secciones, "ind": ind, "comp": comp, "pir": pir, "cambio_secciones": cambio,
         "nombres": nombres_de(carpeta, pir),
-        "elecciones": elecciones_de(carpeta, {s_["n"] for s_ in secciones}),
+        "elecciones": elecciones_de(carpeta, {s_["n"] for s_ in secciones},
+                                    {k: v for k, v in instancia.get("secciones_unidas", {}).items()}),
         "movilidad": movilidad_de(carpeta, instancia["nombre"]),
         "movilidad_anual": movilidad_anual_de(carpeta),
         "fuentes": [{**m, **tablas_usadas.get(m["tabla"], {})} for m in fuentes_lista],

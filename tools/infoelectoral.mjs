@@ -50,12 +50,18 @@ for (const c of codigos) {
   const url = `${BASE}${c}_MESA.zip`;
   const r = await evalua(`fetch(${JSON.stringify(url)}).then(async r => { window._b = new Uint8Array(await r.arrayBuffer()); return r.status + ' ' + window._b.length; })`);
   const [estado, n] = String(r).split(' ').map(Number);
+  if (estado === 404) {  // not published yet: elecciones.py leaves it out until a later run finds it
+    writeFileSync(join(dir, `${c}_MESA.404`), new Date().toISOString() + '\n');
+    console.log(`${c}: aún no publicado`);
+    continue;
+  }
   if (estado !== 200) { console.error(`${c}: ${estado}`); fallos++; continue; }
   const partes = [];
   for (let o = 0; o < n; o += 8 << 20) {  // in 8 MB pieces: one message cannot carry a big file
     partes.push(Buffer.from(await evalua(`(() => { const b = window._b.subarray(${o}, ${o + (8 << 20)}); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); })()`), 'base64'));
   }
   writeFileSync(join(dir, `${c}_MESA.zip`), Buffer.concat(partes));
+  rmSync(join(dir, `${c}_MESA.404`), { force: true });
   console.log(`${c}_MESA.zip ${n} bytes`);
 }
 fin(fallos ? 1 : 0);

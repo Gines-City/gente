@@ -31,5 +31,9 @@
   "6": "Biedma y La Encina",
   "7": "Los Zajaríes"
  },
- "_nombres": "El INE solo numera las secciones. Estos nombres son de barrios y urbanizaciones que están dentro de cada una (barrios.json, de OpenStreetMap)."
+ "_nombres": "El INE solo numera las secciones. Estos nombres son de barrios y urbanizaciones que están dentro de cada una (barrios.json, de OpenStreetMap).",
+ "secciones_unidas": {
+  "8": 2
+ },
+ "_secciones_unidas": "Secciones que el INE creó después del mapa de la web, y la sección del mapa de la que salieron: sus cifras cuentan dentro de ella. La 8 salió en 2026 de la 2 (mapa del INE de 2026); la 2 y la 8 juntas son la 2 de antes."
 }

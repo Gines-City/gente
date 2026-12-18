@@ -499,7 +499,8 @@ function cabezaVotos(caja, e) {
     <h3>${esc(e.t)} <span class="fecha-el">${fechaE(e.fecha)}</span></h3>
     <p class="v-resumen">Votó el <b>${pct(g.part)}</b> de ${esc(D.municipio)}: ${num(g.votantes)} de ${num(g.censo)} personas en el censo. ${esc(frase)}.</p>
     ${svgTag(w, 40, `${e.t} en ${D.municipio}`, tira(e, G, 0, 2, w, 36))}
-    <ul class="leyenda v-ley">${ley}</ul>${conc}`;
+    <ul class="leyenda v-ley">${ley}</ul>${conc}${e.unidas ? `<p class="nota">${Object.entries(e.unidas).map(([n, v]) =>
+      `La sección ${n}, que el INE creó partiendo la ${v}, cuenta aquí dentro de la ${v}: juntas son la ${v} de antes`).join('. ')}.</p>` : ''}`;
 }
 function capasVotos(caja, e) {
   const capas = [['gana', 'Más votado'], ['part', 'Participación'], ...reales(e).filter(p => e.secc[G].p[p.k] >= 5).map(p => [p.k, p.s])];

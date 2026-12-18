@@ -1041,6 +1041,19 @@ def movilidad(D):
 {met}"""
 
 
+def unidas_texto(L):
+    """' En las generales 2026 la sección 8, nueva, cuenta dentro de la 2, de la que salió: …' From the data, or ''."""
+    con = [e for e in L if e.get("unidas")]
+    if not con:
+        return ""
+    pares = sorted({(n, v) for e in con for n, v in e["unidas"].items()})
+    que = " y ".join(f"la sección {n} cuenta dentro de la {v}" for n, v in pares)
+    cuando = " y ".join(e["t"].replace("Generales", "las generales").replace("Municipales", "las municipales").replace("Europeas", "las europeas")
+                        for e in con)
+    return (f" En {cuando}, {que}: el INE la creó partiendo aquella en dos, y juntas son la sección de antes. Así se pueden "
+            f"comparar todas las elecciones en el mismo mapa.")
+
+
 def elecciones(D):
     E = D.d["elecciones"]
     L, M = E["lista"], D.M
@@ -1078,7 +1091,7 @@ def elecciones(D):
         "<strong>Quién no está.</strong> El voto de los residentes en el extranjero (CERA) no pertenece a ninguna mesa, y en las generales y europeas "
         "se cuenta aparte, como en los totales municipales del propio ministerio. Las elecciones autonómicas no están en infoelectoral.",
         "<strong>Secciones.</strong> Gines tiene las mismas siete secciones en todas estas elecciones. Desde 2019 sus límites son exactamente los del "
-        "mapa; en 2015 y 2016 eran casi iguales (ninguna cambia más de un 3 % de superficie).",
+        "mapa; en 2015 y 2016 eran casi iguales (ninguna cambia más de un 3 % de superficie)." + unidas_texto(L),
         "<strong>Concejales.</strong> En las municipales, los que dio el reparto oficial en el pueblo entero; no se reparten por sección.",
         ("<strong>Erratas de la fuente.</strong> En las generales de 2015 los votos de las candidaturas suman, en casi todas las mesas, uno o dos más "
          "que el total de «votos a candidaturas» que da la misma mesa; los totales del municipio del ministerio usan los de las candidaturas, "

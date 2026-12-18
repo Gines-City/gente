@@ -243,6 +243,7 @@ ol.ranking.raros .r-t small { display: block; font-weight: 400; color: var(--mut
 
 /* Elections */
 .votos { padding: 18px 22px 22px; }
+.v-cabeza .nota { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
 .elegir-el { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 14px; }
 .grupo-el > span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 4px; }
 .v-cabeza h3 { margin: 6px 0 2px; font: 750 22px var(--font-display); }

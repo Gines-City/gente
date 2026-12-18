@@ -31,7 +31,7 @@ PAGINA = "https://infoelectoral.interior.gob.es/es/elecciones-celebradas/area-de
 TIPOS = {"02": "generales", "04": "municipales", "07": "europeas"}
 # Every election since the 2015 municipales: <tipo><año><mes>. An instance can list its own in "elecciones".
 ELECCIONES = ["04201505", "02201512", "02201606", "02201904", "04201905", "07201905", "02201911", "04202305", "02202307",
-              "07202406"]
+              "07202406", "02202611"]
 
 
 def leer(zf, nombre):
@@ -89,10 +89,13 @@ def main():
     codigos = instancia.get("elecciones", ELECCIONES)
     CACHE.mkdir(parents=True, exist_ok=True)
 
-    faltan = []
+    faltan, sin_publicar = [], []
     for c in codigos:
         zipf = CACHE / f"{c}_MESA.zip"
         if zipf.exists():
+            continue
+        if (CACHE / f"{c}_MESA.404").exists():  # infoelectoral.mjs found no file: not published yet
+            sin_publicar.append(c)
             continue
         try:
             req = urllib.request.Request(BASE + zipf.name, headers={"User-Agent": UA})
@@ -100,6 +103,9 @@ def main():
                 zipf.write_bytes(r.read())
         except urllib.error.HTTPError:
             faltan.append(c)
+    for c in sin_publicar:
+        print(f"{c}: el ministerio aún no lo ha publicado (se queda fuera; infoelectoral.mjs lo vuelve a intentar)")
+    codigos = [c for c in codigos if c not in sin_publicar]
     if faltan:
         sys.exit(f"El Ministerio del Interior no deja descargar con un script. Con Chrome:\n\n"
                  f"    node tools/infoelectoral.mjs .cache/infoelectoral {' '.join(faltan)}\n\ny otra vez este.")

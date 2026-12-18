@@ -53,7 +53,12 @@ sections 500 m apart is often the surprise.
   `.cache/infoelectoral/` (gitignored), and `tools/elecciones.py` keeps the town's mesas in
   `fuentes/elecciones.json`. Mesas add up to sections; the 2015 generales file has party votes a vote
   or two above its own mesa totals: the party votes are used, as in the ministry's municipal totals.
-  Not in the monthly run: after an election, run both by hand and add its code to `ELECCIONES`.
+  Not in the monthly run: after an election, add its code to `ELECCIONES` and run both by hand. The ministry
+  publishes the mesas weeks or months after the vote; until then `infoelectoral.mjs` leaves a `<code>_MESA.404`
+  marker and `elecciones.py` skips that election, so the code can go in the list on election night.
+  The 29 November 2026 generales (`02202611`) are listed and waiting. Sections the INE created after the
+  map's year count inside the one they were cut from (`secciones_unidas` in `instancia.json`; Gines: 8 → 2),
+  so every election shares the map; the page says so for each election it touches.
 - Newborns' names: IECA, Estadística de nombres de los recién nacidos andaluces. The province's top 100
   per year; for the town only its top name, and only when 5 or more babies got it (Gines: 5 of 16 years).
 - Names and surnames (only Andalusian towns): IECA, Estadística de nombres y apellidos de los andaluces

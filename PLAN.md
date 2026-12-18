@@ -45,4 +45,6 @@
 2. Rent by section (MIVAU), if a bulk download exists; set against income.
 3. Yearly workflow: the Atlas comes out each autumn, the census each year; rebuild and commit.
 4. Move to the 2026 map (8 sections) once the Atlas and the rest of the census use it.
+   Until then, elections from 29-N on count section 8 inside 2 (`secciones_unidas`). When moving: section 8
+   gets its own figures from 2026, and the series before show 2 + 8 together as the old section 2.
 5. Links to transparencia.gines.city where a council agreement concerns a section's streets.

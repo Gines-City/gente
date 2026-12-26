@@ -164,7 +164,7 @@ def menu_lateral(ruta):
     ]
     return f"""<aside class="v2-side" id="v2-side" aria-label="Menú principal">
   <div class="v2-side-head">
-    <a class="v2-brand" href="/" aria-label="{SITIO}: inicio"><img src="/logo.png" width="38" height="38" alt=""><span><strong>Gente</strong><small>de Gines</small></span></a>
+    <a class="v2-brand" href="/" aria-label="{SITIO}: inicio"><img src="/companera.svg" width="76" height="38" alt=""><span><strong>Gente</strong><small>de Gines</small></span></a>
     <button class="v2-icon-btn v2-close" type="button" data-v2-close aria-label="Cerrar el menú">{icono("cerrar")}</button>
   </div>
   <nav class="v2-nav" aria-label="Secciones del sitio">
@@ -179,7 +179,7 @@ def barra_superior():
     return f"""<header class="v2-top">
   <div class="v2-top-inner">
     <button class="v2-icon-btn v2-menu" type="button" aria-controls="v2-side" aria-expanded="false" aria-label="Abrir el menú">{icono("menu", 22)}</button>
-    <a class="v2-top-brand" href="/" aria-label="{SITIO}: inicio"><img src="/logo.png" width="30" height="30" alt=""></a>
+    <a class="v2-top-brand" href="/" aria-label="{SITIO}: inicio"><img src="/logo.png?v=2" width="34" height="34" alt=""></a>
     <form class="v2-search" id="buscar" role="search" aria-label="Buscar tu calle">
       {icono("buscar", 18)}
       <input type="search" id="q" name="calle" list="calles" placeholder="Escribe tu calle y te decimos su sección…" aria-label="Buscar tu calle" autocomplete="off">
@@ -230,14 +230,14 @@ def marco(ruta, titulo, descripcion, cuerpo, version, seccion=None):
 <meta property="og:title" content="{escape(titulo)}">
 <meta property="og:description" content="{escape(descripcion)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{ORIGEN}/og.png">
+<meta property="og:image" content="{ORIGEN}/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mapa de las secciones censales de Gines">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1638">
-<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon-32.png?v=3" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap">
@@ -435,6 +435,7 @@ def inicio(D):
     <h1>{escape(D.M)} en {len(D.ns)} partes</h1>
     <p class="lead">El INE divide {escape(D.M)} en {len(D.ns)} secciones censales, de entre {D.f(pob, a)} y {D.f(pob, b)} habitantes en {ano_pob}. Sus datos cuentan lo que no se ve desde la calle: de qué vive la gente de cada parte del pueblo, qué ha estudiado, qué edad tiene y dónde nació.</p>
     <p class="lead">Escribe tu calle en el buscador de arriba para saber en qué sección vives, o pulsa una en el mapa.</p>
+    <div class="azulejos" aria-hidden="true"></div>
   </div>
   {mapa(D, [], ir=True)}
 </div>

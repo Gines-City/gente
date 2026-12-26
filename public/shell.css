@@ -30,7 +30,6 @@
   --top-h: 68px;
   --barra: var(--top-h);
   --side-bg: #0d1638;
-  --side-bg-2: #142057;
   --side-ink: #c5cdee;
   --side-muted: #7d89bb;
   --side-hover: rgba(255, 255, 255, 0.06);
@@ -61,7 +60,6 @@
   --highlight: #f4bf47;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
   --side-bg: #060a18;
-  --side-bg-2: #0c1330;
   --cobalt: #7f98ff;
   --albero: #f4bf47;
   --teal: #3fd1be;
@@ -86,7 +84,6 @@
     --highlight: #f4bf47;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
     --side-bg: #060a18;
-    --side-bg-2: #0c1330;
     --cobalt: #7f98ff;
     --albero: #f4bf47;
     --teal: #3fd1be;
@@ -125,14 +122,13 @@ a:hover { color: var(--accent-strong); }
   display: flex; flex-direction: column; gap: 14px; padding: 18px 14px 16px;
   color: var(--side-ink);
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M24 4 44 24 24 44 4 24z'/%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3Cpath d='M0 0h48v48H0z'/%3E%3C/g%3E%3C/svg%3E") bottom left / 48px 48px repeat-x,
-    linear-gradient(180deg, var(--side-bg) 0%, var(--side-bg-2) 100%);
+    url("/azulejos.svg") bottom left / 100% auto no-repeat,
+    var(--side-bg);
   border-right: 1px solid rgba(255, 255, 255, 0.04);
   overflow: hidden; z-index: 30;
 }
 .v2-side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 6px 4px; }
 .v2-brand, .v2-brand:hover { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
-.v2-brand img { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 6px 16px -6px rgba(0, 0, 0, 0.5); }
 .v2-brand span { display: flex; flex-direction: column; line-height: 1.15; }
 .v2-brand strong { font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; letter-spacing: -0.01em; }
 .v2-brand small { font-size: 0.78rem; color: var(--side-muted); }
@@ -151,7 +147,7 @@ a:hover { color: var(--accent-strong); }
 .v2-nav-link[aria-current="page"]::before { content: ""; position: absolute; left: -6px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: #f6c453; }
 .v2-side-card {
   margin-top: 16px; padding: 14px; border-radius: 16px; font-size: 0.84rem; color: var(--side-ink);
-  background: linear-gradient(135deg, rgba(76, 108, 240, 0.35), rgba(240, 174, 31, 0.18));
+  background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
 .v2-side-card p { margin: 0 0 8px; }
@@ -166,10 +162,7 @@ a:hover { color: var(--accent-strong); }
 .v2-scrim { position: fixed; inset: 0; background: rgba(6, 10, 24, 0.55); backdrop-filter: blur(2px); z-index: 25; }
 .v2-column {
   display: flex; flex-direction: column; min-width: 0;
-  background:
-    radial-gradient(900px 340px at 12% -120px, color-mix(in srgb, var(--cobalt) 13%, transparent), transparent 70%),
-    radial-gradient(700px 300px at 92% -100px, color-mix(in srgb, var(--albero) 15%, transparent), transparent 70%);
-  background-repeat: no-repeat;
+  background: var(--bg);
 }
 .v2-contenido { flex: 1; min-width: 0; }
 
@@ -181,7 +174,7 @@ a:hover { color: var(--accent-strong); }
 }
 .v2-top-inner { display: flex; align-items: center; gap: 12px; min-height: var(--top-h); padding: 0 var(--gutter); }
 .v2-menu.v2-icon-btn, .v2-top-brand { display: none; }
-.v2-top-brand img { display: block; border-radius: 9px; }
+.v2-top-brand img { display: block; }
 .v2-search { position: relative; flex: 1; max-width: 620px; display: flex; align-items: center; }
 .v2-search .v2-icon { position: absolute; left: 15px; color: var(--muted); pointer-events: none; }
 .v2-search input {
@@ -200,7 +193,7 @@ a:hover { color: var(--accent-strong); }
 .v2-tabbar { display: none; }
 
 @media (min-width: 1080px) {
-  .v2-app { background: linear-gradient(90deg, var(--side-bg-2) var(--side-w), transparent var(--side-w)); }
+  .v2-app { background: linear-gradient(90deg, var(--side-bg) var(--side-w), transparent var(--side-w)); }
 }
 /* Narrower screens: the side menu becomes a drawer (public/menu.js). */
 @media (max-width: 1079px) {
@@ -233,6 +226,14 @@ a:hover { color: var(--accent-strong); }
   .v2-tab[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
   .v2-body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 }
+/* The brand (GinesCityIG/docs/marca.md): flat grounds, square tiles, and the "compañera" (the G's
+   tile beside the project's) as the header. The row of four tiles at the foot of the side menu is
+   a quarter of its width tall. */
+.v2-brand img { flex: none; width: 76px; height: 38px; }
+.v2-side { padding-bottom: calc(var(--side-w) / 4 + 12px); }
+@media (max-width: 1079px) { .v2-side { padding-bottom: calc(min(86vw, 320px) / 4 + 12px); } }
+@media (max-width: 360px) { .v2-brand img { width: 60px; height: 30px; } }
+@media (max-height: 700px) { .v2-side { padding-bottom: 16px; background: var(--side-bg); } }
 @media (prefers-reduced-motion: reduce) {
   .v2-side { transition: none; }
 }

@@ -435,7 +435,7 @@ def inicio(D):
     <h1>{escape(D.M)} en {len(D.ns)} partes</h1>
     <p class="lead">El INE divide {escape(D.M)} en {len(D.ns)} secciones censales, de entre {D.f(pob, a)} y {D.f(pob, b)} habitantes en {ano_pob}. Sus datos cuentan lo que no se ve desde la calle: de qué vive la gente de cada parte del pueblo, qué ha estudiado, qué edad tiene y dónde nació.</p>
     <p class="lead">Escribe tu calle en el buscador de arriba para saber en qué sección vives, o pulsa una en el mapa.</p>
-    <div class="azulejos" aria-hidden="true"></div>
+    <div class="plano" aria-hidden="true"></div>
   </div>
   {mapa(D, [], ir=True)}
 </div>
